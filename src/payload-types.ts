@@ -243,6 +243,8 @@ export interface Media {
    * Tick for AI-generated or illustrated art. Readers are never shown these as real trip photos.
    */
   isIllustration?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -751,6 +753,8 @@ export interface MediaSelect<T extends boolean = true> {
   location?: T;
   credit?: T;
   isIllustration?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

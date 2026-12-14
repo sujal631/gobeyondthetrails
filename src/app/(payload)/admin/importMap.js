@@ -58,6 +58,7 @@ import { NavHome as NavHome_033f45928b5559e158d7874cf9ef7c5d } from '@/component
 import { Dashboard as Dashboard_a94b526c4951984fbcb8eed3dcc4f263 } from '@/components/admin/studio/Dashboard'
 import { EditSite as EditSite_b46dc541188053db708aad0203e366ea } from '@/components/admin/studio/EditSite'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -120,5 +121,6 @@ export const importMap = {
   "@/components/admin/studio/NavHome#NavHome": NavHome_033f45928b5559e158d7874cf9ef7c5d,
   "@/components/admin/studio/Dashboard#Dashboard": Dashboard_a94b526c4951984fbcb8eed3dcc4f263,
   "@/components/admin/studio/EditSite#EditSite": EditSite_b46dc541188053db708aad0203e366ea,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

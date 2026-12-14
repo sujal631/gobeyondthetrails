@@ -11,6 +11,7 @@ import * as migration_20261213_190450_spacing_controls from './20261213_190450_s
 import * as migration_20261213_192932_photo_zoom from './20261213_192932_photo_zoom';
 import * as migration_20261213_205426_page_covers from './20261213_205426_page_covers';
 import * as migration_20261214_015102_section_order from './20261214_015102_section_order';
+import * as migration_20261214_052610_storage_key from './20261214_052610_storage_key';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261214_015102_section_order.up,
     down: migration_20261214_015102_section_order.down,
-    name: '20261214_015102_section_order'
+    name: '20261214_015102_section_order',
+  },
+  {
+    up: migration_20261214_052610_storage_key.up,
+    down: migration_20261214_052610_storage_key.down,
+    name: '20261214_052610_storage_key'
   },
 ];
