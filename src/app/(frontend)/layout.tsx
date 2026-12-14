@@ -1,18 +1,71 @@
-import React from 'react'
+import type { Metadata, Viewport } from 'next'
+import { Bricolage_Grotesque, Caveat, DM_Sans } from 'next/font/google'
+import { Header } from '@/components/site/Header'
+import { Footer } from '@/components/site/Footer'
+import { Suspense } from 'react'
+import { RevealBoot } from '@/components/site/Reveal'
+import { NavMotion } from '@/components/site/NavMotion'
+import { themeBootScript } from '@/components/site/ThemeToggle'
+import { getCopy, getSettings, siteUrl } from '@/lib/payload'
+import { socialLinks } from '@/components/site/Brand'
+import { EditButton } from '@/components/site/EditButton'
+import { spacingCss } from '@/lib/spacing'
 import './styles.css'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+  axes: ['wdth', 'opsz'],
+  display: 'swap',
+})
+const dm = DM_Sans({ subsets: ['latin'], variable: '--font-dm', display: 'swap' })
+const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', weight: ['500', '600'], display: 'swap' })
+
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings()
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: s.tagline ? `${s.siteName} — ${s.tagline}` : s.siteName, template: `%s · ${s.siteName}` },
+    description: s.heroSub ?? s.tagline ?? undefined,
+    openGraph: { siteName: s.siteName, type: 'website' },
+  }
 }
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f3ec' },
+    { media: '(prefers-color-scheme: dark)', color: '#12150c' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+}
 
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const s = await getSettings()
+  const copy = await getCopy()
   return (
-    <html lang="en">
-      <body>
-        <main>{children}</main>
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${dm.variable} ${caveat.variable}`}>
+      <head>
+        {/* Sets light/dark before first paint so the page never flashes the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
+      <body className="min-h-dvh bg-paper text-ink">
+        {/* Section spacing chosen in the Studio (validated numbers only). */}
+        <style id="site-spacing" dangerouslySetInnerHTML={{ __html: spacingCss(s.spacing) }} />
+        <RevealBoot />
+        <Suspense fallback={null}>
+          <NavMotion />
+        </Suspense>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn btn-light"
+        >
+          Skip to content
+        </a>
+        <Header siteName={s.siteName} socials={socialLinks(s.socials)} />
+        <main id="main">{children}</main>
+        <Footer settings={s} copy={copy.footer} />
+        <EditButton />
       </body>
     </html>
   )

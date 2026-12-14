@@ -1,164 +1,999 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Go Beyond The Trails — field-journal design tokens
+   Paper carries the page; moss owns actions; ember + violet punctuate.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f5f3ec;
+  --color-stone: #ede9de;
+  --color-cream: #faf9f4;
+  --color-sand: #e3d2b4;
+  --color-ink: #1c1a18;
+  --color-earth: #6b5d4d;
+  --color-rule: #d1cdc4;
+  --color-edge: #e0dbce;
+  --color-moss: #4f6814;
+  --color-moss-deep: #3f5410;
+  --color-olive: #404823;
+  --color-night: #212512;
+  --color-ember: #ee6b17;
+  --color-ember-ink: #b3470b;
+  --color-violet: #8879e1;
+  --color-violet-ink: #5b4bc4;
+  --color-lavender: #e7e3ff;
+  --color-sage: #d8dab3;
+  --color-peach: #fce1d1;
+  --color-citron: #dedd95;
+  --color-glacier: #cfe0e3;
+  --color-card: #ffffff;
+  --color-forest: #404823;
+  --color-prose: #2b2823;
+  --color-sage-line: #c4c78f;
+  --color-stone-line: #ddd7c6;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  --radius-btn: 16px;
+  --radius-card: 24px;
+  --radius-tile: 12px;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A gentler start than expo, for things that arrive on screen. */
+  --ease-glide: cubic-bezier(0.33, 0.8, 0.24, 1);
+}
+
+/* ------------------------------------------------------------------
+   Dark mode. The same tokens, night values. Set by the theme toggle
+   (data-theme on <html>, saved in localStorage) and, until someone
+   chooses, by the device's own light/dark setting.
+   Constant across themes: forest, night, cream, sand, ember, and the
+   pastel badge tints. Text colours stay at WCAG AA on their new surfaces.
+   ------------------------------------------------------------------ */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #12150c;
+  --color-stone: #1d2115;
+  --color-card: #1a1e12;
+  --color-ink: #ede9dd;
+  --color-earth: #b9b09f;
+  --color-edge: #2f3524;
+  --color-rule: #475038;
+  --color-olive: #dfe3b9;
+  --color-sage: #232a14;
+  --color-sage-line: #343e1f;
+  --color-stone-line: #2a3020;
+  --color-moss: #a6c45a;
+  --color-moss-deep: #bbd86c;
+  --color-ember-ink: #f29a5f;
+  --color-violet-ink: #b7acff;
+  --color-prose: #d9d4c6;
+}
+
+/* Anchor targets land fully below the fixed header (64px) and the sticky
+   section/filter bar (~69px), with breathing room. One value, site-wide. */
 :root {
-  --font-mono: 'Roboto Mono', monospace;
+  --anchor-offset: 152px;
+}
+.anchor-target {
+  scroll-margin-top: var(--anchor-offset);
 }
 
-* {
-  box-sizing: border-box;
+/* Theme toggle: show the icon and label for the current theme. */
+.theme-icon-moon,
+.theme-label-dark {
+  display: none;
 }
-
-html {
-  font-size: 18px;
-  line-height: 32px;
-
-  background: rgb(0, 0, 0);
-  -webkit-font-smoothing: antialiased;
+html[data-theme='dark'] .theme-icon-sun,
+html[data-theme='dark'] .theme-label-light {
+  display: none;
 }
-
-html,
-body,
-#app {
-  height: 100%;
-}
-
-body {
-  font-family: system-ui;
-  font-size: 18px;
-  line-height: 32px;
-
-  margin: 0;
-  color: rgb(1000, 1000, 1000);
-
-  @media (max-width: 1024px) {
-    font-size: 15px;
-    line-height: 24px;
-  }
-}
-
-img {
-  max-width: 100%;
-  height: auto;
+html[data-theme='dark'] .theme-icon-moon,
+html[data-theme='dark'] .theme-label-dark {
   display: block;
 }
 
-h1 {
-  margin: 40px 0;
-  font-size: 64px;
-  line-height: 70px;
-  font-weight: bold;
+/* Light islands: surfaces that stay light in dark mode (badges, cream panels,
+   white buttons, polaroids, the footer's light-on-dark text) keep the light
+   text tokens, so nothing ends up light-on-light. */
+html[data-theme='dark']
+  :is(
+    .tokens-light,
+    .btn-light,
+    .btn-sand,
+    .bg-white,
+    [class*='bg-cream'],
+    [class*='bg-citron'],
+    [class*='bg-lavender'],
+    [class*='bg-peach'],
+    [class*='bg-[#d8dab3]']
+  ) {
+  color-scheme: light;
+  --color-paper: #f5f3ec;
+  --color-stone: #ede9de;
+  --color-card: #ffffff;
+  --color-ink: #1c1a18;
+  --color-earth: #6b5d4d;
+  --color-edge: #e0dbce;
+  --color-rule: #d1cdc4;
+  --color-olive: #404823;
+  --color-sage: #d8dab3;
+  --color-moss: #4f6814;
+  --color-moss-deep: #3f5410;
+  --color-ember-ink: #b3470b;
+  --color-violet-ink: #5b4bc4;
+  --color-prose: #2b2823;
+}
 
-  @media (max-width: 1024px) {
-    margin: 24px 0;
-    font-size: 42px;
-    line-height: 42px;
+@layer base {
+  html {
+    /* Slide-in reveals start off to the side; never let one cause sideways
+       scrolling. On the root, 'clip' stops page-level sideways scroll and
+       (unlike 'hidden') keeps sticky elements working. */
+    overflow-x: clip;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* No global smooth scrolling: back/forward must restore the position instantly,
+       or scroll-linked animations replay. In-page jumps glide via JS (Reveal.tsx). */
   }
-
-  @media (max-width: 768px) {
-    font-size: 38px;
-    line-height: 38px;
+  p {
+    text-wrap: pretty;
   }
-
-  @media (max-width: 400px) {
-    font-size: 32px;
-    line-height: 32px;
+  body {
+    font-family: var(--font-sans);
+    font-weight: 450;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--color-citron);
+    color: #1c1a18;
+  }
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition:
+      background-color 350ms var(--ease-expo),
+      color 350ms var(--ease-expo),
+      border-color 350ms var(--ease-expo),
+      fill 350ms var(--ease-expo) !important;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-p {
-  margin: 24px 0;
-
-  @media (max-width: 1024px) {
-    margin: calc(var(--base) * 0.75) 0;
+@layer components {
+  /* Display type: medium weight, positive tracking, hierarchy from size. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 560;
+    letter-spacing: 0.005em;
+    font-variation-settings: 'wdth' 92;
+    line-height: 1.05;
+    text-wrap: balance;
   }
-}
-
-a {
-  color: currentColor;
-
-  &:focus {
-    opacity: 0.8;
-    outline: none;
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
   }
-
-  &:active {
-    opacity: 0.7;
-    outline: none;
-  }
-}
-
-svg {
-  vertical-align: middle;
-}
-
-.home {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  height: 100vh;
-  padding: 45px;
-  max-width: 1024px;
-  margin: 0 auto;
-  overflow: hidden;
-
-  @media (max-width: 400px) {
-    padding: 24px;
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 500;
+    line-height: 1;
   }
 
-  .content {
-    display: flex;
-    flex-direction: column;
+  /* Buttons: soft rectangles, never capsules. */
+  .btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-grow: 1;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.1rem;
+    border-radius: var(--radius-btn);
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 200ms,
+      color 200ms,
+      transform 200ms var(--ease-expo),
+      box-shadow 200ms;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-moss);
+    color: var(--color-paper);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+  .btn-primary:hover {
+    background: var(--color-moss-deep);
+  }
+  .btn-light {
+    background: #fff;
+    color: #1c1a18;
+  }
+  .btn-light:hover {
+    background: var(--color-cream);
+  }
+  .btn-sand {
+    background: var(--color-sand);
+    color: var(--color-olive);
+  }
+  .btn-sand:hover {
+    background: #d9c49f;
+  }
+  .btn-ghost {
+    border: 1.5px solid var(--color-edge);
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-olive);
+  }
+  .btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
 
-    h1 {
-      text-align: center;
+  .field {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 1.5px solid var(--color-edge);
+    background: var(--color-card);
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 150ms;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-moss);
+  }
+  .field::placeholder {
+    color: #8c7f6f;
+  }
+
+  /* Warm gradient for photo story cards. */
+  .shade-warm {
+    background: linear-gradient(
+      rgb(39 35 21 / 0.45) 0%,
+      rgb(39 35 21 / 0) 38%,
+      rgb(39 35 21 / 0.62) 62%,
+      rgb(39 35 21 / 0.82) 100%
+    );
+  }
+
+  /* Page gutter that lines full-bleed rows up with the 1440px content grid. */
+  .gutter-x {
+    --pad: 20px;
+    padding-inline: max(var(--pad), calc((100% - 1440px) / 2 + var(--pad)));
+  }
+  @media (min-width: 768px) {
+    .gutter-x {
+      --pad: 48px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .gutter-x {
+      --pad: 120px;
     }
   }
 
-  .links {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    a {
-      text-decoration: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .admin {
-      color: rgb(0, 0, 0);
-      background: rgb(1000, 1000, 1000);
-      border: 1px solid rgb(0, 0, 0);
-    }
-
-    .docs {
-      color: rgb(1000, 1000, 1000);
-      background: rgb(0, 0, 0);
-      border: 1px solid rgb(1000, 1000, 1000);
-    }
+  /* Hide scrollbars on horizontal rails, keep them scrollable. Snap points
+     respect the gutter, so a card never parks flush against the screen edge. */
+  .rail {
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--pad), calc((100% - 1440px) / 2 + var(--pad)));
+    overscroll-behavior-x: contain;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .rail:focus-visible {
+    outline-offset: -3px;
   }
 
-  .footer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+  }
 
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      gap: 6px;
+  /* Long-form article typography. */
+  .prose-journal {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-prose);
+  }
+  .prose-journal > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-journal > :first-child {
+    margin-top: 0;
+  }
+  .prose-journal h2 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+    line-height: 1.15;
+    margin-top: 2.2em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .prose-journal h3 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: 1.3rem;
+    margin-top: 1.8em;
+    color: var(--color-ink);
+  }
+  .prose-journal a {
+    color: var(--color-moss);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .prose-journal a:hover {
+    color: var(--color-ember-ink);
+  }
+  .prose-journal ul,
+  .prose-journal ol {
+    padding-left: 1.3em;
+  }
+  .prose-journal ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-journal ul > li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+  .prose-journal ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0.2em;
+    top: 0.72em;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 2px;
+    background: var(--color-ember);
+    transform: rotate(45deg);
+  }
+  .prose-journal ol {
+    list-style: decimal;
+  }
+  .prose-journal li + li {
+    margin-top: 0.4em;
+  }
+  .prose-journal blockquote {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.35;
+    color: var(--color-olive);
+    border-left: 3px solid var(--color-citron);
+    padding-left: 1.1rem;
+  }
+  .prose-journal strong {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .prose-journal hr {
+    border: 0;
+    height: 14px;
+    background: radial-gradient(circle, var(--color-rule) 1.5px, transparent 2px) center / 14px 14px repeat-x;
+    margin: 2.5em 0;
+  }
+  .prose-journal mark.check {
+    color: #1c1a18;
+    background: #fff1a8;
+    padding: 0 0.25em;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion. Everything slides a short distance and settles; nothing loops
+   except the hero sun. All of it is off for prefers-reduced-motion and
+   everything is fully visible without JavaScript.
+   ------------------------------------------------------------------ */
+.reveal-ready .reveal:not(.rail):not(.is-done) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 1100ms var(--ease-glide),
+    transform 1300ms var(--ease-glide);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+@media (min-width: 768px) {
+  .reveal-ready .reveal-left:not(.rail) {
+    transform: translateX(-40px);
+  }
+  .reveal-ready .reveal-right:not(.rail) {
+    transform: translateX(40px);
+  }
+}
+.reveal-ready .reveal.is-in:not(.is-done) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rail cards slide in from the right, one after another, and stop.
+   Only the inner layer moves: the snap targets (.rail-item) stay put, so the
+   row never re-snaps mid-animation. */
+.reveal-ready .rail-stagger .rail-anim {
+  opacity: 0;
+  transform: translateX(72px);
+  transition:
+    opacity 700ms var(--ease-expo),
+    transform 900ms var(--ease-expo);
+  transition-delay: calc(min(var(--i, 0), 6) * 80ms);
+}
+.reveal-ready .rail-stagger.is-in .rail-anim {
+  opacity: 1;
+  transform: none;
+}
+
+/* The animated layer fills its slot, so a card that opts in with h-full
+   (trip cards) can match the row height. Other cards keep their own size. */
+.rail-item > .rail-anim {
+  height: 100%;
+}
+
+/* Walking hiker ("How booking works"): prints are revealed by WalkingTrail.tsx
+   as his feet reach them; legs swing and he bobs only while walking. */
+.walk-once .fp-step {
+  opacity: 0;
+  transition: opacity 260ms var(--ease-expo);
+}
+.walk-once .fp-step.shown {
+  opacity: 1;
+}
+/* The legs are posed by script from the distance walked (see poseLegs). */
+.walk-leg {
+  transform-box: view-box;
+  transform-origin: 15.5px 19px;
+}
+
+/* Card-row trail prints turn round when the hiker walks back. */
+.trail .fp-foot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: rotate 260ms var(--ease-expo);
+}
+.trail .walking-left .fp-foot {
+  rotate: 180deg;
+}
+/* Scrubber affordance: the hiker lifts a little on hover and while dragged. */
+.rail-scrubber .rail-face {
+  transition: translate 200ms var(--ease-expo);
+}
+.rail-scrubber:hover .rail-face,
+.rail-scrubber.is-dragging .rail-face {
+  translate: 0 -2px;
+}
+.rail-scrubber.is-dragging {
+  cursor: grabbing;
+}
+
+/* Footer: boot prints appear one after another when the footer comes into view. */
+.reveal-ready .footer-trail .fp-step {
+  opacity: 0;
+  transition: opacity 400ms var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 28ms);
+}
+.reveal-ready .footer-trail.is-in .fp-step {
+  opacity: 1;
+}
+
+
+/* Card-row footprint trail: nothing ahead of the hiker; each print appears as he
+   steps on it and fades away behind him. */
+.trail .trail-guide {
+  stroke: var(--color-rule);
+}
+.trail .fp {
+  fill: var(--color-moss);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trail .fp.stepped {
+    animation: print-fade 2.6s var(--ease-expo) forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail .fp.walked {
+    opacity: 1; /* motion off: a static trail up to where he stands */
+  }
+}
+@keyframes print-fade {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* Elevation lines draw themselves once their card is on screen. */
+.reveal-ready .reveal .profile-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1600ms var(--ease-expo) 250ms;
+}
+.reveal-ready .reveal.is-in .profile-line {
+  stroke-dashoffset: 0;
+}
+
+/* Hero: lines rise in on load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise > * {
+  animation: rise 1000ms var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+}
+/* One size for every hero (home and all other pages). Phones: at least 88% of
+   the screen, growing with the content and clearing the fixed header. Desktop:
+   90% of the screen, capped at 880px. */
+.hero-size {
+  min-height: max(640px, 88svh);
+  padding-top: 7rem;
+}
+@media (min-width: 1024px) {
+  .hero-size {
+    height: 90svh;
+    max-height: 880px;
+    min-height: 640px;
+    padding-top: 0;
+  }
+}
+/* Boot prints walking down: each print appears in turn, then the trail fades. */
+.walk-print {
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walk-print {
+    animation: walk-down 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.35s);
+  }
+}
+@keyframes walk-down {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  60% {
+    opacity: 0.9;
+  }
+}
+
+/* The hero's side card (spotlight, polaroid) arrives last, with the same rise. */
+.hero-aside {
+  animation: rise 1000ms var(--ease-expo) both;
+  animation-delay: 680ms;
+}
+
+@keyframes sun-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sun-turn {
+  animation: sun-turn 80s linear infinite;
+}
+@keyframes ken-burns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.ken-burns {
+  animation: ken-burns 2400ms var(--ease-expo) both;
+}
+
+/* Leaflet map container polish */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-stone);
+}
+/* Places map: tiles muted towards the paper palette so pins carry the colour. */
+.places-map .leaflet-tile-pane {
+  filter: grayscale(0.55) sepia(0.22) saturate(0.85) brightness(1.04) contrast(0.95);
+}
+html[data-theme='dark'] .places-map .leaflet-tile-pane,
+html[data-theme='dark'] .leaflet-container .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.55) brightness(0.85) contrast(0.9);
+}
+html[data-theme='dark'] .leaflet-container {
+  background: var(--color-stone);
+}
+html[data-theme='dark'] .leaflet-control-attribution,
+html[data-theme='dark'] .leaflet-bar a {
+  background: #1d2115;
+  color: #ede9dd;
+}
+.place-pin {
+  /* Zero-size anchor at the exact coordinate; the dot is centred on it. */
+  overflow: visible;
+}
+.place-pin > span:first-child {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+}
+.place-pin > .place-pin__label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.place-pin__dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font: 700 11px/1 var(--font-sans);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  background: var(--color-moss);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
+  transition: transform 200ms var(--ease-expo);
+}
+.place-pin__dot.is-active {
+  background: var(--color-ember);
+}
+.place-pin__label {
+  display: grid;
+  border-radius: 10px;
+  background: rgb(250 249 244 / 0.95);
+  padding: 4px 9px;
+  font: 700 13px/1.2 var(--font-sans);
+  color: #1c1a18;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
+}
+.place-pin__label small {
+  font-weight: 500;
+  font-size: 11px;
+  color: #6b5d4d;
+}
+.place-pin__label.is-active {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+.place-pin__label.is-active small {
+  color: rgb(250 249 244 / 0.8);
+}
+.place-pin:hover .place-pin__dot {
+  transform: scale(1.2);
+}
+.place-tip {
+  font: 600 12px var(--font-sans);
+}
+
+/* ------------------------------------------------------------------
+   Scroll-linked motion (the apple.com approach): animations follow the
+   scroll position instead of firing once, so they slow down, stop and
+   reverse with your hand. Native CSS scroll timelines run off the main
+   thread. Browsers without support keep the one-shot reveal above;
+   reduced-motion users get no motion at all.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Entrances are deliberately not here: tied to the wheel they stepped and
+       could stop half faded. They play once, smoothly (see .reveal above). */
+    /* Hero: the photo shrinks into a rounded card and the words drift up and
+       fade as you leave it. */
+    .hero-stage {
+      view-timeline: --hero block;
+    }
+    .hero-media {
+      transform-origin: 50% 0;
+      animation: hero-shrink linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 85%;
+    }
+    .hero-copy {
+      animation: hero-copy-out linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 55%;
     }
 
-    p {
-      margin: 0;
+    /* Manifesto: each word lights up as you read down the page. */
+    .manifesto {
+      view-timeline: --manifesto block;
+    }
+    .sw {
+      animation: word-light linear both;
+      animation-timeline: --manifesto;
+      animation-range: cover var(--s) cover var(--e);
     }
 
-    .codeLink {
-      text-decoration: none;
-      padding: 0 0.5rem;
-      background: rgb(60, 60, 60);
-      border-radius: 4px;
+    /* Collage: photo and notes drift at different speeds (depth). */
+    .collage-panel {
+      animation: drift-slow linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .collage-photo {
+      animation: drift-fast linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Sign-off: the photo settles from a close crop to the full frame. */
+    .signoff-media {
+      animation: zoom-settle linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 70%;
     }
   }
+}
+
+@keyframes hero-shrink {
+  to {
+    transform: scale(0.9);
+    border-radius: 40px;
+  }
+}
+@keyframes hero-copy-out {
+  to {
+    opacity: 0;
+    transform: translateY(-90px) scale(0.97);
+  }
+}
+@keyframes word-light {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes drift-slow {
+  from {
+    translate: 0 36px;
+  }
+  to {
+    translate: 0 -36px;
+  }
+}
+@keyframes drift-fast {
+  from {
+    translate: 0 90px;
+  }
+  to {
+    translate: 0 -70px;
+  }
+}
+@keyframes zoom-settle {
+  from {
+    transform: scale(1.28);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Spotlight card (hero call-to-action)
+   ------------------------------------------------------------------ */
+@property --spot-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.spotlight {
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(250 249 244 / 0.12);
+  transition:
+    translate 400ms var(--ease-expo),
+    box-shadow 400ms var(--ease-expo);
+}
+.spotlight:hover,
+.spotlight:focus-visible {
+  translate: 0 -6px;
+  box-shadow:
+    0 34px 80px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(250 249 244 / 0.2);
+}
+/* Quiet edge: a fixed cream highlight along the top-left, no motion. */
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(250 249 244 / 0.55), rgb(250 249 244 / 0.08) 45%, rgb(222 221 149 / 0.35));
+}
+.spotlight-ping {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight-ping {
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .spotlight-arrow {
+    animation: nudge 2.6s var(--ease-expo) 1.8s infinite;
+  }
+  .spotlight:hover .spotlight-arrow {
+    animation: none;
+    translate: 3px 0;
+    transition: translate 300ms var(--ease-expo);
+  }
+}
+@keyframes spot-turn {
+  to {
+    --spot-angle: 360deg;
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes nudge {
+  0%,
+  70%,
+  100% {
+    translate: 0 0;
+  }
+  80% {
+    translate: 5px 0;
+  }
+  90% {
+    translate: 0 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Lungta (prayer flags) — PrayerFlags.tsx
+   ------------------------------------------------------------------ */
+.lungta {
+  perspective: 600px;
+}
+.lungta-hang {
+  min-width: 18px;
+  max-width: 44px;
+  translate: -50% 0;
+  transform-origin: top center;
+}
+.lungta-flag {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  transform-origin: top center;
+  /* Om Mani Padme Hum printed on coloured cotton */
+  background:
+    var(--print) center / 100% 100% no-repeat,
+    var(--flag);
+  /* straight hem, very slightly worn */
+  clip-path: polygon(0 0, 100% 0, 99% 50%, 100% 98%, 74% 100%, 50% 98.5%, 26% 100%, 0 98%, 1% 50%);
+  transform: rotateX(16deg);
+}
+/* the folded top edge the cord runs through, and soft folds in the thin cloth */
+.lungta-flag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.18)) top / 100% 7% no-repeat,
+    linear-gradient(100deg, rgb(255 255 255 / 0.14), transparent 24%, rgb(0 0 0 / 0.1) 46%, transparent 62%, rgb(255 255 255 / 0.12) 80%, rgb(0 0 0 / 0.08));
+}
+html[data-theme='dark'] .lungta-flag {
+  filter: brightness(0.82) saturate(0.95);
+}
+html[data-theme='dark'] .lungta .lungta-rope {
+  stroke: #b9b09f;
+}
+/* Over photos the flags keep their full colour in both themes. */
+html[data-theme='dark'] .lungta-on-photo .lungta-flag {
+  filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Each flag lifts and ripples on its own rhythm… */
+  .lungta-flag {
+    animation: lungta-flutter var(--dur) ease-in-out var(--delay) infinite;
+  }
+  /* …the whole string sways slowly… */
+  .lungta-string {
+    animation: lungta-sway 9s ease-in-out infinite;
+  }
+  /* …and now and then a gust lifts them all at once. */
+  .lungta-hang {
+    animation: lungta-gust 13s ease-in-out infinite;
+  }
+}
+@keyframes lungta-flutter {
+  0%,
+  100% {
+    transform: rotateX(10deg) skewX(0deg) scaleY(1);
+  }
+  25% {
+    transform: rotateX(24deg) skewX(-5deg) scaleY(0.96);
+  }
+  50% {
+    transform: rotateX(13deg) skewX(3deg) scaleY(0.99);
+  }
+  75% {
+    transform: rotateX(20deg) skewX(-2deg) scaleY(0.97);
+  }
+}
+@keyframes lungta-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(0.25deg);
+  }
+}
+@keyframes lungta-gust {
+  0%,
+  70%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  80% {
+    transform: rotateY(-28deg);
+  }
+  88% {
+    transform: rotateY(-12deg);
+  }
+}
+
+/* Looping decoration rests while it is off screen (set by RevealBoot). */
+.is-away,
+.is-away * {
+  animation-play-state: paused !important;
 }

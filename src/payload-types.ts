@@ -67,8 +67,14 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    posts: Post;
+    trips: Trip;
+    destinations: Destination;
     media: Media;
+    bookings: Booking;
+    inquiries: Inquiry;
+    subscribers: Subscriber;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,19 +82,31 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    trips: TripsSelect<false> | TripsSelect<true>;
+    destinations: DestinationsSelect<false> | DestinationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    bookings: BookingsSelect<false> | BookingsSelect<true>;
+    inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    settings: Setting;
+    copy: Copy;
+  };
+  globalsSelect: {
+    settings: SettingsSelect<false> | SettingsSelect<true>;
+    copy: CopySelect<false> | CopySelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -118,11 +136,346 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Stories, trek guides and itineraries. Use the AI writer in the sidebar to draft from photos + notes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  heroImage?: (number | null) | Media;
+  title: string;
+  excerpt?: string | null;
+  handNote?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  gallery?: (number | Media)[] | null;
+  country?: string | null;
+  destination?: (number | null) | Destination;
+  relatedTrip?: (number | null) | Trip;
+  region?: ('himalaya' | 'andes' | 'central-america' | 'patagonia' | 'elsewhere') | null;
+  difficulty?: ('easy' | 'moderate' | 'challenging' | 'strenuous') | null;
+  /**
+   * Day by day. Add altitudes for the elevation graphic and lat/lng for the map.
+   */
+  days?:
+    | {
+        title: string;
+        /**
+         * Where you slept
+         */
+        place?: string | null;
+        distanceKm?: number | null;
+        hours?: number | null;
+        gainM?: number | null;
+        altitudeM?: number | null;
+        lat?: number | null;
+        lng?: number | null;
+        /**
+         * Rough notes are fine — the AI writer turns them into prose.
+         */
+        notes?: string | null;
+        photos?: (number | Media)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  rawNotes?: string | null;
+  /**
+   * Filled in by the AI writer. Copy-paste to socials.
+   */
+  social?: {
+    instagram?: string | null;
+    pinterest?: string | null;
+  };
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  kind: 'story' | 'guide' | 'itinerary' | 'gear';
+  slug?: string | null;
+  publishedAt?: string | null;
+  featured?: boolean | null;
+  /**
+   * Nepali prayer flags (lungta) across the top of this page. Automatic shows them when the region is Himalayas.
+   */
+  prayerFlags?: ('auto' | 'on' | 'off') | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Your photos. Upload real trip photos here — the AI writer can describe them for you.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Describes the photo for screen readers and Google. The AI writer can fill this in.
+   */
+  alt?: string | null;
+  caption?: string | null;
+  /**
+   * How far the photo is zoomed inside its frame. Easiest to set in Studio → Edit my site.
+   */
+  zoom?: number | null;
+  /**
+   * Where was this taken? e.g. "Thorong La, Nepal"
+   */
+  location?: string | null;
+  /**
+   * Photographer, if not you.
+   */
+  credit?: string | null;
+  /**
+   * Tick for AI-generated or illustrated art. Readers are never shown these as real trip photos.
+   */
+  isIllustration?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations".
+ */
+export interface Destination {
+  id: number;
+  heroImage?: (number | null) | Media;
+  name: string;
+  intro?: string | null;
+  country?: string | null;
+  region?: ('himalaya' | 'andes' | 'central-america' | 'patagonia' | 'elsewhere') | null;
+  symbol?: ('peak' | 'sun' | 'tent' | 'wave' | 'leaf' | 'volcano') | null;
+  slug?: string | null;
+  lat?: number | null;
+  lng?: number | null;
+  /**
+   * Nepali prayer flags (lungta) across the top of this page. Automatic shows them when the region is Himalayas.
+   */
+  prayerFlags?: ('auto' | 'on' | 'off') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Group trips you sell. Choose how people book: pay a deposit here, go to a partner, or send an enquiry.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trips".
+ */
+export interface Trip {
+  id: number;
+  heroImage?: (number | null) | Media;
+  title: string;
+  summary: string;
+  country?: string | null;
+  destination?: (number | null) | Destination;
+  region?: ('himalaya' | 'andes' | 'central-america' | 'patagonia' | 'elsewhere') | null;
+  difficulty?: ('easy' | 'moderate' | 'challenging' | 'strenuous') | null;
+  gallery?: (number | Media)[] | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Each day of the trip. Altitudes draw the elevation profile on the trip page.
+   */
+  days?:
+    | {
+        title: string;
+        /**
+         * Where you slept
+         */
+        place?: string | null;
+        distanceKm?: number | null;
+        hours?: number | null;
+        gainM?: number | null;
+        altitudeM?: number | null;
+        lat?: number | null;
+        lng?: number | null;
+        /**
+         * Rough notes are fine — the AI writer turns them into prose.
+         */
+        notes?: string | null;
+        photos?: (number | Media)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  included?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  excluded?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  startDate: string;
+  endDate: string;
+  currency?: ('usd' | 'eur' | 'gbp' | 'aud' | 'cad') | null;
+  price: number;
+  singleSupplement?: number | null;
+  groupMin?: number | null;
+  groupMax?: number | null;
+  spotsLeft?: number | null;
+  paymentNote?: string | null;
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  cancellationPolicy?: string | null;
+  status: 'open' | 'coming-soon' | 'waitlist' | 'sold-out' | 'completed';
+  bookingMode: 'direct' | 'partner' | 'enquiry';
+  depositPercent?: number | null;
+  partner?: {
+    name?: string | null;
+    url?: string | null;
+  };
+  slug?: string | null;
+  /**
+   * Nepali prayer flags (lungta) across the top of this page. Automatic shows them when the region is Himalayas.
+   */
+  prayerFlags?: ('auto' | 'on' | 'off') | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Deposits paid and trip enquiries from your website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings".
+ */
+export interface Booking {
+  id: number;
+  trip: number | Trip;
+  status?: ('enquiry' | 'pending' | 'deposit-paid' | 'paid' | 'cancelled') | null;
+  name: string;
+  email: string;
+  phone?: string | null;
+  travelers?: number | null;
+  message?: string | null;
+  payment?: {
+    /**
+     * In the smallest currency unit
+     */
+    amountPaid?: number | null;
+    currency?: string | null;
+    stripeSessionId?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Brand partnerships and messages from the Work With Me page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiries".
+ */
+export interface Inquiry {
+  id: number;
+  name: string;
+  email: string;
+  type?: ('brand' | 'property' | 'custom-trip' | 'hi') | null;
+  link?: string | null;
+  message: string;
+  handled?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Newsletter sign-ups. Export to Kit/Flodesk/Mailchimp from the list view.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: number;
+  email: string;
+  firstName?: string | null;
+  /**
+   * Which form they used, e.g. "footer", "trip:annapurna"
+   */
+  source?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
+  name?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -145,29 +498,10 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +518,44 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'trips';
+        value: number | Trip;
+      } | null)
+    | ({
+        relationTo: 'destinations';
+        value: number | Destination;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'bookings';
+        value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'inquiries';
+        value: number | Inquiry;
+      } | null)
+    | ({
+        relationTo: 'subscribers';
+        value: number | Subscriber;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +565,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,7 +588,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -238,9 +596,260 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  heroImage?: T;
+  title?: T;
+  excerpt?: T;
+  handNote?: T;
+  content?: T;
+  gallery?: T;
+  country?: T;
+  destination?: T;
+  relatedTrip?: T;
+  region?: T;
+  difficulty?: T;
+  days?:
+    | T
+    | {
+        title?: T;
+        place?: T;
+        distanceKm?: T;
+        hours?: T;
+        gainM?: T;
+        altitudeM?: T;
+        lat?: T;
+        lng?: T;
+        notes?: T;
+        photos?: T;
+        id?: T;
+      };
+  rawNotes?: T;
+  social?:
+    | T
+    | {
+        instagram?: T;
+        pinterest?: T;
+      };
+  metaTitle?: T;
+  metaDescription?: T;
+  kind?: T;
+  slug?: T;
+  publishedAt?: T;
+  featured?: T;
+  prayerFlags?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trips_select".
+ */
+export interface TripsSelect<T extends boolean = true> {
+  heroImage?: T;
+  title?: T;
+  summary?: T;
+  country?: T;
+  destination?: T;
+  region?: T;
+  difficulty?: T;
+  gallery?: T;
+  description?: T;
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  days?:
+    | T
+    | {
+        title?: T;
+        place?: T;
+        distanceKm?: T;
+        hours?: T;
+        gainM?: T;
+        altitudeM?: T;
+        lat?: T;
+        lng?: T;
+        notes?: T;
+        photos?: T;
+        id?: T;
+      };
+  included?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  excluded?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  startDate?: T;
+  endDate?: T;
+  currency?: T;
+  price?: T;
+  singleSupplement?: T;
+  groupMin?: T;
+  groupMax?: T;
+  spotsLeft?: T;
+  paymentNote?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  cancellationPolicy?: T;
+  status?: T;
+  bookingMode?: T;
+  depositPercent?: T;
+  partner?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+      };
+  slug?: T;
+  prayerFlags?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations_select".
+ */
+export interface DestinationsSelect<T extends boolean = true> {
+  heroImage?: T;
+  name?: T;
+  intro?: T;
+  country?: T;
+  region?: T;
+  symbol?: T;
+  slug?: T;
+  lat?: T;
+  lng?: T;
+  prayerFlags?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  zoom?: T;
+  location?: T;
+  credit?: T;
+  isIllustration?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumb?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings_select".
+ */
+export interface BookingsSelect<T extends boolean = true> {
+  trip?: T;
+  status?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  travelers?: T;
+  message?: T;
+  payment?:
+    | T
+    | {
+        amountPaid?: T;
+        currency?: T;
+        stripeSessionId?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiries_select".
+ */
+export interface InquiriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  type?: T;
+  link?: T;
+  message?: T;
+  handled?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  firstName?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -258,24 +867,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +907,451 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings".
+ */
+export interface Setting {
+  id: number;
+  layout?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  spacing?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  siteName: string;
+  authorName?: string | null;
+  tagline?: string | null;
+  contactEmail?: string | null;
+  /**
+   * Paste the full link to each. The right icon is picked from the link. Leave empty to hide.
+   */
+  socials?: {
+    instagram?: string | null;
+    facebook?: string | null;
+    youtube?: string | null;
+    tiktok?: string | null;
+    pinterest?: string | null;
+    strava?: string | null;
+    komoot?: string | null;
+    x?: string | null;
+  };
+  aboutHero?: (number | null) | Media;
+  workHero?: (number | null) | Media;
+  journalHero?: (number | null) | Media;
+  tripsHero?: (number | null) | Media;
+  destinationsHero?: (number | null) | Media;
+  signoffImage?: (number | null) | Media;
+  heroImage?: (number | null) | Media;
+  heroHeadline?: string | null;
+  heroSub?: string | null;
+  heroNote?: string | null;
+  heroVideoUrl?: string | null;
+  portrait?: (number | null) | Media;
+  aboutShort?: string | null;
+  manifesto?: string | null;
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  tripSteps?:
+    | {
+        title: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  aboutStory?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  voiceProfile?: string | null;
+  writingRules?: string | null;
+  prayerFlagsHomeHero?: boolean | null;
+  prayerFlagsBands?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Every headline, intro and button on the site. Click any line and type. Leave one empty to use the original wording.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy".
+ */
+export interface Copy {
+  id: number;
+  home?: {
+    heroPrimaryButton?: string | null;
+    heroSecondaryButton?: string | null;
+    tripsEyebrow?: string | null;
+    tripsTitle?: string | null;
+    tripsNote?: string | null;
+    tripsButton?: string | null;
+    storiesEyebrow?: string | null;
+    storiesTitle?: string | null;
+    storiesIntro?: string | null;
+    manifestoNote?: string | null;
+    placesEyebrow?: string | null;
+    placesTitle?: string | null;
+    authorHeadline?: string | null;
+    authorAccent?: string | null;
+    authorPrimaryButton?: string | null;
+    authorSecondaryButton?: string | null;
+    collageNote?: string | null;
+    fieldLogLabel?: string | null;
+    signoffTitle?: string | null;
+    signoffButton?: string | null;
+  };
+  journal?: {
+    heroEyebrow?: string | null;
+    heroTitle?: string | null;
+    heroSub?: string | null;
+    heroNote?: string | null;
+    gridTitle?: string | null;
+    askNote?: string | null;
+    askTitle?: string | null;
+    placesEyebrow?: string | null;
+    placesTitle?: string | null;
+    storyNudgeTitle?: string | null;
+    storyNudgeBody?: string | null;
+    storyNudgeButton?: string | null;
+  };
+  trips?: {
+    heroEyebrow?: string | null;
+    heroTitle?: string | null;
+    heroSub?: string | null;
+    heroNote?: string | null;
+    boardEyebrow?: string | null;
+    boardTitle?: string | null;
+    boardNote?: string | null;
+    stepsNote?: string | null;
+    stepsTitle?: string | null;
+    datesTitle?: string | null;
+    datesBody?: string | null;
+    privateEyebrow?: string | null;
+    privateTitle?: string | null;
+    privateBody?: string | null;
+    datesButton?: string | null;
+  };
+  trip?: {
+    hostedBy?: string | null;
+    overviewLabel?: string | null;
+    highlightsTitle?: string | null;
+    itineraryEyebrow?: string | null;
+    itineraryTitle?: string | null;
+    includedTitle?: string | null;
+    excludedTitle?: string | null;
+    galleryNote?: string | null;
+    faqTitle?: string | null;
+    faqAsk?: string | null;
+    moreTitle?: string | null;
+  };
+  destinations?: {
+    heroEyebrow?: string | null;
+    heroTitle?: string | null;
+    heroSub?: string | null;
+    heroNote?: string | null;
+    mapEyebrow?: string | null;
+    mapTitle?: string | null;
+    mapNote?: string | null;
+    mapCaption?: string | null;
+    bandNote?: string | null;
+    bandTitle?: string | null;
+    bandBody?: string | null;
+    emptyButton?: string | null;
+  };
+  about?: {
+    heroAccent?: string | null;
+    portraitNote?: string | null;
+    storyNote?: string | null;
+    placesEyebrow?: string | null;
+    placesTitle?: string | null;
+    workEyebrow?: string | null;
+    workTitle?: string | null;
+    workBody?: string | null;
+  };
+  work?: {
+    heroEyebrow?: string | null;
+    heroTitle?: string | null;
+    heroSub?: string | null;
+    heroNote?: string | null;
+    servicesEyebrow?: string | null;
+    servicesTitle?: string | null;
+    service1Title?: string | null;
+    service1Body?: string | null;
+    service2Title?: string | null;
+    service2Body?: string | null;
+    service3Title?: string | null;
+    service3Body?: string | null;
+    stepsNote?: string | null;
+    stepsTitle?: string | null;
+    step1Title?: string | null;
+    step1Body?: string | null;
+    step2Title?: string | null;
+    step2Body?: string | null;
+    step3Title?: string | null;
+    step3Body?: string | null;
+    step4Title?: string | null;
+    step4Body?: string | null;
+    proofEyebrow?: string | null;
+    proofTitle?: string | null;
+    contactEyebrow?: string | null;
+    contactTitle?: string | null;
+    contactBody?: string | null;
+    contactNote?: string | null;
+  };
+  footer?: {
+    blurb?: string | null;
+    credit?: string | null;
+    newsletterNote?: string | null;
+    newsletterTitle?: string | null;
+    newsletterBody?: string | null;
+    subscriberLine?: string | null;
+    backToTop?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  layout?: T;
+  spacing?: T;
+  siteName?: T;
+  authorName?: T;
+  tagline?: T;
+  contactEmail?: T;
+  socials?:
+    | T
+    | {
+        instagram?: T;
+        facebook?: T;
+        youtube?: T;
+        tiktok?: T;
+        pinterest?: T;
+        strava?: T;
+        komoot?: T;
+        x?: T;
+      };
+  aboutHero?: T;
+  workHero?: T;
+  journalHero?: T;
+  tripsHero?: T;
+  destinationsHero?: T;
+  signoffImage?: T;
+  heroImage?: T;
+  heroHeadline?: T;
+  heroSub?: T;
+  heroNote?: T;
+  heroVideoUrl?: T;
+  portrait?: T;
+  aboutShort?: T;
+  manifesto?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  tripSteps?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  aboutStory?: T;
+  voiceProfile?: T;
+  writingRules?: T;
+  prayerFlagsHomeHero?: T;
+  prayerFlagsBands?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy_select".
+ */
+export interface CopySelect<T extends boolean = true> {
+  home?:
+    | T
+    | {
+        heroPrimaryButton?: T;
+        heroSecondaryButton?: T;
+        tripsEyebrow?: T;
+        tripsTitle?: T;
+        tripsNote?: T;
+        tripsButton?: T;
+        storiesEyebrow?: T;
+        storiesTitle?: T;
+        storiesIntro?: T;
+        manifestoNote?: T;
+        placesEyebrow?: T;
+        placesTitle?: T;
+        authorHeadline?: T;
+        authorAccent?: T;
+        authorPrimaryButton?: T;
+        authorSecondaryButton?: T;
+        collageNote?: T;
+        fieldLogLabel?: T;
+        signoffTitle?: T;
+        signoffButton?: T;
+      };
+  journal?:
+    | T
+    | {
+        heroEyebrow?: T;
+        heroTitle?: T;
+        heroSub?: T;
+        heroNote?: T;
+        gridTitle?: T;
+        askNote?: T;
+        askTitle?: T;
+        placesEyebrow?: T;
+        placesTitle?: T;
+        storyNudgeTitle?: T;
+        storyNudgeBody?: T;
+        storyNudgeButton?: T;
+      };
+  trips?:
+    | T
+    | {
+        heroEyebrow?: T;
+        heroTitle?: T;
+        heroSub?: T;
+        heroNote?: T;
+        boardEyebrow?: T;
+        boardTitle?: T;
+        boardNote?: T;
+        stepsNote?: T;
+        stepsTitle?: T;
+        datesTitle?: T;
+        datesBody?: T;
+        privateEyebrow?: T;
+        privateTitle?: T;
+        privateBody?: T;
+        datesButton?: T;
+      };
+  trip?:
+    | T
+    | {
+        hostedBy?: T;
+        overviewLabel?: T;
+        highlightsTitle?: T;
+        itineraryEyebrow?: T;
+        itineraryTitle?: T;
+        includedTitle?: T;
+        excludedTitle?: T;
+        galleryNote?: T;
+        faqTitle?: T;
+        faqAsk?: T;
+        moreTitle?: T;
+      };
+  destinations?:
+    | T
+    | {
+        heroEyebrow?: T;
+        heroTitle?: T;
+        heroSub?: T;
+        heroNote?: T;
+        mapEyebrow?: T;
+        mapTitle?: T;
+        mapNote?: T;
+        mapCaption?: T;
+        bandNote?: T;
+        bandTitle?: T;
+        bandBody?: T;
+        emptyButton?: T;
+      };
+  about?:
+    | T
+    | {
+        heroAccent?: T;
+        portraitNote?: T;
+        storyNote?: T;
+        placesEyebrow?: T;
+        placesTitle?: T;
+        workEyebrow?: T;
+        workTitle?: T;
+        workBody?: T;
+      };
+  work?:
+    | T
+    | {
+        heroEyebrow?: T;
+        heroTitle?: T;
+        heroSub?: T;
+        heroNote?: T;
+        servicesEyebrow?: T;
+        servicesTitle?: T;
+        service1Title?: T;
+        service1Body?: T;
+        service2Title?: T;
+        service2Body?: T;
+        service3Title?: T;
+        service3Body?: T;
+        stepsNote?: T;
+        stepsTitle?: T;
+        step1Title?: T;
+        step1Body?: T;
+        step2Title?: T;
+        step2Body?: T;
+        step3Title?: T;
+        step3Body?: T;
+        step4Title?: T;
+        step4Body?: T;
+        proofEyebrow?: T;
+        proofTitle?: T;
+        contactEyebrow?: T;
+        contactTitle?: T;
+        contactBody?: T;
+        contactNote?: T;
+      };
+  footer?:
+    | T
+    | {
+        blurb?: T;
+        credit?: T;
+        newsletterNote?: T;
+        newsletterTitle?: T;
+        newsletterBody?: T;
+        subscriberLine?: T;
+        backToTop?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

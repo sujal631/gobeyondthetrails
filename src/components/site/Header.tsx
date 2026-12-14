@@ -1,0 +1,141 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { Arrow, Logo, SocialIcons, type SocialLink } from './Brand'
+import { ThemeToggle } from './ThemeToggle'
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/journal', label: 'Journal' },
+  { href: '/trips', label: 'Trips' },
+  { href: '/destinations', label: 'Destinations' },
+  { href: '/about', label: 'About' },
+  { href: '/work-with-me', label: 'Work with me' },
+]
+
+// Pages that open on a full-bleed photo and want a transparent header.
+const overHero = (p: string) => p === '/' || p === '/journal' || p === '/trips' || p === '/destinations' || p === '/about' || p === '/work-with-me' || /^\/(trips|journal|destinations)\/[^/]+$/.test(p)
+
+export function Header({ siteName, socials = [] }: { siteName: string; socials?: SocialLink[] }) {
+  const pathname = usePathname() || '/'
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Close the phone menu when the page changes (adjusted during render, not in an effect).
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
+    setOpen(false)
+  }
+  useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = 'hidden'
+    // Close on Escape, and when the window grows to desktop width (the sheet is hidden there
+    // but would otherwise leave the page unable to scroll).
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const mq = window.matchMedia('(min-width: 1280px)')
+    const onMq = () => mq.matches && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onMq)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+      mq.removeEventListener('change', onMq)
+    }
+  }, [open])
+
+  if (pathname.startsWith('/admin')) return null
+
+  const clear = overHero(pathname) && !scrolled && !open
+  const text = clear ? 'text-cream' : 'text-ink'
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-200 ${
+          clear ? 'bg-transparent' : 'bg-paper/95 shadow-[0_1px_0_var(--color-edge)] backdrop-blur'
+        } ${text}`}
+      >
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8 lg:px-12 xl:px-[120px]">
+          <Link href="/" className={`-ml-1 rounded-xl px-1 py-1 ${clear ? '' : '[&_svg]:text-moss'}`} aria-label={`${siteName} — home`}>
+            <Logo name={siteName} markClassName="h-7 w-auto transition-colors duration-200" />
+          </Link>
+
+          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+            {nav.map((n) => {
+              const active = n.href === '/' ? pathname === '/' : pathname.startsWith(n.href)
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`rounded-xl px-3 py-2 text-[0.95rem] font-medium transition-colors ${
+                    clear ? 'hover:bg-white/10' : 'hover:bg-stone'
+                  } ${active ? 'underline decoration-ember decoration-2 underline-offset-[6px]' : ''}`}
+                >
+                  {n.label}
+                </Link>
+              )
+            })}
+            <ThemeToggle className={`ml-1 ${clear ? 'hover:bg-white/10' : 'hover:bg-stone'}`} />
+            <Link href="/trips" className={`btn ml-2 ${clear ? 'btn-light' : 'btn-primary'}`}>
+              Join a trip
+            </Link>
+          </nav>
+
+          <div className="-mr-2 flex items-center gap-1 xl:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-xl"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile sheet: big tap targets, primary action in the thumb zone. */}
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="fixed inset-0 z-40 flex flex-col bg-paper px-6 pb-8 pt-24 xl:hidden"
+      >
+        <nav aria-label="Mobile" className="flex flex-col">
+          {nav.map((n, i) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className="display flex items-center justify-between border-b border-edge py-4 text-3xl"
+              style={{ transitionDelay: `${i * 40}ms` }}
+            >
+              {n.label}
+              <Arrow dir="up-right" className="h-6 w-6 text-earth" />
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-auto">
+          <SocialIcons links={socials} className="mb-6 -ml-2" itemClassName="text-olive hover:bg-stone" />
+          <p className="hand mb-3 -rotate-2 text-3xl text-violet-ink">where to next?</p>
+          <Link href="/trips" className="btn btn-primary w-full text-base">
+            See upcoming trips
+          </Link>
+        </div>
+      </div>
+    </>
+  )
+}

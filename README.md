@@ -1,67 +1,92 @@
-# Payload Blank Template
+# Go Beyond The Trails — trekking journal + trip booking
 
-This template comes configured with the bare minimum to get started on anything you need.
+One website for everything: write stories, manage photos, sell group trips, collect enquiries and newsletter sign-ups — all from a private **Studio** at `/admin`. An **AI writer** (Claude) drafts posts from your photos, itinerary and rough notes.
 
-## Quick start
+*The name shown on the site is set in Studio → Site settings.*
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+## Run it locally
 
-## Quick Start - local setup
+```bash
+npm install --legacy-peer-deps
+npm run seed        # sample content + a local Studio login (details in .env)
+npm run dev         # http://localhost:3000  ·  Studio: http://localhost:3000/admin
+```
 
-To spin up this template locally, follow these steps:
+Your local Studio login is `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in `.env`. Change the password after first login (Studio → Users).
 
-### Clone
+**Node:** Payload needs Node 22.23.5+ or 24.22.3+. Upgrade with `nvm install 24` (or from nodejs.org).
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+### Turn on the AI writer
+Either run `ant auth login` (browser sign-in to a Claude Console account), or add `ANTHROPIC_API_KEY=...` to `.env`. Then restart `npm run dev`.
 
-### Development
+### Turn on deposits (optional)
+Add `STRIPE_SECRET_KEY=sk_test_...` to `.env`. Trips set to *Deposit on my site* now open Stripe Checkout. Without a key they fall back to an enquiry form.
+For local webhooks: `stripe listen --forward-to localhost:3000/api/stripe/webhook` and copy the `whsec_...` into `STRIPE_WEBHOOK_SECRET`. (The confirmation page also marks the booking paid as a backup.)
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+## How to write a story with the AI writer
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+1. Studio → **Journal → Create new**. Give it a working title and save.
+2. **Story tab:** upload your photos to *Gallery* (real photos — readers trust them).
+3. **Trek data tab:** add each day: distance, ascent, highest point and lat/lng. Altitudes draw the elevation graphic; coordinates draw the map.
+4. **AI notes tab:** dump rough notes — bullet points, voice-memo text, any language.
+5. Sidebar → **AI writer → Draft from photos + notes.** About a minute later the story, excerpt, SEO fields, Instagram/Pinterest captions and photo alt text are filled in.
+6. Search the text for `[[CHECK: …]]`: those are facts the AI couldn't confirm (prices, times, names). **Publishing is blocked until they're all resolved.**
+7. Already wrote it yourself? Use **Polish my writing** (fix grammar only / improve flow / make shorter).
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+Teach it your voice in **Site settings → AI writer**.
 
-#### Docker (Optional)
+## Selling trips
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+Each trip has a **How people book** setting:
 
-To do so, follow these steps:
+| Mode | What visitors see |
+|---|---|
+| Deposit on my site | Stripe Checkout for the deposit %, spots tracked automatically |
+| Partner website | "Book with {partner}" button to e.g. TrovaTrip |
+| Enquiry form | Request form → Studio → Bookings |
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+Status (*Open, Coming soon, Waitlist, Sold out*) switches the button to a waitlist form automatically, so no button ever goes nowhere.
 
-## How it works
+> Taking payment yourself for multi-day trips can bring seller-of-travel rules (registration in some US states, trust accounts) and needs liability insurance. Many hosts take deposits but contract a licensed local operator to run the trek. Check the rules where you live.
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+## Deploy to Netlify
 
-### Collections
+Netlify's servers don't keep files between requests, so production needs a hosted database and file storage:
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+1. **Database:** create a free [Turso](https://turso.tech) database → set `DATABASE_URL` (libsql://…) and `DATABASE_AUTH_TOKEN`. Tables are created from `src/migrations` by `npm run migrate`, which Netlify runs before every build.
+2. **Media:** create a Cloudflare R2 bucket (S3-compatible) → set the `S3_*` variables.
+3. **Netlify:** push this folder to GitHub → *Add new site → Import* → it reads `netlify.toml`. Add every variable from `.env.example` in *Site settings → Environment variables* (use a new long `PAYLOAD_SECRET`, and set `NEXT_PUBLIC_SERVER_URL` to your Netlify URL).
+4. **Stripe webhook:** in the Stripe dashboard add an endpoint `https://YOUR-SITE/api/stripe/webhook` for `checkout.session.completed` → copy its secret to `STRIPE_WEBHOOK_SECRET`.
+5. Visit `/admin` on the live site and create your first user.
 
-- #### Users (Authentication)
+After changing collections/fields: `npm run payload migrate:create <name>` and commit the new file in `src/migrations`.
 
-  Users are auth-enabled collections that have access to the admin panel.
+## Project map
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+```
+src/
+  collections/     Posts, Trips, Destinations, Media, Bookings, Inquiries, Subscribers, Users
+  globals/         Site settings (home page text, bio, AI voice)
+  ai/              Claude writer (writer.ts) + Studio endpoints (endpoints.ts)
+  components/admin AI writer panel, dashboard
+  components/site  Design system: symbols, elevation profile, cards, map, booking panel
+  app/(frontend)   Public pages
+  endpoints/       Stripe webhook
+scripts/seed.ts    Sample content (placeholder illustrations, not photos)
+```
 
-- #### Media
+## Design system
+Field-journal style: warm paper `#f5f3ec`, moss actions `#4f6814`, deep olive footer `#212512`, ember `#ee6b17` and violet `#8879e1` as small accents. Bricolage Grotesque (headings), DM Sans (text), Caveat (handwritten asides). Tokens live in `src/app/(frontend)/styles.css`. Every text colour pair meets WCAG AA contrast.
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+## Quality check
 
-### Docker
+With the dev server running: `npm run qa` checks every page at three screen sizes in light and dark mode (errors, overflow, alignment, anchors under sticky bars). Run it before deploying.
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+## Project notes
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+Design rules, motion, security summary and the pending list live in [docs/PROJECT-NOTES.md](docs/PROJECT-NOTES.md). Keep it updated.
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+## Security
 
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+See [SECURITY.md](SECURITY.md) for headers, access rules, rate limits and post-quantum TLS.
+After deploying, run `npm run check:pq -- your-site.netlify.app` to confirm visitors get hybrid post-quantum TLS (X25519MLKEM768).

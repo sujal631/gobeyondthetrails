@@ -1,0 +1,8 @@
+[build]
+  command = "npm run migrate && npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Payload 3 needs Node 22.23.5+ or 24.22.3+
+  NODE_VERSION = "24"
+  NPM_FLAGS = "--legacy-peer-deps"

@@ -1,0 +1,3 @@
+mani-1-om / 2-mani / 3-padme / 4-hum .webp: Om Mani Padme Hum in Tibetan script, one word per flag, inside a printed border.
+Source: https://commons.wikimedia.org/wiki/File:Om-mani-padme-hum-mantra.svg  (public domain)
+Processed: the four words separated (syllable marks between words and the closing stroke left off), border added, 220x275 each. The letterforms are unchanged.

@@ -48,3 +48,16 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local databases (contain password hashes, subscribers, bookings)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# throwaway design prototype of the new admin (never deploy)
+/public/_mockup/
+
+# screenshots, and files prepared for hosting (contain data and keys)
+/shots/
+/deploy/

@@ -1,0 +1,232 @@
+import { Arranged } from '@/components/site/Arranged'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { showPrayerFlags } from '@/fields/prayerFlags'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import { Mountain } from 'lucide-react'
+import { Arrow } from '@/components/site/Brand'
+import type { Post, Trip } from '@/payload-types'
+import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
+import { isPreview } from '@/lib/preview'
+import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, regionLabel, toItinerary } from '@/lib/format'
+import { Img, StoryCard } from '@/components/site/Cards'
+import { ElevationLegend, ElevationProfile } from '@/components/site/ElevationProfile'
+import { PageHero } from '@/components/site/Page'
+import { Itinerary } from '@/components/site/Itinerary'
+import { Rail } from '@/components/site/Rail'
+import { NewsletterNudge } from '@/components/site/Forms'
+import { Sun } from '@/components/site/Symbols'
+import { Ed } from '@/components/site/Editable'
+
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
+
+async function getPost(slug: string, draft: boolean) {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'posts',
+    where: draft ? { slug: { equals: slug } } : { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
+    draft,
+    overrideAccess: draft,
+    limit: 1,
+    depth: 2,
+  })
+  return res.docs[0] as Post | undefined
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const post = await getPost(slug, false)
+  if (!post) return {}
+  const img = mediaUrl(post.heroImage, 'hero')
+  return {
+    title: post.metaTitle || post.title,
+    description: post.metaDescription || post.excerpt || undefined,
+    openGraph: { type: 'article', images: img ? [img] : undefined },
+    alternates: { canonical: `/journal/${post.slug}` },
+  }
+}
+
+export default async function PostPage({ params, searchParams }: Props) {
+  const { slug } = await params
+  const preview = await isPreview(await searchParams)
+  const post = await getPost(slug, preview)
+  if (!post) notFound()
+
+  const s = await getSettings()
+  const copy = await getCopy()
+  const payload = await getPayloadClient()
+  const more = await payload.find({
+    collection: 'posts',
+    where: { and: [{ _status: { equals: 'published' } }, { id: { not_equals: post.id } }] },
+    sort: '-publishedAt',
+    limit: 6,
+    depth: 1,
+  })
+
+  const hero = asMedia(post.heroImage)
+  const days = post.days ?? []
+  const maxAlt = Math.max(0, ...days.map((d) => d.altitudeM ?? 0))
+  const totalKm = days.reduce((a, d) => a + (d.distanceKm ?? 0), 0)
+  const trip = typeof post.relatedTrip === 'object' ? (post.relatedTrip as Trip | null) : null
+  // The same photo can be picked twice in the Studio; show it once.
+  const gallery = ((post.gallery ?? []).map(asMedia).filter(Boolean)).filter((g, i, all) => all.findIndex((x) => x?.id === g?.id) === i)
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: { '@type': 'Person', name: s.authorName },
+    image: mediaUrl(hero, 'hero') ?? undefined,
+  }
+
+  return (
+    <article>
+      <Arranged layout={s.layout} page="story">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {preview && (
+        <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-ink px-4 py-2 text-sm text-cream shadow-lg">
+          Preview — showing your latest draft
+        </div>
+      )}
+
+      {/* Same hero as every other page: photo eases in, words rise in, and it shrinks into a card as you scroll. */}
+      <PageHero
+        media={hero}
+        photoId={`doc.posts.${post.id}.heroImage`}
+        flags={showPrayerFlags(post)}
+        eyebrow={[kindLabel[post.kind], post.country, post.region && regionLabel[post.region]].filter(Boolean).join(' · ')}
+        title={<span data-edit={`doc.posts.${post.id}.title`}>{post.title}</span>}
+        note={post.handNote ? <span data-edit={`doc.posts.${post.id}.handNote`}>{post.handNote}</span> : undefined}
+        sub={
+          <span className="text-base text-cream/85">
+            By {s.authorName}
+            {post.publishedAt ? ` · ${formatDate(post.publishedAt)}` : ''}
+          </span>
+        }
+      />
+
+      {/* At-a-glance trek data */}
+      {days.length > 0 && (
+        <section className="border-b border-edge bg-stone/60" aria-label="Trek data">
+          <div className="mx-auto grid max-w-[1440px] gap-8 px-5 pb-10 pt-[50px] md:px-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-[120px]">
+            <dl className="grid grid-cols-3 gap-6 sm:gap-10">
+              {[
+                ['Days', String(days.length)],
+                ['Distance', totalKm ? `${Math.round(totalKm)} km` : '—'],
+                ['High point', maxAlt ? `${maxAlt.toLocaleString()} m` : '—'],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="eyebrow text-earth">{k}</dt>
+                  <dd className="display mt-1 text-3xl text-olive">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div>
+              <ElevationProfile days={days} className="h-28 w-full md:h-32" />
+              <ElevationLegend days={days} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Body */}
+      <div data-space="story.body" data-section="Story text" className={`mx-auto max-w-[1440px] px-5 pb-14 md:px-12 md:pb-20 lg:px-[120px] ${days.length > 0 ? 'pt-14 md:pt-20' : 'pt-[50px]'}`}>
+        <div className="mx-auto max-w-[680px]">
+          {post.excerpt && <p className="display text-[1.45rem] leading-[1.4] text-earth"><span data-edit={`doc.posts.${post.id}.excerpt`}>{post.excerpt}</span></p>}
+          {post.content && <RichText data={post.content} className="prose-journal mt-10" />}
+        </div>
+      </div>
+
+      {/* Day by day with sticky map */}
+      {days.length > 0 && (
+        <section data-space="story.days" data-section="Day by day" className="bg-stone/60 py-16 md:py-24" aria-labelledby="days-title">
+          <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
+            <p className="eyebrow text-ember-ink">Day by day</p>
+            <h2 id="days-title" className="display mt-3 text-[2.2rem] md:text-[2.6rem]">
+              The route
+            </h2>
+            <div className="mt-10">
+              <Itinerary days={toItinerary(days)} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Gallery */}
+      {gallery.length > 1 && (
+        <section data-space="story.gallery" data-section="Gallery" className="mx-auto max-w-[1440px] px-5 py-16 md:px-12 md:py-24 lg:px-[120px]" aria-label="Photo gallery">
+          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {gallery.map((m, i) => (
+              <figure key={`${m!.id}-${i}`} className="mb-4 break-inside-avoid">
+                <Img media={m} fill={false} className="w-full rounded-[20px]" sizes="(min-width: 1024px) 33vw, 100vw" />
+                {(m!.caption || m!.location) && (
+                  <figcaption className="mt-2 px-1 text-sm text-earth">{[m!.caption, m!.location].filter(Boolean).join(' · ')}</figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Trip promotion */}
+      {trip && trip.slug && (
+        <section className="mx-auto max-w-[1440px] px-5 pb-16 md:px-12 lg:px-[120px]">
+          <Link
+            href={`/trips/${trip.slug}`}
+            className="group relative grid overflow-hidden rounded-[24px] bg-lavender md:grid-cols-[1fr_1.1fr]"
+          >
+            <div className="relative min-h-[240px]">
+              <Img media={trip.heroImage} sizes="(min-width: 768px) 45vw, 100vw" />
+            </div>
+            <div className="p-8 md:p-12">
+              <p className="hand -rotate-2 text-3xl text-violet-ink">walk it with me</p>
+              <h2 className="display mt-3 text-3xl leading-tight md:text-4xl">{trip.title}</h2>
+              <p className="mt-3 flex items-center gap-2 text-earth">
+                <Mountain className="h-4 w-4" aria-hidden />
+                {dateRange(trip.startDate, trip.endDate)} · from {money(trip.price, trip.currency ?? 'usd')}
+              </p>
+              <span className="btn btn-primary mt-6">
+                See the trip <Arrow dir="up-right" className="h-4 w-4" />
+              </span>
+            </div>
+          </Link>
+        </section>
+      )}
+
+      {/* Nudge to the footer sign-up + more */}
+      <section className="mx-auto max-w-[1440px] px-5 pb-10 md:px-12 lg:px-[120px]">
+        <div className="flex flex-col gap-6 rounded-[24px] bg-sage p-8 md:flex-row md:items-center md:justify-between md:p-12">
+          <div className="flex items-start gap-4">
+            <Sun className="h-12 w-12 shrink-0 text-ember" />
+            <div>
+              <h2 className="display text-2xl md:text-3xl"><Ed id="copy.journal.storyNudgeTitle">{copy.journal.storyNudgeTitle}</Ed></h2>
+              <p className="mt-1 text-olive"><Ed id="copy.journal.storyNudgeBody">{copy.journal.storyNudgeBody}</Ed></p>
+            </div>
+          </div>
+          {/* One sign-up form on the site (footer); this glides there. */}
+          <NewsletterNudge label={<Ed id="copy.journal.storyNudgeButton">{copy.journal.storyNudgeButton}</Ed>} source="story" className="btn btn-primary shrink-0" />
+        </div>
+      </section>
+
+      {more.docs.length > 0 && (
+        <section data-space="story.more" data-section="Keep reading" className="py-16 md:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
+            <h2 className="display text-[2.2rem]">Keep reading</h2>
+          </div>
+          <div className="mt-8">
+            <Rail label="More stories">
+              {more.docs.map((p) => (
+                <StoryCard key={p.id} post={p} />
+              ))}
+            </Rail>
+          </div>
+        </section>
+      )}
+      </Arranged>
+    </article>
+  )
+}

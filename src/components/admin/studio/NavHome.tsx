@@ -1,0 +1,31 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+/** "Home", "Edit my site" and "View my site" at the top of the Studio sidebar. */
+export function NavHome() {
+  const home = usePathname() === '/admin'
+  return (
+    <div className="st-navtop">
+      <Link href="/admin" aria-current={home ? 'page' : undefined}>
+        <svg viewBox="0 0 16 16" aria-hidden>
+          <path d="M8 1.6 1.5 7v7.4h4.4V10h4.2v4.4h4.4V7z" />
+        </svg>
+        Home
+      </Link>
+      <Link href="/admin/edit-site">
+        <svg viewBox="0 0 16 16" aria-hidden>
+          <path d="M11.6 1.6 14.4 4.4 6 12.8l-3.6.8.8-3.6zM2 14.4h12V16H2z" />
+        </svg>
+        Edit my site
+      </Link>
+      <a href="/" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 16 16" aria-hidden>
+          <path d="M9 2h5v5h-1.6V4.7L7.6 9.5 6.5 8.4l4.8-4.8H9zM3 3h4v1.6H4v7.4h7.4V9H13v4.6H2.4V3z" />
+        </svg>
+        View my site
+      </a>
+    </div>
+  )
+}

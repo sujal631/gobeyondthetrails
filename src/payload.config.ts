@@ -1,5 +1,6 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -7,28 +8,84 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Posts } from './collections/Posts'
+import { Trips } from './collections/Trips'
+import { Destinations } from './collections/Destinations'
+import { Bookings } from './collections/Bookings'
+import { Inquiries } from './collections/Inquiries'
+import { Subscribers } from './collections/Subscribers'
+import { Settings } from './globals/Settings'
+import { Copy } from './globals/Copy'
+import { stripeWebhook } from './endpoints/stripeWebhook'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// Media goes to S3-compatible storage (e.g. Cloudflare R2) when configured —
+// required on Netlify, whose filesystem does not persist uploads.
+const useS3 = Boolean(process.env.S3_BUCKET)
+
+// The secret signs every Studio login (HMAC-SHA256). 32+ random bytes keeps it
+// strong even against quantum attacks (Grover's algorithm halves the effective
+// strength, so a 256-bit key still gives 128-bit security).
+const secret = process.env.PAYLOAD_SECRET || ''
+if (process.env.NODE_ENV === 'production' && secret.length < 32 && process.env.NEXT_PHASE !== 'phase-production-build') {
+  throw new Error('PAYLOAD_SECRET must be at least 32 characters. Generate one with: openssl rand -hex 32')
+}
+
 export default buildConfig({
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   admin: {
     user: Users.slug,
-    importMap: {
-      baseDir: path.resolve(dirname),
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' · Studio' },
+    components: {
+      // The Studio: our own home screen, header tools and sidebar links.
+      views: {
+        dashboard: { Component: '@/components/admin/studio/Dashboard#Dashboard' },
+        editSite: { Component: '@/components/admin/studio/EditSite#EditSite', path: '/edit-site' },
+      },
+      actions: ['@/components/admin/studio/HeaderActions#HeaderActions'],
+      beforeNavLinks: ['@/components/admin/studio/NavHome#NavHome'],
+      graphics: {
+        Icon: '@/components/admin/studio/Brand#Icon',
+        Logo: '@/components/admin/studio/Brand#Logo',
+      },
     },
   },
-  collections: [Users, Media],
+  collections: [Posts, Trips, Destinations, Media, Bookings, Inquiries, Subscribers, Users],
+  globals: [Settings, Copy],
+  endpoints: [stripeWebhook],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
-  },
+  secret,
+  // The site and Studio only use the REST API; GraphQL would expose a second,
+  // introspectable copy of the whole schema for no benefit.
+  graphQL: { disable: true },
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: sqliteAdapter({
+    // Local dev auto-syncs the schema. Production runs `npm run migrate` before each build (netlify.toml).
     client: {
+      // Local: file:./go-beyond-the-trails.db  ·  Production: a Turso/libSQL URL + token
       url: process.env.DATABASE_URL || '',
+      authToken: process.env.DATABASE_AUTH_TOKEN,
     },
   }),
   sharp,
-  plugins: [],
+  plugins: useS3
+    ? [
+        s3Storage({
+          collections: { media: true },
+          bucket: process.env.S3_BUCKET || '',
+          config: {
+            endpoint: process.env.S3_ENDPOINT,
+            region: process.env.S3_REGION || 'auto',
+            credentials: {
+              accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+            },
+            forcePathStyle: true,
+          },
+        }),
+      ]
+    : [],
 })
