@@ -16,6 +16,7 @@ import * as migration_20261215_000455_phone_framing from './20261215_000455_phon
 import * as migration_20261215_043457_profile_photo_and_visits from './20261215_043457_profile_photo_and_visits';
 import * as migration_20261215_045314_hide_places from './20261215_045314_hide_places';
 import * as migration_20261215_045902_visit_gaps from './20261215_045902_visit_gaps';
+import * as migration_20261215_050524_profile_photo_position from './20261215_050524_profile_photo_position';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261215_045902_visit_gaps.up,
     down: migration_20261215_045902_visit_gaps.down,
-    name: '20261215_045902_visit_gaps'
+    name: '20261215_045902_visit_gaps',
+  },
+  {
+    up: migration_20261215_050524_profile_photo_position.up,
+    down: migration_20261215_050524_profile_photo_position.down,
+    name: '20261215_050524_profile_photo_position'
   },
 ];

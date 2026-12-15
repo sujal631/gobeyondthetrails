@@ -4,16 +4,18 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@payloadcms/ui'
 import { toId } from '../canvas/media'
+import { faceOf } from '@/lib/face'
 
 /**
  * Rides along with the account picture on every admin page. It redraws the top
- * bar when a different photo is saved, and marks this browser as the owner's so
+ * bar when the photo or its position is saved, and marks this browser as the owner's so
  * their own visits to the site aren't counted.
  */
-export function AvatarRefresh({ shown }: { shown?: number }) {
+export function AvatarRefresh({ shown }: { shown: string }) {
   const { user } = useAuth()
   const router = useRouter()
-  const now = toId((user as { avatar?: unknown } | null)?.avatar)
+  const mine = user as { avatar?: unknown; avatarFrame?: unknown } | null
+  const now = `${toId(mine?.avatar)}:${JSON.stringify(faceOf(mine?.avatarFrame))}`
   const known = Boolean(user)
   useEffect(() => {
     try {

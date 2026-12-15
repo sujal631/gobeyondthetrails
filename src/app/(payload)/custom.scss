@@ -316,12 +316,37 @@ h4 {
   align-items: center;
   gap: 20px;
 }
+.cv-face-move {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  &:active {
+    cursor: grabbing;
+  }
+  img {
+    pointer-events: none;
+  }
+}
+.cv-zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 320px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    accent-color: var(--st-accent);
+  }
+}
 .cv-face {
   display: grid;
   place-items: center;
   flex: none;
-  width: 104px;
-  height: 104px;
+  width: 168px;
+  height: 168px;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--st-edge2);
@@ -597,7 +622,12 @@ dialog.st-cmd {
 .st-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
+  .st-btn {
+    gap: 8px;
+    height: 40px;
+    padding: 0 20px;
+  }
 }
 .st-stats {
   display: grid;
@@ -630,7 +660,9 @@ dialog.st-cmd {
 .st-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 12px;
+  /* "Up next" is only as tall as what it says, however long the inbox gets. */
+  align-items: start;
+  gap: 16px;
 }
 .st-panel {
   overflow: hidden;

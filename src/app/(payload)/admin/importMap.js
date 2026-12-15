@@ -48,7 +48,7 @@ import { PhotosBoard as PhotosBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/c
 import { BookingsBoard as BookingsBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
 import { MessagesBoard as MessagesBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
 import { SubscribersBoard as SubscribersBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
-import { Portrait as Portrait_0c5d6d53cd3eacbae3896372957ab874 } from '@/components/admin/canvas/Photos'
+import { Portrait as Portrait_aabf0561e102d9fb6c5596c410895ec5 } from '@/components/admin/canvas/Portrait'
 import { UsersBoard as UsersBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
 import { Pairs as Pairs_02667b676437b49e51756bac049ed41f } from '@/components/admin/canvas/Lists'
 import { Wording as Wording_8ec495aaa85ebe8a742545cde91fc92a } from '@/components/admin/canvas/Text'
@@ -116,7 +116,7 @@ export const importMap = {
   "@/components/admin/board/boards#BookingsBoard": BookingsBoard_c79c2942e6db0a9298c52fdb4c7b1705,
   "@/components/admin/board/boards#MessagesBoard": MessagesBoard_c79c2942e6db0a9298c52fdb4c7b1705,
   "@/components/admin/board/boards#SubscribersBoard": SubscribersBoard_c79c2942e6db0a9298c52fdb4c7b1705,
-  "@/components/admin/canvas/Photos#Portrait": Portrait_0c5d6d53cd3eacbae3896372957ab874,
+  "@/components/admin/canvas/Portrait#Portrait": Portrait_aabf0561e102d9fb6c5596c410895ec5,
   "@/components/admin/board/boards#UsersBoard": UsersBoard_c79c2942e6db0a9298c52fdb4c7b1705,
   "@/components/admin/canvas/Lists#Pairs": Pairs_02667b676437b49e51756bac049ed41f,
   "@/components/admin/canvas/Text#Wording": Wording_8ec495aaa85ebe8a742545cde91fc92a,

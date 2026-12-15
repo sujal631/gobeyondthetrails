@@ -484,6 +484,15 @@ export interface Subscriber {
 export interface User {
   id: number;
   avatar?: (number | null) | Media;
+  avatarFrame?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   name?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -886,6 +895,7 @@ export interface SubscribersSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   avatar?: T;
+  avatarFrame?: T;
   name?: T;
   updatedAt?: T;
   createdAt?: T;

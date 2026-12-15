@@ -19,7 +19,9 @@ export const Users: CollectionConfig = {
     },
   },
   fields: [
-    { name: 'avatar', type: 'upload', relationTo: 'media', admin: { components: { Field: { path: '@/components/admin/canvas/Photos#Portrait' } } } },
+    { name: 'avatar', type: 'upload', relationTo: 'media', admin: { components: { Field: { path: '@/components/admin/canvas/Portrait#Portrait' } } } },
+    // Where the photo sits in its circle (lib/face.ts); set by dragging it above.
+    { name: 'avatarFrame', type: 'json', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Nothing' } } } },
     { name: 'name', type: 'text', maxLength: 120, admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Name', placeholder: 'Their name' } } } } },
   ],
 }
