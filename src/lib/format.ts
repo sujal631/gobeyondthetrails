@@ -31,14 +31,6 @@ export const dateRange = (start: string, end: string) => {
 export const nights = (start: string, end: string) =>
   Math.max(0, Math.round((new Date(end).getTime() - new Date(start).getTime()) / 86_400_000))
 
-export const regionLabel: Record<string, string> = {
-  himalaya: 'Himalayas',
-  andes: 'Andes',
-  'central-america': 'Central America',
-  patagonia: 'Patagonia',
-  elsewhere: 'Elsewhere',
-}
-
 export const kindLabel: Record<string, string> = {
   story: 'Story',
   guide: 'Trek guide',
@@ -52,6 +44,15 @@ export const statusLabel: Record<string, string> = {
   waitlist: 'Waitlist',
   'sold-out': 'Sold out',
   completed: 'Completed',
+}
+
+/** Tag colours: solid and bright, so they stand out on photos and on dark pages alike. */
+export const statusTone: Record<string, string> = {
+  open: 'bg-[#2e7d32] text-white',
+  'coming-soon': 'bg-[#ffc83d] text-[#1c1a18]',
+  waitlist: 'bg-[#6247d9] text-white',
+  'sold-out': 'bg-[#c2410c] text-white',
+  completed: 'bg-[#5f6368] text-white',
 }
 
 export const formatDate = (d?: string | null) =>

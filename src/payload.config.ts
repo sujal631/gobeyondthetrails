@@ -40,7 +40,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' · Studio' },
+    meta: { titleSuffix: ' · Behind The Trails' },
     avatar: { Component: '@/components/admin/studio/Avatar#Avatar' },
     components: {
       // The Studio: our own home screen, header tools and sidebar links.

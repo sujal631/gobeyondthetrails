@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { CalendarDays, Mountain, Users } from 'lucide-react'
 import { Arrow } from './Brand'
 import type { Destination, Post, Trip } from '@/payload-types'
-import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, nights, regionLabel, statusLabel } from '@/lib/format'
+import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, nights, statusLabel, statusTone } from '@/lib/format'
+import { regionName } from '@/lib/regions'
 import { ElevationProfile } from './ElevationProfile'
 import { framing } from '@/lib/framing'
 import { Peak, symbolFor, type SymbolName } from './Symbols'
@@ -83,7 +84,7 @@ export function StoryCard({ post, className = '' }: { post: Post; className?: st
         <h3 className="display text-2xl leading-[1.15]">{post.title}</h3>
         <div className="mt-3 flex items-end justify-between gap-4 text-sm text-cream/85">
           <span>
-            {[post.country, post.region && regionLabel[post.region]].filter(Boolean).join(' · ')}
+            {[post.country, post.region && regionName(post.region)].filter(Boolean).join(' · ')}
           </span>
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-cream/15 backdrop-blur-sm transition-[background-color,color] duration-200 group-hover:bg-cream group-hover:text-olive">
             <Arrow dir="up-right" className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px" />
@@ -117,14 +118,6 @@ export function PostRow({ post }: { post: Post }) {
 /* ---------------------------------------------------------------- */
 /* Trip card                                                          */
 
-const statusStyle: Record<string, string> = {
-  open: 'bg-citron text-olive',
-  'coming-soon': 'bg-lavender text-violet-ink',
-  waitlist: 'bg-peach text-ember-ink',
-  'sold-out': 'bg-stone text-earth',
-  completed: 'bg-stone text-earth',
-}
-
 export function TripCard({
   trip,
   priority = false,
@@ -138,7 +131,7 @@ export function TripCard({
 }) {
   const few = trip.status === 'open' && typeof trip.spotsLeft === 'number' && trip.spotsLeft > 0 && trip.spotsLeft <= 4
   const high = Math.max(0, ...(trip.days ?? []).map((d) => d.altitudeM ?? 0))
-  const where = [trip.country, trip.region && regionLabel[trip.region]].filter(Boolean).join(' · ')
+  const where = [trip.country, trip.region && regionName(trip.region)].filter(Boolean).join(' · ')
   return (
     // Five rows on a shared subgrid (photo · place · title · facts · price), so
     // titles, fact lists and prices line up across a row of cards whatever their length.
@@ -149,7 +142,7 @@ export function TripCard({
     >
       <div className="relative aspect-[5/4] overflow-hidden bg-stone">
         <Img media={trip.heroImage} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" priority={priority} className="transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]" />
-        <span className={`eyebrow absolute left-4 top-4 rounded-lg px-2.5 py-1.5 text-[0.68rem] ${statusStyle[trip.status]}`}>
+        <span className={`eyebrow absolute left-4 top-4 rounded-lg px-2.5 py-1.5 text-[0.68rem] ${statusTone[trip.status]}`}>
           {few ? `${trip.spotsLeft} ${trip.spotsLeft === 1 ? 'spot' : 'spots'} left` : statusLabel[trip.status]}
         </span>
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent" />
@@ -261,7 +254,7 @@ export function JournalCard({ post, className = '', style }: { post: Post; class
         </span>
       </div>
       <p className="eyebrow mt-5 text-ember-ink">
-        {[post.country, post.region && regionLabel[post.region]].filter(Boolean).join(' · ') || ' '}
+        {[post.country, post.region && regionName(post.region)].filter(Boolean).join(' · ') || ' '}
       </p>
       <h3 className="display mt-2 line-clamp-2 min-h-[2.3em] text-[1.45rem] leading-[1.15] transition-colors group-hover:text-moss">{post.title}</h3>
       <p className="mt-2 line-clamp-2 min-h-[3.1em] text-earth">{post.excerpt}</p>

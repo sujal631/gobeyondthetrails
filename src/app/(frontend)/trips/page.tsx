@@ -4,7 +4,8 @@ import Link from 'next/link'
 import type { Where } from 'payload'
 import type { Trip } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
-import { dateRange, money, regionLabel, statusLabel } from '@/lib/format'
+import { dateRange, money, statusLabel, statusTone } from '@/lib/format'
+import { regionName, regionsIn } from '@/lib/regions'
 import { SectionHead, TripCard } from '@/components/site/Cards'
 import { FilterBar, PageHero, RidgeBand, Spotlight, type Filter } from '@/components/site/Page'
 import { BookingSteps, DepartureRow, defaultSteps, highPoint } from '@/components/site/Trips'
@@ -24,7 +25,7 @@ const SHOWN = ['open', 'waitlist', 'sold-out', 'coming-soon']
 
 export default async function TripsPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams
-  const region = typeof sp.region === 'string' && sp.region in regionLabel ? sp.region : undefined
+  const region = typeof sp.region === 'string' && sp.region.length <= 40 ? sp.region || undefined : undefined
   const status = sp.status === 'open' || sp.status === 'coming-soon' ? sp.status : undefined
 
   const payload = await getPayloadClient()
@@ -70,9 +71,9 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
   ]
   const regions: Filter[] = [
     { label: 'All regions', href: href({ region: undefined }), active: !region },
-    ...Object.entries(regionLabel)
-      .filter(([r]) => r === region || count(r, status) > 0)
-      .map(([r, l]) => ({ label: l, href: href({ region: r }), active: region === r, count: count(r, status) })),
+    ...regionsIn([...upcomingAll.map((t) => t.region), region])
+      .filter((r) => r === region || count(r, status) > 0)
+      .map((r) => ({ label: regionName(r), href: href({ region: r }), active: region === r, count: count(r, status) })),
   ]
 
   const openCount = upcomingAll.filter((t) => t.status === 'open').length
@@ -114,7 +115,7 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
               title={next.title}
               meta={`${dateRange(next.startDate, next.endDate)} · from ${money(next.price, next.currency ?? 'usd')}`}
               badge={
-                <span className="eyebrow rounded-lg bg-citron px-2 py-1 text-[0.62rem] text-[#1c1a18]">
+                <span className={`eyebrow rounded-lg px-2 py-1 text-[0.62rem] ${statusTone[next.status]}`}>
                   {typeof next.spotsLeft === 'number' && next.status === 'open' && next.spotsLeft <= 4
                     ? `${next.spotsLeft} spots left`
                     : statusLabel[next.status]}

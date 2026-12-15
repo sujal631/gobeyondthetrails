@@ -105,7 +105,7 @@ export function AiWriter() {
 
   return (
     <div style={box}>
-      <div style={{ fontWeight: 700, fontSize: 15 }}>AI writer</div>
+      <div style={{ fontWeight: 700, fontSize: 16 }}>AI writer</div>
       <p style={{ fontSize: 12, opacity: 0.8, margin: '6px 0 0' }}>
         Add photos (under Write), days (under The trek) and rough notes (Notes for AI), then draft. It never invents facts —
         anything it can&apos;t confirm is marked <code>[[CHECK: …]]</code>.

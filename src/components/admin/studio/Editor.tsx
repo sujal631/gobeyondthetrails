@@ -1055,12 +1055,12 @@ export function Editor({ start }: { start: string }) {
             </button>
           </span>
         ) : count ? (
-          <button type="button" className="st-btn st-back" aria-label="Back to Studio" onClick={() => setLeaving(true)}>
-            {narrow ? <ArrowLeft size={18} aria-hidden /> : '← Studio'}
+          <button type="button" className="st-btn st-back" aria-label="Back to Home" onClick={() => setLeaving(true)}>
+            {narrow ? <ArrowLeft size={18} aria-hidden /> : '← Home'}
           </button>
         ) : (
-          <Link className="st-btn st-back" href="/admin" aria-label="Back to Studio">
-            {narrow ? <ArrowLeft size={18} aria-hidden /> : '← Studio'}
+          <Link className="st-btn st-back" href="/admin" aria-label="Back to Home">
+            {narrow ? <ArrowLeft size={18} aria-hidden /> : '← Home'}
           </Link>
         )
         const choose = (

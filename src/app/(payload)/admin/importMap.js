@@ -27,6 +27,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { Gallery as Gallery_0c5d6d53cd3eacbae3896372957ab874 } from '@/components/admin/canvas/Photos'
 import { Line as Line_8ec495aaa85ebe8a742545cde91fc92a } from '@/components/admin/canvas/Text'
 import { Pick as Pick_96687e87a4538e497cabca77ca15b79c } from '@/components/admin/canvas/Choices'
+import { Region as Region_cf82534480d5f8ac9850a4edb2135e79 } from '@/components/admin/canvas/Region'
 import { Chips as Chips_96687e87a4538e497cabca77ca15b79c } from '@/components/admin/canvas/Choices'
 import { Days as Days_02667b676437b49e51756bac049ed41f } from '@/components/admin/canvas/Lists'
 import { SearchPreview as SearchPreview_8ec495aaa85ebe8a742545cde91fc92a } from '@/components/admin/canvas/Text'
@@ -95,6 +96,7 @@ export const importMap = {
   "@/components/admin/canvas/Photos#Gallery": Gallery_0c5d6d53cd3eacbae3896372957ab874,
   "@/components/admin/canvas/Text#Line": Line_8ec495aaa85ebe8a742545cde91fc92a,
   "@/components/admin/canvas/Choices#Pick": Pick_96687e87a4538e497cabca77ca15b79c,
+  "@/components/admin/canvas/Region#Region": Region_cf82534480d5f8ac9850a4edb2135e79,
   "@/components/admin/canvas/Choices#Chips": Chips_96687e87a4538e497cabca77ca15b79c,
   "@/components/admin/canvas/Lists#Days": Days_02667b676437b49e51756bac049ed41f,
   "@/components/admin/canvas/Text#SearchPreview": SearchPreview_8ec495aaa85ebe8a742545cde91fc92a,

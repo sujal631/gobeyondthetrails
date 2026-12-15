@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from 'react'
 import { useField, useFormFields } from '@payloadcms/ui'
-import { CircleCheck, Flame, Leaf, Mountain, Sun, Tent, Waves } from 'lucide-react'
+import { CircleCheck } from 'lucide-react'
+import { symbolFor, type SymbolName } from '@/components/site/Symbols'
 import { api } from '../studio/api'
 
 type Option = string | { label: unknown; value: string }
 type Props = { path: string; field: { label?: unknown; options?: Option[]; required?: boolean } }
 
-const SYMBOLS: Record<string, typeof Sun> = { peak: Mountain, sun: Sun, tent: Tent, wave: Waves, leaf: Leaf, volcano: Flame }
-const nice = (o: Option) => (typeof o === 'string' ? { value: o, label: o.length <= 3 ? o.toUpperCase() : o[0].toUpperCase() + o.slice(1) } : { value: o.value, label: String(o.label) })
+const nice = (o: Option) => (typeof o === 'string' ? { value: o, label: /^(usd|eur|gbp|npr|aud|cad|inr)$/.test(o) ? o.toUpperCase() : o[0].toUpperCase() + o.slice(1) } : { value: o.value, label: String(o.label) })
 
 /** Every option in sight, one tap to choose. */
 export function Chips({ path, field, label, hints, look = 'chips' }: Props & { label?: string; hints?: Record<string, string>; look?: 'chips' | 'cards' | 'symbols' }) {
@@ -19,11 +19,11 @@ export function Chips({ path, field, label, hints, look = 'chips' }: Props & { l
       <legend className="cv-label">{label ?? String(field.label ?? '')}</legend>
       <div>
         {(field.options ?? []).map(nice).map((o) => {
-          const Icon = look === 'symbols' ? SYMBOLS[o.value] : null
+          const Icon = look === 'symbols' ? symbolFor[o.value as SymbolName] : null
           const on = value === o.value
           return (
             <button type="button" key={o.value} aria-pressed={on} onClick={() => setValue(on && !field.required ? null : o.value)}>
-              {Icon && <Icon size={20} aria-hidden />}
+              {Icon && <Icon className="cv-symbol" />}
               <span>
                 {o.label}
                 {hints?.[o.value] && <small>{hints[o.value]}</small>}

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { Destination, Post, Trip } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
-import { regionLabel } from '@/lib/format'
+import { regionName, regionsIn } from '@/lib/regions'
 import { isUpcoming, linkedTo, pinOf, routeOf } from '@/lib/places'
 import { DestinationCard, SectionHead } from '@/components/site/Cards'
 import { FilterBar, PageHero, RidgeBand, Spotlight, type Filter } from '@/components/site/Page'
@@ -37,7 +37,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
     payload.find({ collection: 'posts', where: published, pagination: false, depth: 0, select: { destination: true, days: { lat: true, lng: true } } }),
   ])
   const everything = dests.docs as Destination[]
-  const region = typeof sp.region === 'string' && sp.region in regionLabel ? sp.region : undefined
+  const region = typeof sp.region === 'string' && everything.some((d) => d.region === sp.region) ? sp.region : undefined
   const countryList = [...new Set(everything.map((d) => d.country).filter((c): c is string => Boolean(c)))].sort()
   const country = typeof sp.country === 'string' && countryList.includes(sp.country) ? sp.country : undefined
   // Filtered set drives the map and the region board; the hero always shows the whole collection.
@@ -46,7 +46,8 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
   const posts = postsRes.docs as Post[]
 
   const stats = new Map(everything.map((d) => [d.id, { trips: linkedTo(trips, d).length, stories: linkedTo(posts, d).length }]))
-  const byRegion = Object.keys(regionLabel)
+  const inUse = regionsIn(everything.map((d) => d.region))
+  const byRegion = regionsIn(all.map((d) => d.region))
     .map((r) => [r, all.filter((d) => d.region === r)] as const)
     .filter(([, list]) => list.length)
   const featured = [...everything].sort((a, b) => {
@@ -76,9 +77,9 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
   const count = (r?: string, c?: string) => everything.filter((d) => (!r || d.region === r) && (!c || d.country === c)).length
   const regionFilters: Filter[] = [
     { label: 'All regions', href: href({ region: undefined }), active: !region, count: count(undefined, country) },
-    ...Object.entries(regionLabel)
-      .filter(([r]) => r === region || count(r, country) > 0)
-      .map(([r, l]) => ({ label: l, href: href({ region: r }), active: region === r, count: count(r, country) })),
+    ...inUse
+      .filter((r) => r === region || count(r, country) > 0)
+      .map((r) => ({ label: regionName(r), href: href({ region: r }), active: region === r, count: count(r, country) })),
   ]
   const countryFilters: Filter[] = [
     { label: 'All countries', href: href({ country: undefined }), active: !country },
@@ -100,7 +101,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         stats={[
           { value: String(everything.length), label: everything.length === 1 ? 'destination' : 'destinations' },
           { value: String(countries), label: countries === 1 ? 'country' : 'countries' },
-          { value: String(regionsUsed), label: regionsUsed === 1 ? 'mountain region' : 'mountain regions' },
+          { value: String(regionsUsed), label: regionsUsed === 1 ? 'region' : 'regions' },
         ]}
         aside={
           featured && (
@@ -110,7 +111,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
               media={featured.heroImage}
               title={featured.name}
               meta={[
-                [featured.country, featured.region && regionLabel[featured.region]].filter(Boolean).join(' · '),
+                [featured.country, featured.region && regionName(featured.region)].filter(Boolean).join(' · '),
                 `${stats.get(featured.id)!.trips} ${stats.get(featured.id)!.trips === 1 ? 'trip' : 'trips'} · ${stats.get(featured.id)!.stories} ${stats.get(featured.id)!.stories === 1 ? 'story' : 'stories'}`,
               ].join(' — ')}
               cta={`Explore ${featured.name}`}
@@ -149,12 +150,12 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
 
       <section data-space="places.list" data-section="All places" className="mx-auto grid max-w-[1440px] gap-16 px-5 pb-20 pt-16 md:px-12 md:pb-24 md:pt-24 lg:px-[120px]">
         {byRegion.map(([r, list]) => {
-          const Sym = symbolFor[regionSymbol[r] ?? 'peak'] ?? Peak
+          const Sym = symbolFor[regionSymbol[r] ?? (list[0].symbol as SymbolName) ?? 'peak'] ?? Peak
           return (
             <div key={r} id={r} className="grid anchor-target gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
               <div className="lg:sticky lg:top-36 lg:self-start">
                 <Sym className="h-10 w-auto text-moss" />
-                <h2 className="display mt-4 text-[2.4rem] leading-none text-moss">{regionLabel[r]}</h2>
+                <h2 className="display mt-4 text-[2.4rem] leading-none text-moss">{regionName(r)}</h2>
                 <p className="mt-2 text-sm text-earth">
                   {list.length} {list.length === 1 ? 'destination' : 'destinations'}
                 </p>

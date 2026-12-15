@@ -2,7 +2,8 @@ import { APIError, type CollectionConfig } from 'payload'
 import { prayerFlagsField } from '../fields/prayerFlags'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { publishedOrLoggedIn, loggedIn, slugField } from '../fields/slug'
-import { difficultyOptions, itineraryField, regionOptions } from '../fields/itinerary'
+import { difficultyOptions, itineraryField } from '../fields/itinerary'
+import { regionField } from '../fields/region'
 
 export const Trips: CollectionConfig = {
   slug: 'trips',
@@ -53,7 +54,7 @@ export const Trips: CollectionConfig = {
                 { name: 'destination', type: 'relationship', relationTo: 'destinations', admin: { components: { Field: { path: '@/components/admin/canvas/Choices#Pick', clientProps: { label: 'Place on your site', collection: 'destinations', titleField: 'name' } } } } },
               ],
             },
-            { name: 'region', type: 'select', options: regionOptions, admin: { components: { Field: { path: '@/components/admin/canvas/Choices#Chips', clientProps: { label: 'Region' } } } } },
+            regionField,
             { name: 'difficulty', type: 'select', options: difficultyOptions, admin: { components: { Field: { path: '@/components/admin/canvas/Choices#Chips', clientProps: { label: 'How hard is it?' } } } } },
             { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true, admin: { components: { Field: { path: '@/components/admin/canvas/Photos#Gallery', clientProps: { label: 'Gallery', help: 'Drag to put them in order.' } } } } },
             { name: 'description', type: 'richText', label: 'About the trip', admin: { className: 'cv-writing' } },

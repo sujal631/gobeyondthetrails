@@ -37,7 +37,7 @@ export function ItineraryCheck() {
   }
 
   return (
-    <div style={{ background: tone, borderRadius: 12, padding: '12px 14px', fontSize: 13, lineHeight: 1.45, color: '#1c1a18', marginBottom: 16 }}>
+    <div style={{ background: tone, borderRadius: 12, padding: '12px 14px', fontSize: 14, lineHeight: 1.45, color: '#1c1a18', marginBottom: 16 }}>
       <strong style={{ display: 'block', marginBottom: 4 }}>Itinerary check</strong>
       {text}
     </div>

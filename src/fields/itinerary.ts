@@ -7,14 +7,6 @@ export const difficultyOptions = [
   { label: 'Strenuous', value: 'strenuous' },
 ]
 
-export const regionOptions = [
-  { label: 'Himalayas', value: 'himalaya' },
-  { label: 'Andes', value: 'andes' },
-  { label: 'Central America', value: 'central-america' },
-  { label: 'Patagonia', value: 'patagonia' },
-  { label: 'Elsewhere', value: 'elsewhere' },
-]
-
 /**
  * One day / stage of a trek. Used by both journal posts and trips.
  * Altitudes feed the elevation-profile graphic; coordinates feed the map.

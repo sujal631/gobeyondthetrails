@@ -9,7 +9,8 @@ import { Arrow } from '@/components/site/Brand'
 import type { Post, Trip } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
 import { isPreview } from '@/lib/preview'
-import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, regionLabel, toItinerary } from '@/lib/format'
+import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, toItinerary } from '@/lib/format'
+import { regionName } from '@/lib/regions'
 import { Img, StoryCard } from '@/components/site/Cards'
 import { ElevationLegend, ElevationProfile } from '@/components/site/ElevationProfile'
 import { PageHero } from '@/components/site/Page'
@@ -98,7 +99,7 @@ export default async function PostPage({ params, searchParams }: Props) {
         media={hero}
         photoId={`doc.posts.${post.id}.heroImage`}
         flags={showPrayerFlags(post)}
-        eyebrow={[kindLabel[post.kind], post.country, post.region && regionLabel[post.region]].filter(Boolean).join(' · ')}
+        eyebrow={[kindLabel[post.kind], post.country, post.region && regionName(post.region)].filter(Boolean).join(' · ')}
         title={<span data-edit={`doc.posts.${post.id}.title`}>{post.title}</span>}
         note={post.handNote ? <span data-edit={`doc.posts.${post.id}.handNote`}>{post.handNote}</span> : undefined}
         sub={

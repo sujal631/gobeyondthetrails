@@ -103,7 +103,7 @@ export default async function AboutPage() {
           {s.aboutStory ? (
             <Prose data={s.aboutStory} className="prose-journal mt-6" />
           ) : (
-            <p className="mt-6 text-earth">Write your story in Studio → Site settings → About page.</p>
+            <p className="mt-6 text-earth">The story is still being written.</p>
           )}
         </article>
       </section>

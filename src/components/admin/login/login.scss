@@ -1,31 +1,192 @@
-/* Sign-in: the site's cover beside (or above) the form. */
+/* Sign-in: the site's photos beside (or above) a mountain dawn and the form. */
 html body .template-minimal.login {
+  --sky-top: #f5f3ec;
+  --sky-low: #ffd9ae;
+  --ridge-far: #c9cd9c;
+  --ridge-mid: #8c9c4c;
+  --ridge-near: #404823;
+  --trail: #fffaf0;
+  --sun: #f28a3a;
   min-height: 100svh;
   padding: 40px clamp(20px, 4vw, 64px);
   justify-content: flex-end;
   .template-minimal__wrap {
+    position: relative;
+    z-index: 1;
     width: min(360px, 100%);
     margin: auto 0;
     margin-inline-end: max(0px, calc(21vw - 180px - clamp(20px, 4vw, 64px)));
+    /* Room for the mountains under the form. */
+    padding-bottom: min(12vh, 120px);
+  }
+  .login__brand {
+    margin-bottom: 4px;
   }
   .btn[type='submit'],
   .form-submit .btn {
     width: 100%;
-    min-height: 48px;
+    min-height: 52px;
+    border: 0;
     border-radius: 99px;
+    background: #4f6814;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgb(79 104 20 / 0.32);
+    transition:
+      translate 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s ease,
+      background-color 0.2s ease;
+    .btn__label::after {
+      content: ' →';
+    }
+    &:hover {
+      background: #3f5410;
+      translate: 0 -2px;
+      box-shadow: 0 16px 32px rgb(79 104 20 / 0.38);
+    }
+    &:active {
+      translate: 0;
+    }
   }
   input {
-    min-height: 48px;
+    min-height: 52px;
     font-size: 16px;
-    border-radius: 12px;
+    border-radius: 14px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+    &:focus {
+      border-color: #6f8f22;
+      box-shadow: 0 0 0 4px rgb(111 143 34 / 0.22);
+    }
   }
 }
+html[data-theme='dark'] body .template-minimal.login {
+  --sky-top: #0f130c;
+  --sky-low: #4a2e1a;
+  --ridge-far: #333b1f;
+  --ridge-mid: #242b14;
+  --ridge-near: #161b0d;
+  --trail: #dfe3b9;
+}
+
+/* The dawn: everything right of the photo. */
+.gb-land {
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 0 58%;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top) 40%, var(--sky-low) 92%);
+}
+.gb-dawn {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(190px, 34vh, 320px);
+  svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+.gb-ridge-far {
+  fill: var(--ridge-far);
+}
+.gb-ridge-mid {
+  fill: var(--ridge-mid);
+}
+.gb-ridge-near {
+  fill: var(--ridge-near);
+}
+.gb-snow {
+  fill: #fbf8ee;
+}
+.gb-trail {
+  fill: none;
+  stroke: var(--trail);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 11;
+}
+.gb-summit {
+  fill: var(--sun);
+}
+/* Below the ridges until you start: then it climbs with each box. */
+.gb-rising {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow:
+    0 0 0 18px rgb(242 138 58 / 0.18),
+    0 0 90px 40px rgb(242 138 58 / 0.3);
+  translate: -50% 40px;
+  transition: translate 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.login:has(#field-email:focus) .gb-rising {
+  translate: -50% -6px;
+}
+.login:has(#field-password:focus) .gb-rising,
+.login:has(#field-password:not([value=''])) .gb-rising {
+  translate: -50% -48px;
+}
+.login:has(form [type='submit']:is(:active, :disabled)) .gb-rising {
+  translate: -50% -130px;
+}
+.gb-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff6de;
+  opacity: 0;
+}
+html[data-theme='dark'] .gb-star {
+  opacity: 0.8;
+}
+.gb-greet {
+  min-height: 1.4em;
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 1.55rem;
+  line-height: 1.4;
+  color: var(--st-ember, #b3470b);
+  rotate: -1.5deg;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  &[data-on] {
+    opacity: 1;
+  }
+}
+
 .gb-scene {
   position: fixed;
   inset: 0 42% 0 0;
   overflow: hidden;
   background: #2c3318;
   color: #fff;
+}
+.gb-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  /* Shading for the words, under each photo's name tag. */
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+      linear-gradient(rgb(0 0 0 / 0.42), transparent 30%),
+      linear-gradient(transparent 45%, rgb(14 16 6 / 0.78));
+  }
+  &:first-child {
+    opacity: 1;
+  }
   img {
     position: absolute;
     inset: 0;
@@ -36,14 +197,22 @@ html body .template-minimal.login {
     transform: scale(var(--fz));
     transform-origin: var(--fx) var(--fy);
   }
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(rgb(0 0 0 / 0.42), transparent 30%),
-      linear-gradient(transparent 45%, rgb(14 16 6 / 0.78));
-  }
+}
+/* Which of your places this is. */
+.gb-where {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  bottom: 20px;
+  max-width: 46%;
+  padding: 2px 16px 4px;
+  border-radius: 999px;
+  background: rgb(250 246 234 / 0.94);
+  color: #3f4620;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  text-align: center;
+  rotate: -2deg;
 }
 .gb-flags {
   position: absolute;
@@ -72,7 +241,7 @@ html body .template-minimal.login {
   z-index: 2;
   left: clamp(24px, 4vw, 56px);
   right: 24px;
-  bottom: clamp(28px, 6vh, 64px);
+  bottom: clamp(68px, 11vh, 96px);
   p {
     margin: 0;
     text-shadow: 0 2px 18px rgb(0 0 0 / 0.45);
@@ -83,45 +252,114 @@ html body .template-minimal.login {
     font-weight: 700;
     line-height: 1.04;
   }
-  .gb-hand {
-    margin-top: 10px;
-    color: #ffd8b8;
-    font-size: 1.6rem;
-    rotate: -2deg;
+}
+
+/* The form arrives a piece at a time. */
+@media (prefers-reduced-motion: no-preference) {
+  .template-minimal.login :is(.login__brand, .login__form__inputWrap, .login__form > a, .login__form .form-submit) {
+    animation: gb-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .template-minimal.login .login__form__inputWrap {
+    animation-delay: 0.12s;
+  }
+  .template-minimal.login .login__form > a {
+    animation-delay: 0.2s;
+  }
+  .template-minimal.login .login__form .form-submit {
+    animation-delay: 0.28s;
+  }
+  .gb-words {
+    animation: gb-rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .gb-trail {
+    animation: gb-walk 1.6s linear infinite;
+  }
+  .gb-summit {
+    animation: gb-beat 2.4s ease-in-out infinite;
+    transform-origin: 330px 126px;
+  }
+  .gb-star {
+    animation: gb-twinkle 3.4s ease-in-out infinite;
   }
 }
-.gb-sun {
-  width: 46px;
-  height: 46px;
-  margin-bottom: 14px;
-  color: #ffd8b8;
+@keyframes gb-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
 }
+@keyframes gb-walk {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+@keyframes gb-beat {
+  50% {
+    scale: 1.45;
+  }
+}
+@keyframes gb-twinkle {
+  50% {
+    scale: 0.35;
+  }
+}
+
 @media (max-width: 860px) {
   html body .template-minimal.login {
     display: block;
     padding: 0;
+    overflow-x: clip;
     .template-minimal__wrap {
+      display: flex;
+      flex-direction: column;
       width: 100%;
       margin: 0;
-      padding: 0 22px calc(28px + env(safe-area-inset-bottom));
+      padding: 0 22px;
     }
-    /* The cover already carries the site's name. */
     .login__brand {
-      display: none;
+      margin: 0 0 2px;
     }
   }
   .gb-scene {
+    order: -1;
     position: relative;
     inset: auto;
-    height: 40svh;
-    min-height: 260px;
-    margin: 0 -22px 26px;
+    flex: none;
+    height: 36svh;
+    min-height: 240px;
+    margin: 0 -22px 22px;
     border-radius: 0 0 26px 26px;
-    img {
-      object-position: var(--px) var(--py);
-      transform: scale(var(--pz));
-      transform-origin: var(--px) var(--py);
-    }
+  }
+  .gb-slide img {
+    object-position: var(--px) var(--py);
+    transform: scale(var(--pz));
+    transform-origin: var(--px) var(--py);
+  }
+  /* The mountains close the page, under the form. */
+  .gb-land {
+    order: 3;
+    position: relative;
+    z-index: 0;
+    inset: auto;
+    flex: none;
+    height: 190px;
+    margin: 6px -22px 0;
+    background: linear-gradient(transparent, var(--sky-low) 90%);
+  }
+  .gb-dawn {
+    height: 160px;
+  }
+  .gb-rising {
+    width: 64px;
+    height: 64px;
+    top: 0;
+  }
+  .gb-star {
+    display: none;
+  }
+  .gb-greet {
+    margin-bottom: 14px;
+    font-size: 1.35rem;
   }
   .gb-flags {
     top: 50px;
@@ -134,17 +372,17 @@ html body .template-minimal.login {
   }
   .gb-words {
     left: 22px;
-    bottom: 22px;
+    bottom: 20px;
     .gb-head {
       font-size: 1.85rem;
     }
-    .gb-hand {
-      margin-top: 4px;
-      font-size: 1.25rem;
-    }
   }
-  .gb-sun {
-    display: none;
+  .gb-where {
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    max-width: 38%;
+    font-size: 1rem;
   }
 }
 

@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation'
 import type { Where } from 'payload'
 import type { Post } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
-import { formatDate, kindLabel, regionLabel } from '@/lib/format'
+import { formatDate, kindLabel } from '@/lib/format'
+import { fromRegion, regionName, regionsIn } from '@/lib/regions'
 import { DestinationTile, FeatureStoryCard, JournalCard, SectionHead } from '@/components/site/Cards'
 import { FilterBar, PageHero, Spotlight, type Filter } from '@/components/site/Page'
 import { Rail } from '@/components/site/Rail'
@@ -27,7 +28,7 @@ const kindPlural: Record<string, string> = { story: 'Stories', guide: 'Trek guid
 export default async function JournalPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams
   const kind = typeof sp.kind === 'string' && sp.kind in kindLabel ? sp.kind : undefined
-  const region = typeof sp.region === 'string' && sp.region in regionLabel ? sp.region : undefined
+  const region = typeof sp.region === 'string' && sp.region.length <= 40 ? sp.region || undefined : undefined
   const page = Math.min(500, Math.max(1, Math.floor(Number(sp.page)) || 1))
   const filtered = Boolean(kind || region)
 
@@ -85,13 +86,13 @@ export default async function JournalPage({ searchParams }: { searchParams: SP }
   ]
   const regions: Filter[] = [
     { label: 'All regions', href: href({ region: undefined, page: undefined }), active: !region },
-    ...Object.entries(regionLabel)
-      .filter(([r]) => r === region || count(kind, r) > 0)
-      .map(([r, l]) => ({ label: l, href: href({ region: r, page: undefined }), active: region === r, count: count(kind, r) })),
+    ...regionsIn([...posts.map((p) => p.region), region])
+      .filter((r) => r === region || count(kind, r) > 0)
+      .map((r) => ({ label: regionName(r), href: href({ region: r, page: undefined }), active: region === r, count: count(kind, r) })),
   ]
 
   const heading = filtered
-    ? [kind ? kindPlural[kind] ?? kindLabel[kind] : 'Stories', region ? `from the ${regionLabel[region]}` : ''].filter(Boolean).join(' ')
+    ? [kind ? kindPlural[kind] ?? kindLabel[kind] : 'Stories', region ? `from ${fromRegion(region)}` : ''].filter(Boolean).join(' ')
     : <Ed id="copy.journal.gridTitle">{c.gridTitle}</Ed>
 
   return (

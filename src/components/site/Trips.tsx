@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Trip } from '@/payload-types'
-import { dateRange, money, nights, regionLabel, statusLabel } from '@/lib/format'
+import { dateRange, money, nights, statusLabel, statusTone } from '@/lib/format'
+import { regionName } from '@/lib/regions'
 import { Img } from './Cards'
 import { Arrow } from './Brand'
 import { ElevationProfile } from './ElevationProfile'
@@ -12,14 +13,6 @@ const difficulty: Record<string, string> = {
   moderate: 'Moderate',
   challenging: 'Challenging',
   strenuous: 'Strenuous',
-}
-
-const statusTone: Record<string, string> = {
-  open: 'bg-citron text-olive',
-  'coming-soon': 'bg-lavender text-violet-ink',
-  waitlist: 'bg-peach text-ember-ink',
-  'sold-out': 'bg-stone text-earth',
-  completed: 'bg-stone text-earth',
 }
 
 const howToBook = (t: Trip) => {
@@ -41,7 +34,7 @@ export function DepartureRow({ trip, className = '', style }: { trip: Trip; clas
   const days = nights(trip.startDate, trip.endDate) + 1
   const high = highPoint(trip)
   const facts = [
-    [trip.country, trip.region && regionLabel[trip.region]].filter(Boolean).join(' · '),
+    [trip.country, trip.region && regionName(trip.region)].filter(Boolean).join(' · '),
     trip.difficulty && difficulty[trip.difficulty],
     high > 0 && `High point ${high.toLocaleString('en-US')} m`,
     `${trip.groupMin}–${trip.groupMax} travellers`,

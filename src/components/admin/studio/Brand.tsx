@@ -13,7 +13,7 @@ export function Logo() {
   return (
     <span className="st-logo">
       <Icon />
-      <span>Studio</span>
+      <span>Behind The Trails</span>
     </span>
   )
 }

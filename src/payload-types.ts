@@ -168,7 +168,7 @@ export interface Post {
   country?: string | null;
   destination?: (number | null) | Destination;
   relatedTrip?: (number | null) | Trip;
-  region?: ('himalaya' | 'andes' | 'central-america' | 'patagonia' | 'elsewhere') | null;
+  region?: string | null;
   difficulty?: ('easy' | 'moderate' | 'challenging' | 'strenuous') | null;
   /**
    * Day by day. Add altitudes for the elevation graphic and lat/lng for the map.
@@ -230,7 +230,7 @@ export interface Media {
   alt?: string | null;
   caption?: string | null;
   /**
-   * How far the photo is zoomed inside its frame. Easiest to set in Studio → Edit my site.
+   * How far the photo is zoomed inside its frame. Easiest to set in Edit my site.
    */
   zoom?: number | null;
   phoneX?: number | null;
@@ -298,8 +298,32 @@ export interface Destination {
   name: string;
   intro?: string | null;
   country?: string | null;
-  region?: ('himalaya' | 'andes' | 'central-america' | 'patagonia' | 'elsewhere') | null;
-  symbol?: ('peak' | 'sun' | 'tent' | 'wave' | 'leaf' | 'volcano') | null;
+  region?: string | null;
+  symbol?:
+    | (
+        | 'peak'
+        | 'sun'
+        | 'tent'
+        | 'wave'
+        | 'leaf'
+        | 'volcano'
+        | 'palm'
+        | 'beach'
+        | 'island'
+        | 'cactus'
+        | 'canyon'
+        | 'pine'
+        | 'falls'
+        | 'flower'
+        | 'city'
+        | 'temple'
+        | 'compass'
+        | 'boot'
+        | 'camera'
+        | 'fish'
+        | 'bird'
+      )
+    | null;
   slug?: string | null;
   lat?: number | null;
   lng?: number | null;
@@ -324,7 +348,7 @@ export interface Trip {
   summary: string;
   country?: string | null;
   destination?: (number | null) | Destination;
-  region?: ('himalaya' | 'andes' | 'central-america' | 'patagonia' | 'elsewhere') | null;
+  region?: string | null;
   difficulty?: ('easy' | 'moderate' | 'challenging' | 'strenuous') | null;
   gallery?: (number | Media)[] | null;
   description?: {

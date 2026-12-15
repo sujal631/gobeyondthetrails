@@ -1,13 +1,46 @@
 'use client'
 
+import { useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+
+const KEY = 'studio-menu-left'
+
+/**
+ * On a phone, the next page arrives with its menu already shut, so a tap in the
+ * menu made it vanish. Note the tap, and slide the new page's copy away instead.
+ */
+function useMenuSlidesAway(ref: React.RefObject<HTMLDivElement | null>) {
+  useLayoutEffect(() => {
+    const nav = ref.current?.closest<HTMLElement>('.nav')
+    if (!nav || !window.matchMedia('(max-width: 768px)').matches) return
+    const left = Number(sessionStorage.getItem(KEY))
+    sessionStorage.removeItem(KEY)
+    if (left && Date.now() - left < 15000 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nav.animate(
+        [
+          { transform: 'none', visibility: 'visible' },
+          { transform: 'translateX(-100%)', visibility: 'visible' },
+        ],
+        { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
+      )
+    }
+    const tapped = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('a[href]')
+      if (link && !link.getAttribute('target')) sessionStorage.setItem(KEY, String(Date.now()))
+    }
+    nav.addEventListener('click', tapped)
+    return () => nav.removeEventListener('click', tapped)
+  }, [ref])
+}
 
 /** "Home", "Edit my site" and "View my site" at the top of the Studio sidebar. */
 export function NavHome() {
   const home = usePathname() === '/admin'
+  const ref = useRef<HTMLDivElement>(null)
+  useMenuSlidesAway(ref)
   return (
-    <div className="st-navtop">
+    <div className="st-navtop" ref={ref}>
       <Link href="/admin" aria-current={home ? 'page' : undefined}>
         <svg viewBox="0 0 16 16" aria-hidden>
           <path d="M8 1.6 1.5 7v7.4h4.4V10h4.2v4.4h4.4V7z" />

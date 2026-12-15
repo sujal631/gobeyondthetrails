@@ -2,7 +2,8 @@ import { ValidationError, type CollectionConfig } from 'payload'
 import { prayerFlagsField } from '../fields/prayerFlags'
 import { publishedOrLoggedIn, loggedIn, slugField } from '../fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
-import { difficultyOptions, itineraryField, regionOptions } from '../fields/itinerary'
+import { difficultyOptions, itineraryField } from '../fields/itinerary'
+import { regionField } from '../fields/region'
 import { aiDraftEndpoint, aiPolishEndpoint } from '../ai/endpoints'
 
 /** All text in a Lexical document, joined, so a marker split across formatting is still found. */
@@ -106,7 +107,7 @@ export const Posts: CollectionConfig = {
                 },
               ],
             },
-            { name: 'region', type: 'select', options: regionOptions, admin: { components: { Field: { path: '@/components/admin/canvas/Choices#Chips', clientProps: { label: 'Region' } } } } },
+            regionField,
             { name: 'difficulty', type: 'select', options: difficultyOptions, admin: { components: { Field: { path: '@/components/admin/canvas/Choices#Chips', clientProps: { label: 'How hard is it?' } } } } },
             itineraryField('Day by day. Add altitudes for the elevation graphic and lat/lng for the map.'),
           ],

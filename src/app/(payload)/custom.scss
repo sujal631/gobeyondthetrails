@@ -167,7 +167,7 @@ h4 {
   display: none;
 }
 .nav-group__toggle {
-  font: 400 11px var(--font-mono);
+  font: 400 12px var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--st-faint);
@@ -235,7 +235,7 @@ h4 {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 28px;
+  font-size: var(--st-title);
   font-weight: 510;
   letter-spacing: -0.022em;
   color: var(--st-head);
@@ -316,6 +316,17 @@ h4 {
   align-items: center;
   gap: 20px;
 }
+.cv-face,
+.st-avatar {
+  position: relative;
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+  }
+}
 .cv-face-move {
   cursor: grab;
   touch-action: none;
@@ -333,7 +344,7 @@ h4 {
   gap: 10px;
   max-width: 320px;
   margin: 0 0 12px;
-  font-size: 13px;
+  font-size: 14px;
   input {
     flex: 1;
     min-width: 0;
@@ -417,11 +428,11 @@ h4 {
     color: var(--st-muted);
   }
   td {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 600;
   }
   tbody tr:first-child td {
-    font-size: 30px;
+    font-size: var(--st-title);
     line-height: 1.15;
   }
   figure {
@@ -472,7 +483,7 @@ h4 {
   background: var(--st-wash);
   box-shadow: inset 0 0 0 1px var(--st-edge);
   color: var(--st-head);
-  font: 510 13px var(--font-body);
+  font: 510 14px var(--font-body);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -504,7 +515,7 @@ h4 {
     padding: 0;
   }
   kbd {
-    font: 400 11px var(--font-mono);
+    font: 400 12px var(--font-mono);
     color: var(--st-faint);
     border: 1px solid var(--st-edge2);
     border-radius: 5px;
@@ -517,7 +528,7 @@ h4 {
   gap: 8px;
 }
 .st-fig {
-  font: 400 11px var(--font-mono);
+  font: 400 12px var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--st-faint);
@@ -544,7 +555,7 @@ dialog.st-cmd {
     border-bottom: 1px solid var(--st-edge);
     background: none;
     color: var(--st-head);
-    font: 400 15px var(--font-body);
+    font: 400 14px var(--font-body);
     outline: none;
   }
   ul {
@@ -580,7 +591,7 @@ dialog.st-cmd {
   color: var(--st-body);
   h1 {
     margin: 0;
-    font-size: 32px;
+    font-size: var(--st-title);
     line-height: 1.15;
     color: var(--st-head);
   }
@@ -602,7 +613,7 @@ dialog.st-cmd {
   }
   small {
     display: block;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--st-muted);
   }
   b {
@@ -622,11 +633,11 @@ dialog.st-cmd {
 .st-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
   .st-btn {
     gap: 8px;
     height: 40px;
-    padding: 0 20px;
+    padding: 0 16px;
   }
 }
 .st-stats {
@@ -651,7 +662,7 @@ dialog.st-cmd {
   strong {
     display: block;
     margin: 6px 0 2px;
-    font: 510 24px/1.2 var(--font-body);
+    font: 510 20px/1.2 var(--font-body);
     letter-spacing: -0.022em;
     color: var(--st-head);
   }
@@ -890,7 +901,7 @@ dialog.st-cmd {
   }
   p {
     margin: 0 0 14px;
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.5;
     color: var(--st-muted);
   }
@@ -922,7 +933,7 @@ dialog.st-cmd {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--st-ember);
 }
 .st-seg {
@@ -940,7 +951,7 @@ dialog.st-cmd {
     border-radius: 999px;
     background: none;
     color: var(--st-muted);
-    font: 510 12.5px var(--font-body);
+    font: 510 12px var(--font-body);
     cursor: pointer;
     transition:
       background-color 0.16s var(--st-ease),
@@ -970,7 +981,7 @@ dialog.st-cmd {
     border-radius: 8px;
     background: var(--st-raise);
     color: var(--st-head);
-    font: 400 13.5px/1.5 var(--font-body);
+    font: 400 14px/1.5 var(--font-body);
   }
   label.st-fig {
     display: grid;
@@ -999,7 +1010,7 @@ dialog.st-cmd {
     background: none;
     text-align: left;
     color: var(--st-muted);
-    font: 510 13px var(--font-body);
+    font: 510 14px var(--font-body);
     cursor: pointer;
     &:hover {
       background: var(--st-wash);
@@ -1091,7 +1102,7 @@ dialog.st-cmd {
   background: var(--st-raise);
   color: var(--st-head);
   box-shadow: 0 8px 40px rgb(0 0 0 / 0.25);
-  font-size: 13px;
+  font-size: 14px;
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 16px);
@@ -1112,21 +1123,21 @@ dialog.st-cmd {
   background: var(--st-raise);
   box-shadow: inset 0 0 0 1px var(--st-edge2);
   color: var(--st-head);
-  font: 510 13px var(--font-body);
+  font: 510 14px var(--font-body);
   cursor: pointer;
 }
 .st-slider {
   display: grid;
   gap: 4px;
   margin-bottom: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--st-body);
   span {
     display: flex;
     justify-content: space-between;
   }
   output {
-    font: 400 11px var(--font-mono);
+    font: 400 12px var(--font-mono);
     color: var(--st-muted);
   }
 }
@@ -1218,7 +1229,7 @@ dialog.st-cmd {
   border-radius: 999px;
   background: var(--st-wash);
   color: var(--st-head);
-  font: 400 18px/1 var(--font-body);
+  font: 400 20px/1 var(--font-body);
   cursor: pointer;
 }
 .st-left .st-close {
@@ -1245,7 +1256,7 @@ dialog.st-cmd {
     border: 0;
     background: none;
     color: var(--st-accent);
-    font: 600 13px var(--font-body);
+    font: 600 14px var(--font-body);
     cursor: pointer;
   }
 }
@@ -1268,12 +1279,12 @@ dialog.st-cmd {
   }
   h2 {
     margin: 0;
-    font-size: 18px;
+    font-size: 20px;
   }
   label {
     display: grid;
     gap: 5px;
-    font: 510 13px var(--font-body);
+    font: 510 14px var(--font-body);
   }
   input:not([type='file']),
   textarea {
@@ -1287,7 +1298,7 @@ dialog.st-cmd {
   }
   p {
     margin: 0;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--st-muted);
   }
   .st-error {
@@ -1368,7 +1379,7 @@ dialog.st-cmd {
     background: none;
     color: var(--st-head);
     text-align: left;
-    font: 510 13.5px var(--font-body);
+    font: 510 14px var(--font-body);
     cursor: pointer;
     &:hover {
       background: var(--st-wash);
@@ -1427,7 +1438,7 @@ dialog.st-cmd {
     grid-template-columns: auto 1fr;
     gap: 6px 14px;
     margin: 4px 0 14px;
-    font-size: 13px;
+    font-size: 14px;
   }
   dt {
     color: var(--st-head);
@@ -1481,7 +1492,7 @@ dialog.st-cmd {
     border-bottom: 1px solid var(--st-edge);
     h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
     }
     input[type='search'] {
       flex: 1;
@@ -1492,7 +1503,7 @@ dialog.st-cmd {
       border-radius: 999px;
       background: var(--st-raise);
       color: var(--st-head);
-      font: 400 13.5px var(--font-body);
+      font: 400 14px var(--font-body);
     }
     .st-btn {
       display: inline-flex;
@@ -1503,7 +1514,7 @@ dialog.st-cmd {
   .st-status p {
     margin: 0;
     padding: 8px 18px;
-    font-size: 13px;
+    font-size: 14px;
     border-bottom: 1px solid var(--st-edge);
   }
   .st-error {
@@ -1522,7 +1533,7 @@ dialog.st-cmd {
     overflow: auto;
     padding: 16px;
     border-left: 1px solid var(--st-edge);
-    font-size: 12.5px;
+    font-size: 12px;
     > * {
       flex-shrink: 0;
     }
@@ -1552,7 +1563,7 @@ dialog.st-cmd {
       border-radius: 8px;
       background: var(--st-raise);
       color: var(--st-head);
-      font: 400 13px var(--font-body);
+      font: 400 14px var(--font-body);
     }
   }
 }
@@ -1593,7 +1604,7 @@ dialog.st-cmd {
       border-radius: 999px;
       background: rgb(0 0 0 / 0.72);
       color: #fff;
-      font: 600 11px var(--font-body);
+      font: 600 12px var(--font-body);
     }
   }
   .st-more {
@@ -1686,3 +1697,102 @@ html body .st-editor .st-screens {
   }
 }
 
+
+/*
+ * One typeface and a short set of sizes, everywhere in the admin:
+ * 12 small print · 14 text and buttons · 16 reading and typing · 20 headings · one title size.
+ * (The handwritten tagline on a trip is the exception: it shows how the site prints it.)
+ */
+html:root {
+  --font-mono: var(--font-body);
+  --font-serif: var(--font-body);
+  --st-title: 32px;
+}
+@media (max-width: 760px) {
+  html:root {
+    --st-title: 26px;
+  }
+}
+/* Page titles: home, lists, and the pages you edit. */
+html body .template-default :is(.st-dash h1, .bd h1, .doc-header h1, .render-title, .cv-title textarea, .cv-title input) {
+  font-size: var(--st-title);
+  line-height: 1.2;
+}
+html body .template-default :is(.LexicalEditorTheme__placeholder, .ContentEditable__root) {
+  font-family: var(--font-body);
+}
+
+/*
+ * The phone menu slides over the page. Payload squeezes the page from full width
+ * to nothing to make room for it, which reflows every line on the way.
+ */
+@media (max-width: 768px) {
+  html body .template-default.template-default {
+    grid-template-columns: minmax(0, 1fr);
+    transition: none;
+  }
+  html body .template-default .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100dvh;
+    opacity: 1;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s 0.32s;
+  }
+  html body .template-default .nav.nav--nav-open {
+    visibility: visible;
+    transform: none;
+    transition:
+      transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s;
+  }
+  html body .template-default .nav__scroll {
+    overscroll-behavior: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .template-default .nav.nav {
+    transition: none;
+  }
+}
+
+/* Icons sized to sit with the text beside them. Payload's are drawn small inside their box. */
+html body .template-default svg.icon {
+  width: 24px;
+  height: 24px;
+}
+html body .template-default svg.lucide:is([width='14'], [width='15'], [width='16']) {
+  width: 18px;
+  height: 18px;
+}
+
+/* Payload's own text, brought onto the same sizes. */
+html body {
+  font-size: 14px;
+}
+html body .template-default :is(.btn, .field-label, .field-label .required, .field-description, .doc-controls__label, .doc-controls__value, .rs__value-container *, .radio-input__label, .doc-tab__label, .pill-version-count, .status__label, .status__value, .step-nav, .step-nav span, .nav__link-label, .st-navtop a) {
+  font-size: 14px;
+}
+html body .template-default small {
+  font-size: 12px;
+}
+html body .template-default .bd h2 {
+  font-size: 16px;
+}
+html body .template-default .payload-settings h3 {
+  font-size: 16px;
+}
+html body .template-default .LexicalEditorTheme__h2 {
+  font-size: 20px;
+}
+@media (max-width: 768px) {
+  html body .template-default :is(.nav__link-label, .st-navtop a, .field-label, .field-label .required) {
+    font-size: 16px;
+  }
+}

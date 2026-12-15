@@ -195,7 +195,7 @@
 }
 .cv-help {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--st-faint);
   button {
     border: 0;
@@ -208,7 +208,7 @@
 }
 .cv-problem {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 560;
   color: var(--st-ember);
 }
@@ -251,7 +251,7 @@
   border: 1px dashed var(--st-edge2);
   border-radius: 999px;
   background: none;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 540;
   color: var(--st-body);
   transition:
@@ -307,7 +307,7 @@
     font-size: 16px;
   }
   span {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--st-faint);
   }
   &:hover {
@@ -346,19 +346,19 @@
   outline: none;
 }
 .cv-title textarea {
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: var(--st-title);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 .cv-lead textarea {
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.6;
   color: var(--st-body);
 }
 .cv-hand textarea {
   font-family: 'Caveat', 'Bradley Hand', cursive;
-  font-size: 28px;
+  font-size: var(--st-title);
   color: var(--st-ember);
   rotate: -1deg;
 }
@@ -374,13 +374,13 @@
   border-radius: 14px;
   background: var(--st-panel);
   line-height: 1.6;
-  font-size: 15px;
+  font-size: 14px;
 }
 .cv-count {
   position: absolute;
   right: 0;
   bottom: -18px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--st-faint);
   opacity: 0;
 }
@@ -427,14 +427,14 @@
   border: 1px solid var(--st-edge);
   border-radius: 12px;
   background: var(--st-panel);
-  font-size: 15px;
+  font-size: 14px;
 }
 .cv-date small,
 .cv-stat small,
 .cv-slider small {
   display: block;
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--st-faint);
 }
 .cv-stat {
@@ -453,7 +453,7 @@
     border: 0;
     background: none;
     padding: 0;
-    font-size: 30px;
+    font-size: var(--st-title);
     font-weight: 700;
     outline: none;
     appearance: textfield;
@@ -463,7 +463,7 @@
   }
   i {
     font-style: normal;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--st-faint);
   }
   &:focus-within {
@@ -476,7 +476,7 @@
   padding: 0 12px;
   i {
     font-style: normal;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--st-faint);
   }
   input {
@@ -508,7 +508,7 @@
     border: 1px solid var(--st-edge2);
     border-radius: 999px;
     background: var(--st-raise);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 540;
     color: var(--st-body);
     transition:
@@ -602,7 +602,7 @@
   display: block;
   b {
     margin-left: auto;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--st-head);
   }
   input {
@@ -679,7 +679,7 @@
       border-radius: 0;
       background: none;
       color: var(--st-body);
-      font-size: 13px;
+      font-size: 14px;
       opacity: 1;
       &:hover {
         background: var(--st-wash);
@@ -724,7 +724,7 @@
       border: 0;
       background: none;
       outline: none;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.45;
     }
     textarea[aria-invalid='true'] {
@@ -845,7 +845,7 @@
     height: 30px;
     border-radius: 50%;
     background: var(--st-sel);
-    font-size: 13px;
+    font-size: 14px;
   }
   .cv-open {
     display: grid;
@@ -881,7 +881,7 @@
     border: 1px solid var(--st-edge);
     border-radius: 10px;
     background: var(--st-raise);
-    font-size: 14.5px;
+    font-size: 14px;
   }
   > textarea {
     overflow: auto;
@@ -920,7 +920,7 @@
       gap: 4px;
     }
     > span:first-child {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--st-faint);
     }
   }
@@ -930,7 +930,7 @@
     border: 0;
     background: none;
     outline: none;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 650;
     appearance: textfield;
     &::-webkit-inner-spin-button {
@@ -951,7 +951,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--st-ember);
 }
 .cv-faq-item {
@@ -1045,7 +1045,7 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
   }
   .ContentEditable__root {
     min-height: 320px;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.75;
   }
 }
@@ -1068,7 +1068,7 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
   padding: 24px var(--gutter-h) 96px;
   h1 {
     margin: 0;
-    font-size: 34px;
+    font-size: var(--st-title);
     letter-spacing: -0.02em;
   }
   input {
@@ -1117,7 +1117,7 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
     border: 1px solid var(--st-edge);
     border-radius: 999px;
     background: var(--st-panel);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 540;
     color: var(--st-body);
     transition:
@@ -1221,38 +1221,43 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
   gap: 6px;
   padding: 14px 16px 16px;
   b {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.3;
   }
   small {
     color: var(--st-muted);
-    font-size: 13px;
+    font-size: 14px;
   }
   em {
     font-style: normal;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--st-ember);
   }
 }
 .bd-badge {
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 650;
-  background: var(--st-wash);
-  color: var(--st-muted);
+  /* Solid colours, the same in light and dark, so a tag never sinks into the photo behind it. */
+  color: #fff;
+  background: #5f6368;
   &.bd-live {
-    background: var(--st-sel);
-    color: var(--st-head);
+    background: #2e7d32;
+  }
+  &.bd-soon {
+    background: #ffc83d;
+    color: #1c1a18;
+  }
+  &.bd-wait {
+    background: #6247d9;
   }
   &.bd-warn {
-    background: color-mix(in srgb, var(--st-ember) 14%, transparent);
-    color: var(--st-ember);
+    background: #c2410c;
   }
-  /* Not on the site: solid red, so it is seen at a glance in light and dark. */
+  /* Not on the site. */
   &.bd-draft {
     background: #b3261e;
-    color: #fff;
   }
 }
 .bd-view {
@@ -1335,7 +1340,7 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
     }
     em {
       font-style: normal;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--st-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -1422,7 +1427,7 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
     small,
     time {
       color: var(--st-faint);
-      font-size: 13px;
+      font-size: 14px;
     }
   }
 }
@@ -1704,7 +1709,7 @@ body:has(.bd-bar) .st-library-dialog .st-grid {
   }
   .cv-label {
     margin-bottom: 4px;
-    font-size: 11px;
+    font-size: 12px;
     button {
       margin-left: auto;
       padding: 0;
@@ -1976,4 +1981,37 @@ html body .st-library-dialog .st-grid > button {
     animation: none;
     transition: none !important;
   }
+}
+
+.cv-add-region {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 360px;
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--st-edge2);
+    border-radius: 12px;
+    background: var(--theme-input-bg);
+    color: var(--theme-text);
+    font: 400 16px var(--font-body);
+  }
+  button {
+    height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--st-primary);
+    color: var(--st-on-primary);
+    font: 600 14px var(--font-body);
+    cursor: pointer;
+  }
+}
+
+.cv-symbols .cv-symbol {
+  width: 30px;
+  height: 28px;
 }

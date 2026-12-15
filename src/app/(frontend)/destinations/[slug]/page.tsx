@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation'
 import { showPrayerFlags } from '@/fields/prayerFlags'
 import type { Destination, Post, Trip } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
-import { dateRange, money, regionLabel, statusLabel } from '@/lib/format'
+import { dateRange, money, statusLabel, statusTone } from '@/lib/format'
+import { fromRegion, regionName } from '@/lib/regions'
 import { highestOf, isUpcoming, pinOf, routeOf } from '@/lib/places'
 import { DestinationTile, FeatureStoryCard, JournalCard, SectionHead } from '@/components/site/Cards'
 import { PageHero, RidgeBand, Spotlight } from '@/components/site/Page'
@@ -56,7 +57,7 @@ export default async function DestinationPage({ params }: Props) {
         media={dest.heroImage}
         photoId={`doc.destinations.${dest.id}.heroImage`}
         flags={showPrayerFlags(dest)}
-        eyebrow={[dest.country, dest.region && regionLabel[dest.region]].filter(Boolean).join(' · ') || 'Destination'}
+        eyebrow={[dest.country, dest.region && regionName(dest.region)].filter(Boolean).join(' · ') || 'Destination'}
         title={<span data-edit={`doc.destinations.${dest.id}.name`}>{dest.name}</span>}
         sub={dest.intro ? <span data-edit={`doc.destinations.${dest.id}.intro`}>{dest.intro}</span> : undefined}
         actions={
@@ -88,7 +89,7 @@ export default async function DestinationPage({ params }: Props) {
               media={next.heroImage}
               title={next.title}
               meta={`${dateRange(next.startDate, next.endDate)} · from ${money(next.price, next.currency ?? 'usd')}`}
-              badge={<span className="eyebrow rounded-lg bg-citron px-2 py-1 text-[0.62rem] text-[#1c1a18]">{statusLabel[next.status]}</span>}
+              badge={<span className={`eyebrow rounded-lg px-2 py-1 text-[0.62rem] ${statusTone[next.status]}`}>{statusLabel[next.status]}</span>}
               cta="See this trip"
             />
           )
@@ -130,8 +131,8 @@ export default async function DestinationPage({ params }: Props) {
 
       <section id="stories" data-space="place.stories" data-section="Stories here" className="mx-auto max-w-[1440px] anchor-target px-5 pb-20 pt-16 md:px-12 md:pb-24 md:pt-24 lg:px-[120px]">
         <SectionHead eyebrow="The journal" title={`Stories from ${dest.name}`}>
-          <Link href={`/journal${dest.region ? `?region=${dest.region}` : ''}`} className="btn btn-ghost self-start md:self-auto">
-            More from the {dest.region ? regionLabel[dest.region] : 'journal'}
+          <Link href={`/journal${dest.region ? `?region=${encodeURIComponent(dest.region)}` : ''}`} className="btn btn-ghost self-start md:self-auto">
+            More from {dest.region ? fromRegion(dest.region) : 'the journal'}
           </Link>
         </SectionHead>
         {feature ? (

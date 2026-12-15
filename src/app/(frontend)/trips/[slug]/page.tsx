@@ -9,7 +9,8 @@ import type { Trip } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
 import { isPreview } from '@/lib/preview'
 import { getStripe } from '@/lib/stripe'
-import { asMedia, dateRange, mediaUrl, money, nights, regionLabel, statusLabel, toItinerary } from '@/lib/format'
+import { asMedia, dateRange, mediaUrl, money, nights, statusLabel, toItinerary } from '@/lib/format'
+import { regionName } from '@/lib/regions'
 import { isUpcoming } from '@/lib/places'
 import { Img, SectionHead, TripCard } from '@/components/site/Cards'
 import { ElevationLegend, ElevationProfile } from '@/components/site/ElevationProfile'
@@ -126,7 +127,7 @@ export default async function TripPage({ params, searchParams }: Props) {
         media={trip.heroImage}
         photoId={`doc.trips.${trip.id}.heroImage`}
         flags={showPrayerFlags(trip)}
-        eyebrow={['Group trip', trip.country, trip.region && regionLabel[trip.region]].filter(Boolean).join(' · ')}
+        eyebrow={['Group trip', trip.country, trip.region && regionName(trip.region)].filter(Boolean).join(' · ')}
         title={<span data-edit={`doc.trips.${trip.id}.title`}>{trip.title}</span>}
         sub={<span data-edit={`doc.trips.${trip.id}.summary`}>{trip.summary}</span>}
         note={
@@ -209,7 +210,7 @@ export default async function TripPage({ params, searchParams }: Props) {
                   ['Length', `${length} days`],
                   ['Difficulty', trip.difficulty ? difficultyLabel[trip.difficulty] : 'To be confirmed'],
                   ['Group size', `${trip.groupMin}–${trip.groupMax} travellers`],
-                  ['Where', [trip.country, trip.region && regionLabel[trip.region]].filter(Boolean).join(' · ') || '—'],
+                  ['Where', [trip.country, trip.region && regionName(trip.region)].filter(Boolean).join(' · ') || '—'],
                   ['Status', statusLabel[trip.status]],
                 ].map(([k, v]) => (
                   <div key={k} className="border-t border-edge pt-3">

@@ -3,7 +3,7 @@ export type Card = {
   title: string
   image?: string | null
   focal?: string
-  badge: { text: string; tone: 'live' | 'draft' | 'muted' | 'warn' }
+  badge: { text: string; tone: 'live' | 'draft' | 'muted' | 'warn' | 'soon' | 'wait' }
   facts: string[]
   note?: string | null
   view?: string | null

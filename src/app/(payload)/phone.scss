@@ -216,10 +216,6 @@ html body .st-left .st-row {
     flex: none;
     width: 40px;
     height: 44px;
-    img {
-      width: 32px;
-      height: 32px;
-    }
   }
 
   html body .st-dash .st-visitors {
@@ -256,10 +252,6 @@ html body .st-left .st-row {
   }
 
   /* ---- the side menu ---- */
-  /* The page is squeezed to nothing beside the open menu; keep its words from spilling in. */
-  html body .template-default--nav-open .template-default__wrap {
-    overflow: hidden;
-  }
   html body .nav__link,
   html body .st-navtop a {
     display: flex;
@@ -267,18 +259,18 @@ html body .st-left .st-row {
     min-height: 46px;
     height: auto;
     padding-inline: 12px;
-    font-size: 17px;
+    font-size: 16px;
   }
   html body .st-navtop svg {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
   }
 
   /* ---- home ---- */
   html body .st-dash {
     padding: 14px var(--gutter-h) calc(48px + env(safe-area-inset-bottom));
     h1 {
-      font-size: 26px;
+      font-size: var(--st-title);
       line-height: 1.2;
     }
     .st-head {
@@ -298,7 +290,7 @@ html body .st-left .st-row {
         min-height: 104px;
         padding: 20px 14px;
         border-radius: 20px;
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.3;
       }
       svg {
@@ -313,7 +305,7 @@ html body .st-left .st-row {
         order: -1;
         flex-direction: row;
         min-height: 64px;
-        font-size: 17px;
+        font-size: 16px;
       }
     }
     /* The next departure and "Up next" are both the first line of Departures. */
@@ -335,7 +327,7 @@ html body .st-left .st-row {
       .st-fig {
         display: block;
         overflow: hidden;
-        font-size: 10px;
+        font-size: 12px;
         letter-spacing: 0;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -691,14 +683,14 @@ html body .st-left .st-row {
         flex: 1;
         min-width: 0;
         justify-content: space-between;
-        font-size: 15px;
+        font-size: 14px;
         span {
           overflow: hidden;
           text-overflow: ellipsis;
         }
       }
       .st-leave {
-        font-size: 12.5px;
+        font-size: 12px;
       }
     }
     .st-dock {
@@ -720,7 +712,7 @@ html body .st-left .st-row {
         border: 0;
         background: none;
         color: var(--st-head);
-        font: 510 11.5px var(--font-body);
+        font: 510 12px var(--font-body);
         &[aria-expanded='true'],
         &[aria-pressed='true'] {
           color: var(--st-accent);
@@ -796,11 +788,11 @@ html body .st-left .st-row {
       }
       b {
         color: var(--st-head);
-        font: 700 17px var(--font-body);
+        font: 700 16px var(--font-body);
       }
       span {
         color: var(--st-muted);
-        font: 400 13px var(--font-body);
+        font: 400 14px var(--font-body);
       }
       .st-btn {
         flex: none;
@@ -895,7 +887,7 @@ html body .st-editor .st-sheet {
     padding: 14px 16px 10px;
     h2 {
       margin: 0;
-      font-size: 19px;
+      font-size: 20px;
     }
   }
   .st-sheet-list {
@@ -924,7 +916,7 @@ html body .st-editor .st-sheet {
     background: none;
     color: var(--st-head);
     text-align: left;
-    font: 510 17px var(--font-body);
+    font: 510 16px var(--font-body);
     &[aria-current='page'] {
       background: var(--st-wash);
       color: var(--st-accent);

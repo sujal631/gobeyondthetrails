@@ -3,9 +3,10 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useField } from '@payloadcms/ui'
+import { useAuth, useDocumentInfo, useField } from '@payloadcms/ui'
 import { ImagePlus } from 'lucide-react'
 import { dragged, faceOf, faceStyle, MAX_ZOOM, type Face } from '@/lib/face'
+import { FACE_EVENT, type Shown } from '../studio/LiveAvatar'
 import { PhotoPicker } from '../studio/PhotoPicker'
 import { ACCEPT, type Photo } from '../studio/photos'
 import { remember, toId, usePhotos } from './media'
@@ -32,6 +33,17 @@ export function Portrait({ path }: { path: string }) {
     now.current = next
     setSaved(next)
   }
+  // On your own account, the small picture at the top moves with this one.
+  const { user } = useAuth()
+  const { id: person } = useDocumentInfo()
+  const own = Boolean(user) && person === user?.id
+  const src = photo?.sizes?.card?.url ?? photo?.url ?? null
+  const ready = !id || Boolean(photo)
+  useEffect(() => {
+    if (own && ready) window.dispatchEvent(new CustomEvent<Shown>(FACE_EVENT, { detail: { src: id ? src : null, face: { x: face.x, y: face.y, z: face.z } } }))
+  }, [own, ready, id, src, face.x, face.y, face.z])
+  useEffect(() => () => void window.dispatchEvent(new CustomEvent(FACE_EVENT, { detail: null })), [])
+
   const pick = (next: number | null) => {
     setValue(next)
     setSaved(null)
@@ -83,7 +95,7 @@ export function Portrait({ path }: { path: string }) {
           onPointerUp={lift}
           onPointerCancel={lift}
         >
-          {photo && <img src={photo.sizes?.card?.url ?? photo.url ?? ''} alt="" draggable={false} style={faceStyle(face)} />}
+          {photo && <img src={src ?? ''} alt="" draggable={false} style={faceStyle(face)} />}
         </div>
       ) : (
         <button type="button" className="cv-face" aria-label="Add profile photo" onClick={choose}>

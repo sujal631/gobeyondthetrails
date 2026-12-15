@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import type { ListViewServerProps } from 'payload'
+import { regionName } from '@/lib/regions'
 import type { Booking, Destination, Inquiry, Media, Post, Subscriber, Trip, User } from '@/payload-types'
 import { CardBoard } from './CardBoard'
 import { Inbox, type Message } from './Inbox'
@@ -20,7 +21,6 @@ const picture = (m: unknown) => {
 const hiddenLast = (cards: Card[]) => [...cards].sort((a, b) => Number(a.badge.tone === 'draft') - Number(b.badge.tone === 'draft'))
 const day = (v?: string | null) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '')
 const unchecked = (doc: unknown) => (JSON.stringify(doc).match(/\[\[\s*CHECK/gi) ?? []).length
-const words = (v?: string | null) => (v ? v.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '')
 
 export async function TripsBoard(props: ListViewServerProps) {
   const { payload, as } = signedIn(props)
@@ -32,7 +32,7 @@ export async function TripsBoard(props: ListViewServerProps) {
       id: t.id,
       title: t.title || 'Untitled trip',
       ...picture(t.heroImage),
-      badge: draft ? { text: 'Not on your site', tone: 'draft' } : { text: state[t.status] ?? t.status, tone: t.status === 'open' ? 'live' : t.status === 'sold-out' ? 'warn' : 'muted' },
+      badge: draft ? { text: 'Not on your site', tone: 'draft' } : { text: state[t.status] ?? t.status, tone: t.status === 'open' ? 'live' : t.status === 'sold-out' ? 'warn' : t.status === 'coming-soon' ? 'soon' : t.status === 'waitlist' ? 'wait' : 'muted' },
       facts: [day(t.startDate), t.price ? `${(t.currency ?? 'usd').toUpperCase()} ${t.price.toLocaleString('en-US')}` : '', t.country ?? ''].filter(Boolean),
       note: typeof t.spotsLeft === 'number' ? `${t.spotsLeft} spots left` : null,
       view: draft ? null : `/trips/${t.slug}`,
@@ -54,7 +54,7 @@ export async function PostsBoard(props: ListViewServerProps) {
       title: p.title || 'Untitled story',
       ...picture(p.heroImage),
       badge: draft ? { text: 'Draft', tone: 'draft' } : { text: 'Published', tone: 'live' },
-      facts: [kinds[p.kind] ?? p.kind, p.country || words(p.region), day(p.publishedAt ?? p.updatedAt)].filter(Boolean),
+      facts: [kinds[p.kind] ?? p.kind, p.country || (p.region ? regionName(p.region) : ''), day(p.publishedAt ?? p.updatedAt)].filter(Boolean),
       note: checks ? `${checks} fact${checks === 1 ? '' : 's'} to check` : p.featured ? 'Featured' : null,
       view: draft ? null : `/journal/${p.slug}`,
       tags: [p.kind, draft ? 'draft' : 'published'],
@@ -72,11 +72,11 @@ export async function PlacesBoard(props: ListViewServerProps) {
     title: d.name,
     ...picture(d.heroImage),
     badge: d.hidden ? { text: 'Hidden', tone: 'draft' } : typeof d.lat === 'number' ? { text: 'On the map', tone: 'live' } : { text: 'No map pin', tone: 'muted' },
-    facts: [d.country ?? '', words(d.region)].filter(Boolean),
+    facts: [d.country ?? '', d.region ? regionName(d.region) : ''].filter(Boolean),
     view: d.hidden ? null : `/destinations/${d.slug}`,
     tags: [d.region ?? 'elsewhere', ...(d.hidden ? ['hidden'] : [])],
   }))
-  const regions = [...new Set(places.map((d) => d.region ?? 'elsewhere'))].map((r) => ({ value: r, label: r === 'himalaya' ? 'Himalayas' : words(r) }))
+  const regions = [...new Set(places.map((d) => d.region ?? 'elsewhere'))].map((r) => ({ value: r, label: regionName(r) }))
   return <CardBoard title="Places" about="Everywhere you write about and travel to." add="New place" base="/admin/collections/destinations" cards={hiddenLast(cards)} filters={[...regions, { value: 'hidden', label: 'Hidden' }]} />
 }
 
