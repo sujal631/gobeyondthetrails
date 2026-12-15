@@ -3,7 +3,7 @@
 import { useTheme } from '@payloadcms/ui'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDown, ArrowLeft, ArrowUp, ExternalLink, HelpCircle, ImageUp, Images, Move, Moon, MoreHorizontal, Plus, Sun, Undo2, Monitor, Smartphone, Layers } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, ExternalLink, HelpCircle, ImageUp, Images, Move, Moon, MoreHorizontal, Plus, Sun, Undo2, Monitor, Smartphone, Layers, X } from 'lucide-react'
 import { AddCard } from './AddCard'
 import { Framer, type Box } from './Framer'
 import { PagePicker } from './PagePicker'
@@ -1108,10 +1108,20 @@ export function Editor({ start }: { start: string }) {
         )
         const dark = theme === 'dark' ? 'Light mode' : 'Dark mode'
         const themeIcon = theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />
+        /** Title and ✕ at the top of a menu. */
+        const popHead = (title: string) => (
+          <div className="st-pop-head">
+            <b>{title}</b>
+            <button type="button" aria-label="Close" onClick={() => setPop(null)}>
+              <X size={18} aria-hidden />
+            </button>
+          </div>
+        )
         const popups = (
           <>
             {pop === 'new' && (
               <div className="st-pop">
+                {popHead('Add something new')}
                 {(Object.keys(KINDS) as Kind[]).map((k) => (
                   <button type="button" key={k} onClick={() => (setPop(null), setAdding(k))}>
                     New {KINDS[k].one}
@@ -1121,6 +1131,7 @@ export function Editor({ start }: { start: string }) {
             )}
             {pop === 'help' && (
               <div className="st-pop st-help">
+                {popHead('How to edit')}
                 <h2>This is your site. Change it where you see it.</h2>
                 <dl>
                   <dt>Words</dt>
@@ -1172,6 +1183,7 @@ export function Editor({ start }: { start: string }) {
               </nav>
               {pop === 'more' && (
                 <div className="st-pop">
+                  {popHead('More')}
                   <span className="st-pop-row">
                     Preview as {sizes}
                   </span>
@@ -1191,6 +1203,11 @@ export function Editor({ start }: { start: string }) {
                 </div>
               )}
               {popups}
+              {arrange && !open && !menu && !pop && (
+                <button type="button" className="st-btn st-primary st-arranged" onClick={() => (setArrange(false), say('Back to editing words and photos.'))}>
+                  Done arranging
+                </button>
+              )}
             </>
           )
         return (
@@ -1226,6 +1243,19 @@ export function Editor({ start }: { start: string }) {
           </header>
         )
       })()}
+
+      {/* A tap outside an open menu or panel only closes it, never presses what is underneath. */}
+      {(pop !== null || (narrow && (open || menu))) && (
+        <div
+          className="st-scrim"
+          aria-hidden
+          onClick={() => {
+            setPop(null)
+            // On a computer the side panels stay: clicking the page moves on to the next thing.
+            if (narrow) closePanels()
+          }}
+        />
+      )}
 
       {menu && (
       <nav className="st-pane st-left" aria-label="Photos and sections on this page">

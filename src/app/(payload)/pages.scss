@@ -1771,6 +1771,7 @@ html body .st-library-dialog .st-grid > button {
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
     &[data-on='true'] {
       background: var(--st-accent);
+      color: var(--st-on-primary);
     }
     svg {
       display: block;
@@ -1914,9 +1915,10 @@ html body .st-library-dialog .st-grid > button {
     .st-lb-delete {
       color: #ff9a76;
     }
+    /* The viewer is black in either theme, so these colours are fixed. */
     .st-primary {
-      border-color: var(--st-accent);
-      background: var(--st-accent);
+      border-color: #4f6814;
+      background: #4f6814;
       color: #fff;
     }
   }

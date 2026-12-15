@@ -380,7 +380,6 @@ html body .st-left .st-row {
     .st-pop {
       position: absolute;
       inset: auto 10px calc(var(--dock) + 10px);
-      z-index: 35;
       width: auto;
       max-height: 65vh;
       overflow: auto;
@@ -397,7 +396,10 @@ html body .st-left .st-row {
       }
       > .st-btn {
         justify-content: center;
-        color: #fff;
+      }
+      /* Cream on green by day, dark on cream by night. */
+      > .st-primary {
+        color: var(--st-on-primary);
       }
     }
     .st-pop-row {
@@ -409,6 +411,29 @@ html body .st-left .st-row {
         height: 34px;
         padding: 0 18px;
       }
+    }
+    /* Over the top bar and tools too, under the open menu or panel. */
+    .st-scrim {
+      z-index: 36;
+    }
+    .st-pop,
+    .st-left,
+    .st-right {
+      z-index: 37;
+    }
+    .st-arranged {
+      position: absolute;
+      bottom: calc(var(--dock) + 12px);
+      left: 50%;
+      z-index: 32;
+      min-height: 46px;
+      padding-inline: 22px;
+      translate: -50% 0;
+      color: var(--st-on-primary);
+      box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+    }
+    &:has(.st-arranged) .st-toast {
+      bottom: calc(var(--dock) + 70px);
     }
     /* Panels slide up from the tools and leave the top of the page in view. */
     .st-left,

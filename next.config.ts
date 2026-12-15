@@ -55,6 +55,8 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The round "N" that covers a corner of the screen while developing.
+  devIndicators: false,
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
