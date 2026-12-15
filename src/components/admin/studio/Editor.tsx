@@ -1171,7 +1171,7 @@ export function Editor({ start }: { start: string }) {
                 <button type="button" onClick={openPhotos}>
                   <Images size={20} aria-hidden /> Photos
                 </button>
-                <button type="button" aria-pressed={arrange} onClick={() => (closePanels(), setPop(null), setArrange(!arrange), say(arrange ? 'Back to editing words and photos.' : 'Arrange is on. Scroll down to move, hide or add.'))}>
+                <button type="button" aria-pressed={arrange} onClick={() => (closePanels(), setPop(null), setArrange(!arrange), arrange && say('Back to editing words and photos.'))}>
                   <Move size={20} aria-hidden /> Arrange
                 </button>
                 <button type="button" onClick={undo} disabled={!history.length}>
@@ -1204,9 +1204,15 @@ export function Editor({ start }: { start: string }) {
               )}
               {popups}
               {arrange && !open && !menu && !pop && (
-                <button type="button" className="st-btn st-primary st-arranged" onClick={() => (setArrange(false), say('Back to editing words and photos.'))}>
-                  Done arranging
-                </button>
+                <div className="st-arranging" role="status">
+                  <p>
+                    <b>Arranging</b>
+                    <span>Scroll to move, hide or add.</span>
+                  </p>
+                  <button type="button" className="st-btn st-primary" onClick={() => (setArrange(false), say('Back to editing words and photos.'))}>
+                    <X size={16} aria-hidden /> Done
+                  </button>
+                </div>
               )}
             </>
           )

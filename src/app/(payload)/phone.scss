@@ -421,19 +421,48 @@ html body .st-left .st-row {
     .st-right {
       z-index: 37;
     }
-    .st-arranged {
+    /* A bar of the editor's own, above the tools: the page moves up to make room. */
+    .st-arranging {
       position: absolute;
-      bottom: calc(var(--dock) + 12px);
-      left: 50%;
+      inset: auto 0 var(--dock);
       z-index: 32;
-      min-height: 46px;
-      padding-inline: 22px;
-      translate: -50% 0;
-      color: var(--st-on-primary);
-      box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 68px;
+      padding: 0 14px 0 18px;
+      border-top: 3px solid var(--st-accent);
+      background: var(--st-raise);
+      color: var(--st-head);
+      p {
+        display: grid;
+        margin: 0;
+        line-height: 1.3;
+      }
+      b {
+        color: var(--st-head);
+        font: 700 17px var(--font-body);
+      }
+      span {
+        color: var(--st-muted);
+        font: 400 13px var(--font-body);
+      }
+      .st-btn {
+        flex: none;
+        min-height: 44px;
+        padding-inline: 18px;
+        color: var(--st-on-primary);
+      }
+      svg {
+        fill: none;
+      }
     }
-    &:has(.st-arranged) .st-toast {
-      bottom: calc(var(--dock) + 70px);
+    &:has(.st-arranging) .st-canvas {
+      bottom: calc(var(--dock) + 68px);
+    }
+    &:has(.st-arranging) .st-toast {
+      bottom: calc(var(--dock) + 80px);
     }
     /* Panels slide up from the tools and leave the top of the page in view. */
     .st-left,
