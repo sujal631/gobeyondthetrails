@@ -21,21 +21,18 @@ export function CardBoard({ title, about, cards, filters, base, add }: { title: 
   const q = query.trim().toLowerCase()
   const shown = cards.filter((c) => (tag === 'all' || c.tags.includes(tag)) && (!q || `${c.title} ${c.facts.join(' ')}`.toLowerCase().includes(q)))
 
-  // Trips and stories can also be put on the site, or taken off it, together.
+  // Cards can also be put on the site, or taken off it, together.
   const setLive = (live: boolean) => async (chosen: Thing[]) => {
     const failed: string[] = []
-    for (const c of chosen) await send(`/api/${collection}/${c.id}`, { _status: live ? 'published' : 'draft' }, 'PATCH').catch((e) => failed.push(`${c.name}: ${e.message}`))
+    for (const c of chosen) await send(`/api/${collection}/${c.id}`, collection === 'destinations' ? { hidden: !live } : { _status: live ? 'published' : 'draft' }, 'PATCH').catch((e) => failed.push(`${c.name}: ${e.message}`))
     router.refresh()
     if (failed.length) throw new Error(failed.join(' · '))
     sel.stop()
   }
-  const actions: Action[] =
-    collection === 'destinations'
-      ? []
-      : [
-          { label: 'Publish', icon: <Globe size={15} aria-hidden />, run: setLive(true) },
-          { label: 'Take off site', icon: <EyeOff size={15} aria-hidden />, run: setLive(false) },
-        ]
+  const actions: Action[] = [
+    { label: collection === 'destinations' ? 'Show' : 'Publish', icon: <Globe size={15} aria-hidden />, run: setLive(true) },
+    { label: collection === 'destinations' ? 'Hide' : 'Take off site', icon: <EyeOff size={15} aria-hidden />, run: setLive(false) },
+  ]
 
   return (
     <div className="bd" data-selecting={sel.on}>

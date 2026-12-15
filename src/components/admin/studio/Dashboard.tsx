@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Eye, Images, PenLine, Pencil, Route } from 'lucide-react'
 import type { AdminViewServerProps } from 'payload'
-import type { Inquiry, Booking, Post, Trip } from '@/payload-types'
+import type { Inquiry, Booking, Post, Trip, Visit } from '@/payload-types'
+import { visitDay, visitorsIn } from '@/lib/visits'
 
 /**
  * The Studio home. Everything here is real data, read with the signed-in
@@ -27,7 +28,7 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
   const now = new Date()
   const weekAgo = new Date(now.getTime() - 7 * 864e5).toISOString()
 
-  const [enquiries, bookings, draftPosts, draftTrips, livePosts, subscribers, newSubscribers, departures, settings] = await Promise.all([
+  const [enquiries, bookings, draftPosts, draftTrips, livePosts, subscribers, newSubscribers, departures, visits, settings] = await Promise.all([
     payload.find({ ...as, collection: 'inquiries', where: { handled: { not_equals: true } }, sort: '-createdAt', limit: 6 }),
     payload.find({ ...as, collection: 'bookings', where: { status: { in: ['enquiry', 'pending'] } }, sort: '-createdAt', limit: 6, depth: 1 }),
     payload.find({ ...as, collection: 'posts', where: { _status: { equals: 'draft' } }, draft: true, sort: '-updatedAt', limit: 4 }),
@@ -36,6 +37,7 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
     payload.count({ ...as, collection: 'subscribers' }),
     payload.count({ ...as, collection: 'subscribers', where: { createdAt: { greater_than: weekAgo } } }),
     payload.find({ ...as, collection: 'trips', where: { and: [{ _status: { equals: 'published' } }, { startDate: { greater_than: now.toISOString() } }] }, sort: 'startDate', limit: 4 }),
+    payload.find({ ...as, collection: 'visits', where: { day: { greater_than: visitDay(new Date(now.getTime() - 30 * 864e5)) } }, limit: 40, pagination: false }),
     payload.findGlobal({ slug: 'settings', ...as }),
   ])
 
@@ -66,6 +68,21 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
     }),
     ...(draftTrips.docs as Trip[]).map((t) => ({ key: `t${t.id}`, tone: 'open' as const, title: t.title || 'Untitled trip', sub: 'Trip draft', href: `/admin/collections/trips/${t.id}`, action: 'Continue', when: t.updatedAt })),
   ]
+
+  // The last 30 days, oldest first, with quiet days as zeros.
+  const byDay = new Map((visits.docs as Visit[]).map((v) => [v.day, v]))
+  const month = Array.from({ length: 30 }, (_, i) => {
+    const at = new Date(now.getTime() - (29 - i) * 864e5)
+    const v = byDay.get(visitDay(at))
+    return { date: day(`${visitDay(at)}T00:00:00Z`), fresh: v?.newVisitors ?? 0, all: v?.visitors ?? 0, gaps: (v?.gaps ?? {}) as Record<string, number> }
+  })
+  const periods = [
+    { label: 'Today', ...visitorsIn(month, 1) },
+    { label: '7 days', ...visitorsIn(month, 7) },
+    { label: '30 days', ...visitorsIn(month, 30) },
+  ]
+  const chart = month.slice(-14)
+  const tallest = Math.max(1, ...chart.map((d) => d.all))
 
   const waiting = enquiries.totalDocs + bookings.totalDocs
   const trips = departures.docs as Trip[]
@@ -138,6 +155,57 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
           <small>not yet marked handled</small>
         </Link>
       </div>
+
+      <section className="st-visitors" style={{ '--n': 1 } as React.CSSProperties} aria-labelledby="st-visitors">
+        <header>
+          <h2 id="st-visitors">Visitors</h2>
+          <span className="st-fig st-key">
+            <i /> New <i /> Returning
+          </span>
+        </header>
+        <table>
+          <thead>
+            <tr>
+              <td />
+              {periods.map((p) => (
+                <th key={p.label} scope="col" className="st-fig">
+                  {p.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {(
+              [
+                ['unique', 'Unique'],
+                ['fresh', 'New'],
+                ['returning', 'Returning'],
+              ] as const
+            ).map(([key, label]) => (
+              <tr key={key}>
+                <th scope="row">{label}</th>
+                {periods.map((p) => (
+                  <td key={p.label}>{p[key]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <figure>
+          <ol role="img" aria-label={`Visitors on each of the last 14 days: ${chart.map((d) => `${d.date}: ${d.fresh} new, ${d.all - d.fresh} returning`).join('; ')}`}>
+            {chart.map((d) => (
+              <li key={d.date} title={`${d.date}: ${d.fresh} new, ${d.all - d.fresh} returning`}>
+                <i style={{ height: `${((d.all - d.fresh) / tallest) * 100}%` }} />
+                <i style={{ height: `${(d.fresh / tallest) * 100}%` }} />
+              </li>
+            ))}
+          </ol>
+          <figcaption className="st-fig">
+            <span>{chart[0].date}</span>
+            <span>Today</span>
+          </figcaption>
+        </figure>
+      </section>
 
       <div className="st-columns" style={{ '--n': 2 } as React.CSSProperties}>
         <section className="st-panel" aria-labelledby="st-inbox">

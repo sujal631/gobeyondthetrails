@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, trips, dests] = await Promise.all([
     payload.find({ collection: 'posts', where: published, limit: 1000, depth: 0, select: { slug: true, updatedAt: true } }),
     payload.find({ collection: 'trips', where: published, limit: 500, depth: 0, select: { slug: true, updatedAt: true } }),
-    payload.find({ collection: 'destinations', limit: 500, depth: 0, select: { slug: true, updatedAt: true } }),
+    payload.find({ collection: 'destinations', where: { hidden: { not_equals: true } }, limit: 500, depth: 0, select: { slug: true, updatedAt: true } }),
   ])
   const statics = ['', '/journal', '/trips', '/destinations', '/about', '/work-with-me'].map((p) => ({ url: `${base}${p}` }))
   return [

@@ -16,6 +16,8 @@ const picture = (m: unknown) => {
   const p = typeof m === 'object' && m ? (m as Media) : null
   return { image: p?.sizes?.card?.url ?? p?.url ?? null, focal: `${p?.focalX ?? 50}% ${p?.focalY ?? 50}%` }
 }
+/** What visitors can see comes first; hidden ones sit together at the end. */
+const hiddenLast = (cards: Card[]) => [...cards].sort((a, b) => Number(a.badge.tone === 'draft') - Number(b.badge.tone === 'draft'))
 const day = (v?: string | null) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '')
 const unchecked = (doc: unknown) => (JSON.stringify(doc).match(/\[\[\s*CHECK/gi) ?? []).length
 const words = (v?: string | null) => (v ? v.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '')
@@ -37,7 +39,7 @@ export async function TripsBoard(props: ListViewServerProps) {
       tags: [draft ? 'draft' : t.status],
     }
   })
-  return <CardBoard title="Trips" about="The group trips you sell, soonest first." add="New trip" base="/admin/collections/trips" cards={cards} filters={[{ value: 'open', label: 'Open' }, { value: 'coming-soon', label: 'Coming soon' }, { value: 'sold-out', label: 'Sold out' }, { value: 'completed', label: 'Completed' }, { value: 'draft', label: 'Drafts' }]} />
+  return <CardBoard title="Trips" about="The group trips you sell, soonest first." add="New trip" base="/admin/collections/trips" cards={hiddenLast(cards)} filters={[{ value: 'open', label: 'Open' }, { value: 'coming-soon', label: 'Coming soon' }, { value: 'sold-out', label: 'Sold out' }, { value: 'completed', label: 'Completed' }, { value: 'draft', label: 'Drafts' }]} />
 }
 
 export async function PostsBoard(props: ListViewServerProps) {
@@ -58,7 +60,7 @@ export async function PostsBoard(props: ListViewServerProps) {
       tags: [p.kind, draft ? 'draft' : 'published'],
     }
   })
-  return <CardBoard title="Journal" about="Your stories and guides, newest work first." add="New story" base="/admin/collections/posts" cards={cards} filters={[{ value: 'published', label: 'Published' }, { value: 'draft', label: 'Drafts' }, { value: 'story', label: 'Stories' }, { value: 'guide', label: 'Guides' }, { value: 'itinerary', label: 'Itineraries' }, { value: 'gear', label: 'Gear' }]} />
+  return <CardBoard title="Journal" about="Your stories and guides, newest work first." add="New story" base="/admin/collections/posts" cards={hiddenLast(cards)} filters={[{ value: 'published', label: 'Published' }, { value: 'draft', label: 'Drafts' }, { value: 'story', label: 'Stories' }, { value: 'guide', label: 'Guides' }, { value: 'itinerary', label: 'Itineraries' }, { value: 'gear', label: 'Gear' }]} />
 }
 
 export async function PlacesBoard(props: ListViewServerProps) {
@@ -69,13 +71,13 @@ export async function PlacesBoard(props: ListViewServerProps) {
     id: d.id,
     title: d.name,
     ...picture(d.heroImage),
-    badge: typeof d.lat === 'number' ? { text: 'On the map', tone: 'live' } : { text: 'No map pin', tone: 'muted' },
+    badge: d.hidden ? { text: 'Hidden', tone: 'draft' } : typeof d.lat === 'number' ? { text: 'On the map', tone: 'live' } : { text: 'No map pin', tone: 'muted' },
     facts: [d.country ?? '', words(d.region)].filter(Boolean),
-    view: `/destinations/${d.slug}`,
-    tags: [d.region ?? 'elsewhere'],
+    view: d.hidden ? null : `/destinations/${d.slug}`,
+    tags: [d.region ?? 'elsewhere', ...(d.hidden ? ['hidden'] : [])],
   }))
   const regions = [...new Set(places.map((d) => d.region ?? 'elsewhere'))].map((r) => ({ value: r, label: r === 'himalaya' ? 'Himalayas' : words(r) }))
-  return <CardBoard title="Places" about="Everywhere you write about and travel to." add="New place" base="/admin/collections/destinations" cards={cards} filters={regions} />
+  return <CardBoard title="Places" about="Everywhere you write about and travel to." add="New place" base="/admin/collections/destinations" cards={hiddenLast(cards)} filters={[...regions, { value: 'hidden', label: 'Hidden' }]} />
 }
 
 export async function MessagesBoard(props: ListViewServerProps) {

@@ -41,7 +41,7 @@ export default async function HomePage() {
       limit: 10,
       depth: 1,
     }),
-    payload.find({ collection: 'destinations', limit: 12, depth: 0, sort: 'name' }),
+    payload.find({ collection: 'destinations', where: { hidden: { not_equals: true } }, limit: 12, depth: 0, sort: 'name' }),
   ])
 
   const hero = asMedia(s.heroImage)

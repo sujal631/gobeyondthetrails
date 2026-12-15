@@ -29,10 +29,11 @@ const COVERS = ['heroImage', 'portrait', 'aboutHero', 'workHero', 'journalHero',
 /** Where on the site each of these photos is used. */
 export async function photoUses(ids: number[]): Promise<Map<number, string[]>> {
   const all = (c: string) => api(`/api/${c}?depth=0&limit=1000&draft=true`).then((r) => r.docs as Doc[])
-  const [trips, posts, places, settings] = await Promise.all([all('trips'), all('posts'), all('destinations'), api('/api/globals/settings?depth=0') as Promise<Doc>])
+  const [trips, posts, places, people, settings] = await Promise.all([all('trips'), all('posts'), all('destinations'), all('users'), api('/api/globals/settings?depth=0') as Promise<Doc>])
   const uses = new Map<number, string[]>()
   const note = (id: number, where: string) => ids.includes(id) && uses.set(id, [...(uses.get(id) ?? []), where])
   for (const d of [...trips, ...posts, ...places]) for (const id of photosOf(d)) note(id, String(d.title ?? d.name ?? 'Untitled'))
+  for (const p of people) if (toId(p.avatar)) note(toId(p.avatar)!, 'a profile photo')
   for (const key of COVERS) if (toId(settings[key])) note(toId(settings[key])!, 'your site pages')
   const story = new Set<number>()
   inText(settings.aboutStory, story)

@@ -10,6 +10,7 @@ import { getCopy, getSettings, siteUrl } from '@/lib/payload'
 import { socialLinks } from '@/components/site/Brand'
 import { EditButton } from '@/components/site/EditButton'
 import { spacingCss } from '@/lib/spacing'
+import { VisitPing } from '@/components/site/VisitPing'
 import './styles.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <Footer settings={s} copy={copy.footer} />
         <EditButton />
+        <VisitPing />
       </body>
     </html>
   )

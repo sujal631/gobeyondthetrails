@@ -241,7 +241,7 @@ export function Editor({ start }: { start: string }) {
   const refreshLists = useCallback(async () => {
     const pages = await Promise.all(
       DOC_PAGES.map(async (p) => {
-        const r = await api(`/api/${p.collection}?limit=50&depth=0&sort=-updatedAt${p.collection === 'destinations' ? '' : '&where[_status][equals]=published'}`)
+        const r = await api(`/api/${p.collection}?limit=50&depth=0&sort=-updatedAt${p.collection === 'destinations' ? '&where[hidden][not_equals]=true' : '&where[_status][equals]=published'}`)
         return { group: p.group, pages: (r.docs as Record<string, string>[]).filter((d) => d.slug).map((d) => ({ label: d[p.name], path: `${p.base}/${d.slug}` })) }
       }),
     )

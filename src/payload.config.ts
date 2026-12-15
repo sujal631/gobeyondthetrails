@@ -14,9 +14,11 @@ import { Destinations } from './collections/Destinations'
 import { Bookings } from './collections/Bookings'
 import { Inquiries } from './collections/Inquiries'
 import { Subscribers } from './collections/Subscribers'
+import { Visits } from './collections/Visits'
 import { Settings } from './globals/Settings'
 import { Copy } from './globals/Copy'
 import { stripeWebhook } from './endpoints/stripeWebhook'
+import { visit } from './endpoints/visit'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -39,6 +41,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Studio' },
+    avatar: { Component: '@/components/admin/studio/Avatar#Avatar' },
     components: {
       // The Studio: our own home screen, header tools and sidebar links.
       views: {
@@ -56,9 +59,9 @@ export default buildConfig({
       },
     },
   },
-  collections: [Posts, Trips, Destinations, Media, Bookings, Inquiries, Subscribers, Users],
+  collections: [Posts, Trips, Destinations, Media, Bookings, Inquiries, Subscribers, Users, Visits],
   globals: [Settings, Copy],
-  endpoints: [stripeWebhook],
+  endpoints: [stripeWebhook, visit],
   editor: lexicalEditor(),
   secret,
   // The site and Studio only use the REST API; GraphQL would expose a second,

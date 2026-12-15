@@ -32,7 +32,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
   const settings = await getSettings()
   const published = { _status: { equals: 'published' as const } }
   const [dests, tripsRes, postsRes] = await Promise.all([
-    payload.find({ collection: 'destinations', pagination: false, sort: 'name', depth: 1 }),
+    payload.find({ collection: 'destinations', where: { hidden: { not_equals: true } }, pagination: false, sort: 'name', depth: 1 }),
     payload.find({ collection: 'trips', where: published, pagination: false, depth: 0, select: { title: true, slug: true, status: true, startDate: true, endDate: true, destination: true, days: { lat: true, lng: true, altitudeM: true } } }),
     payload.find({ collection: 'posts', where: published, pagination: false, depth: 0, select: { destination: true, days: { lat: true, lng: true } } }),
   ])

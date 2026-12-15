@@ -1245,10 +1245,14 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
     background: var(--st-sel);
     color: var(--st-head);
   }
-  &.bd-draft,
   &.bd-warn {
     background: color-mix(in srgb, var(--st-ember) 14%, transparent);
     color: var(--st-ember);
+  }
+  /* Not on the site: solid red, so it is seen at a glance in light and dark. */
+  &.bd-draft {
+    background: #b3261e;
+    color: #fff;
   }
 }
 .bd-view {

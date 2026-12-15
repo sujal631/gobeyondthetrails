@@ -1,13 +1,13 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useField } from '@payloadcms/ui'
 import { ArrowLeft, ArrowRight, ImagePlus, Images, RefreshCw, X } from 'lucide-react'
 import { Tick } from '../board/select'
 import { PhotoPicker } from '../studio/PhotoPicker'
-import { uploadPhoto, type Photo } from '../studio/photos'
+import { ACCEPT, uploadPhoto, type Photo } from '../studio/photos'
 import { remember, toId, usePhotos } from './media'
 
 const src = (p?: Photo, big = false) => (big ? p?.sizes?.hero?.url : undefined) ?? p?.sizes?.card?.url ?? p?.url ?? undefined
@@ -96,6 +96,55 @@ export function Cover({ path, label, help }: { path: string; label?: string; hel
       <span className="cv-label">{label}</span>
       {box}
       {help && <p className="cv-help">{help}</p>}
+    </div>
+  )
+}
+
+/** A person's round profile photo. Tapping it goes straight to the phone's own photos. */
+export function Portrait({ path }: { path: string }) {
+  const { value, setValue } = useField<number | null>({ path })
+  const [open, setOpen] = useState(false)
+  const id = toId(value)
+  const [photo] = usePhotos(id ? [id] : [])
+  const up = useUpload((list) => setValue(list[0].id))
+  const file = useRef<HTMLInputElement>(null)
+  const choose = () => file.current?.click()
+
+  return (
+    <div className="cv-block cv-portrait" {...dropping((f) => up.send(f.slice(0, 1)))}>
+      <button type="button" className="cv-face" aria-label={id ? 'Change profile photo' : 'Add profile photo'} onClick={choose}>
+        {id && photo ? <img src={src(photo)} alt="" style={framing(photo)} /> : <ImagePlus size={28} aria-hidden />}
+      </button>
+      <div>
+        <span className="cv-label">Profile photo</span>
+        <div className="cv-portrait-tools">
+          <button type="button" className="st-btn st-primary" disabled={up.busy} onClick={choose}>
+            Upload photo
+          </button>
+          <button type="button" className="st-btn" onClick={() => setOpen(true)}>
+            Library
+          </button>
+          {id ? (
+            <button type="button" className="st-btn" onClick={() => setValue(null)}>
+              Remove
+            </button>
+          ) : null}
+        </div>
+        <p className="cv-help">{up.busy ? 'Uploading…' : 'Press Save to keep it.'}</p>
+        {up.error && <p className="cv-problem">{up.error}</p>}
+      </div>
+      <input
+        ref={file}
+        type="file"
+        accept={ACCEPT}
+        hidden
+        onChange={(e) => {
+          const files = [...(e.target.files ?? [])]
+          e.target.value = ''
+          if (files.length) void up.send(files.slice(0, 1))
+        }}
+      />
+      {open && <Library current={id} onUse={(p) => (remember(p), setValue(p.id))} onClose={() => setOpen(false)} />}
     </div>
   )
 }

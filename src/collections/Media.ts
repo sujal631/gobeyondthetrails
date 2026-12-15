@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto'
 import path from 'path'
 import type { CollectionConfig } from 'payload'
 import { revalidateAfterChange } from '../lib/revalidate'
@@ -17,7 +18,20 @@ export const Media: CollectionConfig = {
     update: loggedIn,
     delete: loggedIn,
   },
-  hooks: { afterChange: revalidateAfterChange() },
+  hooks: {
+    // Photos are cached for a long time (below), so a file name is never used twice:
+    // a new "IMG_1.jpg" must not show the deleted one's picture.
+    beforeOperation: [
+      ({ args, operation, req }) => {
+        if (req.file && (operation === 'create' || operation === 'update')) {
+          const ext = path.extname(req.file.name)
+          req.file.name = `${path.basename(req.file.name, ext)}-${randomBytes(3).toString('hex')}${ext}`
+        }
+        return args
+      },
+    ],
+    afterChange: revalidateAfterChange(),
+  },
   fields: [
     {
       name: 'alt',
@@ -60,6 +74,13 @@ export const Media: CollectionConfig = {
     // would be served from this site's own domain.
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'],
     focalPoint: true,
+    // Without this every view fetched the photo from storage again, a second or two each.
+    // A week in the visitor's browser, a year on Netlify's network.
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=31536000')
+      headers.set('Netlify-CDN-Cache-Control', 'public, durable, max-age=31536000')
+      return headers
+    },
     imageSizes: [
       { name: 'thumb', width: 480, height: 360, position: 'centre' },
       { name: 'card', width: 900 },

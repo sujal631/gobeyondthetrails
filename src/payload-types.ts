@@ -75,6 +75,7 @@ export interface Config {
     inquiries: Inquiry;
     subscribers: Subscriber;
     users: User;
+    visits: Visit;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +91,7 @@ export interface Config {
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    visits: VisitsSelect<false> | VisitsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -305,6 +307,7 @@ export interface Destination {
    * Nepali prayer flags (lungta) across the top of this page. Automatic shows them when the region is Himalayas.
    */
   prayerFlags?: ('auto' | 'on' | 'off') | null;
+  hidden?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -480,6 +483,7 @@ export interface Subscriber {
  */
 export interface User {
   id: number;
+  avatar?: (number | null) | Media;
   name?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -500,6 +504,27 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visits".
+ */
+export interface Visit {
+  id: number;
+  day: string;
+  newVisitors?: number | null;
+  visitors?: number | null;
+  gaps?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -742,6 +767,7 @@ export interface DestinationsSelect<T extends boolean = true> {
   lat?: T;
   lng?: T;
   prayerFlags?: T;
+  hidden?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -859,6 +885,7 @@ export interface SubscribersSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  avatar?: T;
   name?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -877,6 +904,18 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visits_select".
+ */
+export interface VisitsSelect<T extends boolean = true> {
+  day?: T;
+  newVisitors?: T;
+  visitors?: T;
+  gaps?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

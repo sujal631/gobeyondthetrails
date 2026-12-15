@@ -48,9 +48,11 @@ import { PhotosBoard as PhotosBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/c
 import { BookingsBoard as BookingsBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
 import { MessagesBoard as MessagesBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
 import { SubscribersBoard as SubscribersBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
+import { Portrait as Portrait_0c5d6d53cd3eacbae3896372957ab874 } from '@/components/admin/canvas/Photos'
 import { UsersBoard as UsersBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
 import { Pairs as Pairs_02667b676437b49e51756bac049ed41f } from '@/components/admin/canvas/Lists'
 import { Wording as Wording_8ec495aaa85ebe8a742545cde91fc92a } from '@/components/admin/canvas/Text'
+import { Avatar as Avatar_0012d21f25518ccf80baf4cf932b747b } from '@/components/admin/studio/Avatar'
 import { Icon as Icon_6d8b800a274e9ecd5368b2dfab1b3df2 } from '@/components/admin/studio/Brand'
 import { Logo as Logo_6d8b800a274e9ecd5368b2dfab1b3df2 } from '@/components/admin/studio/Brand'
 import { HeaderActions as HeaderActions_498a254d5bbf9966f0692480369e0a57 } from '@/components/admin/studio/HeaderActions'
@@ -114,9 +116,11 @@ export const importMap = {
   "@/components/admin/board/boards#BookingsBoard": BookingsBoard_c79c2942e6db0a9298c52fdb4c7b1705,
   "@/components/admin/board/boards#MessagesBoard": MessagesBoard_c79c2942e6db0a9298c52fdb4c7b1705,
   "@/components/admin/board/boards#SubscribersBoard": SubscribersBoard_c79c2942e6db0a9298c52fdb4c7b1705,
+  "@/components/admin/canvas/Photos#Portrait": Portrait_0c5d6d53cd3eacbae3896372957ab874,
   "@/components/admin/board/boards#UsersBoard": UsersBoard_c79c2942e6db0a9298c52fdb4c7b1705,
   "@/components/admin/canvas/Lists#Pairs": Pairs_02667b676437b49e51756bac049ed41f,
   "@/components/admin/canvas/Text#Wording": Wording_8ec495aaa85ebe8a742545cde91fc92a,
+  "@/components/admin/studio/Avatar#Avatar": Avatar_0012d21f25518ccf80baf4cf932b747b,
   "@/components/admin/studio/Brand#Icon": Icon_6d8b800a274e9ecd5368b2dfab1b3df2,
   "@/components/admin/studio/Brand#Logo": Logo_6d8b800a274e9ecd5368b2dfab1b3df2,
   "@/components/admin/studio/HeaderActions#HeaderActions": HeaderActions_498a254d5bbf9966f0692480369e0a57,

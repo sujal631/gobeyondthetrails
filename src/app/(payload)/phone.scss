@@ -94,7 +94,7 @@ html body .st-left .st-row {
   }
   /* ---- the bar across the top ---- */
   :root {
-    --app-header-height: 60px;
+    --app-header-height: 72px;
   }
   html body .app-header {
     height: var(--app-header-height);
@@ -163,7 +163,7 @@ html body .st-left .st-row {
   html body .app-header__step-nav-wrapper .step-nav {
     display: flex;
     align-items: center;
-    height: 44px;
+    height: 48px;
   }
   html body .app-header__step-nav-wrapper .step-nav > * {
     flex: none;
@@ -182,17 +182,22 @@ html body .st-left .st-row {
     display: grid;
     place-items: center;
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
     overflow: visible;
     .st-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       svg {
-        width: 27px;
+        width: 37px;
       }
     }
+  }
+  html body .app-header .st-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
   }
   html body .app-header__actions-wrapper,
   html body .app-header__actions {
@@ -209,11 +214,25 @@ html body .st-left .st-row {
     display: grid;
     place-items: center;
     flex: none;
-    width: 34px;
-    height: 40px;
+    width: 40px;
+    height: 44px;
     img {
       width: 32px;
       height: 32px;
+    }
+  }
+
+  html body .st-dash .st-visitors {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    table {
+      width: 100%;
+    }
+    th,
+    td {
+      padding-left: 8px;
     }
   }
 

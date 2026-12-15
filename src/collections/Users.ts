@@ -18,5 +18,8 @@ export const Users: CollectionConfig = {
       sameSite: 'Lax',
     },
   },
-  fields: [{ name: 'name', type: 'text', maxLength: 120, admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Name', placeholder: 'Their name' } } } } }],
+  fields: [
+    { name: 'avatar', type: 'upload', relationTo: 'media', admin: { components: { Field: { path: '@/components/admin/canvas/Photos#Portrait' } } } },
+    { name: 'name', type: 'text', maxLength: 120, admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Name', placeholder: 'Their name' } } } } },
+  ],
 }

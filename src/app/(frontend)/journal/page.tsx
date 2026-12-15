@@ -55,7 +55,7 @@ export default async function JournalPage({ searchParams }: { searchParams: SP }
       page,
       depth: 1,
     }),
-    payload.find({ collection: 'destinations', limit: 12, depth: 0, sort: 'name' }),
+    payload.find({ collection: 'destinations', where: { hidden: { not_equals: true } }, limit: 12, depth: 0, sort: 'name' }),
   ])
 
   // A page number past the end is a dead link, not an empty page.

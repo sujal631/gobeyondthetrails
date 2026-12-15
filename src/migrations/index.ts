@@ -13,6 +13,9 @@ import * as migration_20261213_205426_page_covers from './20261213_205426_page_c
 import * as migration_20261214_015102_section_order from './20261214_015102_section_order';
 import * as migration_20261214_052610_storage_key from './20261214_052610_storage_key';
 import * as migration_20261215_000455_phone_framing from './20261215_000455_phone_framing';
+import * as migration_20261215_043457_profile_photo_and_visits from './20261215_043457_profile_photo_and_visits';
+import * as migration_20261215_045314_hide_places from './20261215_045314_hide_places';
+import * as migration_20261215_045902_visit_gaps from './20261215_045902_visit_gaps';
 
 export const migrations = [
   {
@@ -88,6 +91,21 @@ export const migrations = [
   {
     up: migration_20261215_000455_phone_framing.up,
     down: migration_20261215_000455_phone_framing.down,
-    name: '20261215_000455_phone_framing'
+    name: '20261215_000455_phone_framing',
+  },
+  {
+    up: migration_20261215_043457_profile_photo_and_visits.up,
+    down: migration_20261215_043457_profile_photo_and_visits.down,
+    name: '20261215_043457_profile_photo_and_visits',
+  },
+  {
+    up: migration_20261215_045314_hide_places.up,
+    down: migration_20261215_045314_hide_places.down,
+    name: '20261215_045314_hide_places',
+  },
+  {
+    up: migration_20261215_045902_visit_gaps.up,
+    down: migration_20261215_045902_visit_gaps.down,
+    name: '20261215_045902_visit_gaps'
   },
 ];

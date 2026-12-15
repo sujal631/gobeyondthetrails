@@ -20,7 +20,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 async function getDest(slug: string) {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'destinations', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
+  const res = await payload.find({ collection: 'destinations', where: { and: [{ slug: { equals: slug } }, { hidden: { not_equals: true } }] }, limit: 1, depth: 1 })
   return res.docs[0] as Destination | undefined
 }
 
@@ -39,7 +39,7 @@ export default async function DestinationPage({ params }: Props) {
   const [postsRes, tripsRes, others] = await Promise.all([
     payload.find({ collection: 'posts', where: { and: [{ destination: { equals: dest.id } }, published] }, sort: '-publishedAt', pagination: false, depth: 1 }),
     payload.find({ collection: 'trips', where: { and: [{ destination: { equals: dest.id } }, published] }, sort: 'startDate', pagination: false, depth: 1 }),
-    payload.find({ collection: 'destinations', where: { id: { not_equals: dest.id } }, sort: 'name', limit: 12, depth: 0 }),
+    payload.find({ collection: 'destinations', where: { and: [{ id: { not_equals: dest.id } }, { hidden: { not_equals: true } }] }, sort: 'name', limit: 12, depth: 0 }),
   ])
   const posts = postsRes.docs as Post[]
   const trips = (tripsRes.docs as Trip[]).filter(isUpcoming)

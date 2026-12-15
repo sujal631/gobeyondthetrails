@@ -230,7 +230,7 @@ export function PhotoPicker({
                 }}
                 onDoubleClick={() => onUse && use(p)}
               >
-                <img draggable={false} src={p.sizes?.card?.url ?? p.sizes?.thumb?.url ?? p.url ?? ''} alt={p.alt || p.filename || 'Photo'} loading="lazy" />
+                <img draggable={false} decoding="async" src={p.sizes?.thumb?.url ?? p.sizes?.card?.url ?? p.url ?? ''} alt={p.alt || p.filename || 'Photo'} loading="lazy" />
                 {(sel.on || multiple) && <Tick on={on} />}
                 {p.id === current && <span>On this spot now</span>}
                 {taken.includes(p.id) && <span>Already added</span>}

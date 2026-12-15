@@ -26,7 +26,7 @@ export default async function AboutPage() {
   const c = (await getCopy()).about
   const payload = await getPayloadClient()
   const [dests, tripsRes] = await Promise.all([
-    payload.find({ collection: 'destinations', sort: 'name', limit: 12, depth: 0 }),
+    payload.find({ collection: 'destinations', where: { hidden: { not_equals: true } }, sort: 'name', limit: 12, depth: 0 }),
     payload.find({ collection: 'trips', where: { _status: { equals: 'published' } }, sort: 'startDate', pagination: false, depth: 0 }),
   ])
   const next = (tripsRes.docs as Trip[]).filter(isUpcoming).find((t) => t.status === 'open')
