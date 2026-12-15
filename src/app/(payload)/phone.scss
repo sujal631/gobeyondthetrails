@@ -92,19 +92,251 @@ html body .st-left .st-row {
   html body .st-library-dialog textarea {
     font-size: max(16px, 1em);
   }
-  html body .app-header__mobile-nav-toggler {
+  /* ---- the bar across the top ---- */
+  :root {
+    --app-header-height: 60px;
+  }
+  html body .app-header {
+    height: var(--app-header-height);
+  }
+  html body .app-header__wrapper {
+    height: 100%;
+  }
+  html body .app-header__mobile-nav-toggler,
+  html body .nav__mobile-close {
     display: grid;
     place-items: center;
     flex: none;
     align-self: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    .hamburger {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      background: none;
+      box-shadow: none;
+    }
+    .hamburger__open-icon,
+    .hamburger__close-icon {
+      width: 26px;
+      height: 26px;
+    }
+    .hamburger svg.icon {
+      width: 26px;
+      height: 26px;
+    }
+  }
+  /* The lines of the icon, not its box, line up with the page's edge; ✕ sits in the same spot. */
+  html body .app-header__mobile-nav-toggler,
+  html body .nav__mobile-close {
+    margin-left: -9px;
+  }
+  html body .nav__header-content {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+  html body .app-header__controls-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+  }
+  html body .app-header__step-nav-wrapper,
+  html body .app-header__step-nav-wrapper .step-nav {
+    display: flex;
+    align-items: center;
+    height: 44px;
+  }
+  html body .step-nav__home {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    overflow: visible;
+    .st-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      svg {
+        width: 27px;
+      }
+    }
+  }
+  html body .app-header__actions-wrapper,
+  html body .app-header__actions {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    overflow: visible;
+  }
+  html body .app-header .st-top .st-btn.st-icon {
     width: 40px;
     height: 40px;
   }
+  html body .app-header__account {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 40px;
+    img {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  /* ---- the side menu ---- */
+  /* The page is squeezed to nothing beside the open menu; keep its words from spilling in. */
+  html body .template-default--nav-open .template-default__wrap {
+    overflow: hidden;
+  }
+  html body .nav__link,
+  html body .st-navtop a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    height: auto;
+    padding-inline: 12px;
+    font-size: 17px;
+  }
+  html body .st-navtop svg {
+    width: 19px;
+    height: 19px;
+  }
 
   /* ---- home ---- */
-  html body .st-dash .st-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
+  html body .st-dash {
+    padding: 14px var(--gutter-h) calc(48px + env(safe-area-inset-bottom));
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+    }
+    .st-head {
+      display: block;
+      margin-bottom: 18px;
+    }
+    /* Four tiles to hit with a thumb, and editing the site across the top. */
+    .st-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      .st-btn {
+        flex-direction: column;
+        gap: 8px;
+        height: 84px;
+        border-radius: 18px;
+        font-size: 15px;
+      }
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+      .st-phone {
+        display: inline-flex;
+      }
+      .st-primary {
+        grid-column: 1 / -1;
+        order: -1;
+        flex-direction: row;
+        height: 58px;
+        font-size: 17px;
+      }
+    }
+    /* The next departure and "Up next" are both the first line of Departures. */
+    .st-next,
+    .st-proof {
+      display: none;
+    }
+    .st-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+      border: 0;
+      > a {
+        padding: 12px;
+        border: 1px solid var(--st-edge);
+        border-radius: 16px;
+        background: var(--st-panel);
+      }
+      .st-fig {
+        display: block;
+        overflow: hidden;
+        font-size: 10px;
+        letter-spacing: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      small {
+        display: none;
+      }
+    }
+    .st-panel {
+      border-radius: 16px;
+    }
+    /* The whole line opens it. */
+    .st-rows li {
+      position: relative;
+      min-height: 68px;
+      /* The press effect would shrink the target out from under the finger. */
+      a.st-btn:active {
+        transform: none;
+      }
+      a.st-btn::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+    }
+    .st-text b,
+    .st-text small {
+      white-space: normal;
+    }
+    .st-line {
+      margin-top: 24px;
+      ol {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+        border: 0;
+      }
+      li {
+        padding: 0;
+        border: 0;
+        &::before,
+        &::after {
+          display: none;
+        }
+      }
+      li a {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: start;
+        margin: 0;
+        padding: 14px;
+        border: 1px solid var(--st-edge);
+        border-radius: 16px;
+        background: var(--st-panel);
+        .st-fig {
+          grid-row: span 3;
+          padding-top: 3px;
+        }
+        small,
+        .st-meter {
+          grid-column: 2;
+        }
+      }
+    }
   }
 
   /* ---- lists ---- */

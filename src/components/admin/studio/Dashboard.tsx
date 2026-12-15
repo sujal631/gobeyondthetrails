@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Eye, Images, PenLine, Pencil, Route } from 'lucide-react'
 import type { AdminViewServerProps } from 'payload'
 import type { Inquiry, Booking, Post, Trip } from '@/payload-types'
 
@@ -97,22 +98,26 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
         </div>
         <nav className="st-actions" aria-label="Quick actions">
           <Link className="st-btn" href="/admin/collections/posts/create">
-            ＋ New story
+            <PenLine aria-hidden /> New story
           </Link>
           <Link className="st-btn" href="/admin/collections/trips/create">
-            ＋ New trip
+            <Route aria-hidden /> New trip
+          </Link>
+          {/* Phones only: adding photos is most of what gets done there. */}
+          <Link className="st-btn st-phone" href="/admin/collections/media">
+            <Images aria-hidden /> Photos
           </Link>
           <a className="st-btn" href="/" target="_blank" rel="noreferrer">
-            View my site
+            <Eye aria-hidden /> View my site
           </a>
           <Link className="st-btn st-primary" href="/admin/edit-site">
-            Edit my site
+            <Pencil aria-hidden /> Edit my site
           </Link>
         </nav>
       </header>
 
       <div className="st-stats" style={{ '--n': 1 } as React.CSSProperties}>
-        <div>
+        <div className="st-next">
           <span className="st-fig">Next departure</span>
           <strong>{next ? day(next.startDate) : '—'}</strong>
           <small>{next?.title ?? 'No upcoming dates'}</small>
@@ -134,7 +139,7 @@ export async function Dashboard({ initPageResult }: AdminViewServerProps) {
         </Link>
       </div>
 
-      <div className="st-grid" style={{ '--n': 2 } as React.CSSProperties}>
+      <div className="st-columns" style={{ '--n': 2 } as React.CSSProperties}>
         <section className="st-panel" aria-labelledby="st-inbox">
           <header>
             <h2 id="st-inbox">Inbox</h2>
