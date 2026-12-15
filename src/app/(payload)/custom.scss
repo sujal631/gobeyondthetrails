@@ -1325,7 +1325,7 @@ dialog.st-cmd {
       height: 100%;
       object-fit: cover;
     }
-    span {
+    > span:not(.bd-tick) {
       position: absolute;
       left: 8px;
       bottom: 8px;

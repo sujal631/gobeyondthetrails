@@ -60,6 +60,9 @@ export function PhotoPicker({
   const [over, setOver] = useState(false)
   /** The photo being looked at large. */
   const [big, setBig] = useState<number | null>(null)
+  /** Press and hold a photo to start selecting, as on a phone. */
+  const press = useRef<{ timer: number; x: number; y: number; done: boolean }>({ timer: 0, x: 0, y: 0, done: false })
+  const letGo = () => window.clearTimeout(press.current.timer)
   const loadMore = useCallback(() => setPage((n) => (more && photos && photos.length >= n * PER_PAGE ? n + 1 : n)), [more, photos])
 
   useEffect(() => {
@@ -116,6 +119,14 @@ export function PhotoPicker({
     onUse?.(photo)
     dialog.current?.close()
   }
+
+  /** Photos gone from the library. */
+  const removed = (ids: number[]) => {
+    setPhotos((old) => old?.filter((p) => !ids.includes(p.id)) ?? null)
+    setPicked((p) => (p && ids.includes(p.id) ? null : p))
+    if (ids.length) onDeleted?.(ids)
+  }
+  const choosing = Boolean(onUse) || Boolean(multiple)
 
   const Shell = (inline ? 'section' : 'dialog') as 'dialog'
   return (
@@ -181,31 +192,51 @@ export function PhotoPicker({
         ))}
       </div>
 
-      <div className="st-shelf">
+      <div className="st-shelf" data-solo={!choosing}>
         <div className="st-grid">
           {photos?.length === 0 && <p>{query ? 'No photo matches that.' : 'No photos yet. Drag some in, or press Upload photos.'}</p>}
           {!photos && <p>Loading your photos…</p>}
-          {photos?.map((p) => (
-            <button
-              type="button"
-              key={p.id}
-              aria-pressed={sel.on ? sel.has(p.id) : multiple ? ticked.some((t) => t.id === p.id) : picked?.id === p.id}
-              disabled={taken.includes(p.id)}
-              onClick={() => {
-                if (sel.on) return sel.pick(p.id)
-                setPicked(p)
-                // Just browsing: one click shows it large. Choosing: it is picked, with a preview beside.
-                if (inline) setBig(p.id)
-                else if (multiple) tick(p)
-              }}
-              onDoubleClick={() => onUse && use(p)}
-            >
-              <img src={p.sizes?.card?.url ?? p.sizes?.thumb?.url ?? p.url ?? ''} alt={p.alt || p.filename || 'Photo'} loading="lazy" />
-              {sel.on && <Tick on={sel.has(p.id)} />}
-              {p.id === current && <span>On this spot now</span>}
-              {taken.includes(p.id) && <span>Already added</span>}
-            </button>
-          ))}
+          {photos?.map((p) => {
+            const on = sel.on ? sel.has(p.id) : multiple ? ticked.some((t) => t.id === p.id) : picked?.id === p.id
+            return (
+              <button
+                type="button"
+                key={p.id}
+                data-id={p.id}
+                aria-pressed={on}
+                disabled={taken.includes(p.id)}
+                onPointerDown={(e) => {
+                  letGo()
+                  press.current = { timer: 0, x: e.clientX, y: e.clientY, done: false }
+                  if (!managing || sel.on || e.pointerType === 'mouse') return
+                  press.current.timer = window.setTimeout(() => {
+                    press.current.done = true
+                    sel.start()
+                    sel.pick(p.id)
+                  }, 450)
+                }}
+                onPointerMove={(e) => Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) > 10 && letGo()}
+                onPointerUp={letGo}
+                onPointerCancel={letGo}
+                onContextMenu={(e) => managing && e.preventDefault()}
+                onClick={() => {
+                  // The finger lifting after a long press is not another tap.
+                  if (press.current.done) return void (press.current.done = false)
+                  if (sel.on) return sel.pick(p.id)
+                  setPicked(p)
+                  if (multiple) tick(p)
+                  // One tap opens it. With a mouse and a spot to fill, the preview beside is enough.
+                  else if (!onUse || window.matchMedia('(max-width: 760px), (hover: none)').matches) setBig(p.id)
+                }}
+                onDoubleClick={() => onUse && use(p)}
+              >
+                <img draggable={false} src={p.sizes?.card?.url ?? p.sizes?.thumb?.url ?? p.url ?? ''} alt={p.alt || p.filename || 'Photo'} loading="lazy" />
+                {(sel.on || multiple) && <Tick on={on} />}
+                {p.id === current && <span>On this spot now</span>}
+                {taken.includes(p.id) && <span>Already added</span>}
+              </button>
+            )
+          })}
           {more && (
             <button type="button" className="st-btn st-more" onClick={() => setPage((n) => n + 1)}>
               Show more
@@ -213,8 +244,8 @@ export function PhotoPicker({
           )}
         </div>
 
-        {!inline && (
-        <aside data-empty={!picked && !multiple}>
+        {choosing && !inline && (
+        <aside data-empty={!picked && !multiple} data-one={!multiple}>
           {multiple && (
             <button
               type="button"
@@ -261,6 +292,9 @@ export function PhotoPicker({
           photos={photos}
           id={big}
           details={inline}
+          tile={(n) => shell?.querySelector(`[data-id="${n}"]`) ?? null}
+          onUse={onUse ? use : undefined}
+          onDeleted={managing ? removed : undefined}
           onShow={(p) => (setBig(p.id), setPicked(p))}
           onClose={() => setBig(null)}
           onDescribe={describe}
@@ -276,11 +310,7 @@ export function PhotoPicker({
           collection="media"
           noun={['photo', 'photos']}
           caution={(ids) => cautions.media(ids, things)}
-          onDeleted={(ids) => {
-            setPhotos((old) => old?.filter((p) => !ids.includes(p.id)) ?? null)
-            setPicked((p) => (p && ids.includes(p.id) ? null : p))
-            if (ids.length) onDeleted?.(ids)
-          }}
+          onDeleted={removed}
         />
       )}
     </Shell>

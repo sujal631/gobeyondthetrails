@@ -248,6 +248,53 @@ html body .st-left .st-row {
     }
   }
 
+  /* Three across, edge to edge, like the Photos app. */
+  html body .st-library-dialog .st-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Not auto: in a box of fixed height the rows would squash over each other. */
+    grid-auto-rows: max-content;
+    gap: 2px;
+    padding-inline: 0;
+    padding-top: 2px;
+    > button:not(.st-more) {
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: 0;
+      img {
+        position: absolute;
+        inset: 0;
+      }
+      &[aria-pressed='true'] img {
+        opacity: 0.72;
+      }
+    }
+    > p {
+      padding-inline: 16px;
+    }
+    .st-more {
+      grid-column: 1 / -1;
+      justify-self: center;
+      margin-top: 10px;
+    }
+  }
+  /* With one spot to fill, the large view has the "Use this photo" button. */
+  html body .st-library-dialog .st-shelf aside[data-one='true'] {
+    display: none;
+  }
+  /* The Photos page scrolls as one, not as a box inside a box. */
+  html body .st-library-dialog.st-inline {
+    width: calc(100% + 2 * var(--gutter-h));
+    height: auto;
+    margin-inline: calc(-1 * var(--gutter-h));
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    .st-grid {
+      overflow: visible;
+    }
+  }
+
   /* ---- edit my site ---- */
   html body .st-editor[data-narrow='true'] {
     --top: 58px;

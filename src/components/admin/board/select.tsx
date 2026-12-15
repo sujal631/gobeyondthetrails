@@ -130,7 +130,7 @@ export function SelectBar({
   )
 }
 
-function Confirm({ chosen, collection, count, caution, onClose, onDeleted }: { chosen: Thing[]; collection: string; count: (n: number) => string; caution?: (ids: number[]) => Promise<Caution>; onClose: () => void; onDeleted: (ids: number[]) => void }) {
+export function Confirm({ chosen, collection, count, caution, onClose, onDeleted }: { chosen: Thing[]; collection: string; count: (n: number) => string; caution?: (ids: number[]) => Promise<Caution>; onClose: () => void; onDeleted: (ids: number[]) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [care, setCare] = useState<Caution | null>(caution ? null : { notes: [] })
   const [progress, setProgress] = useState<number | null>(null)
