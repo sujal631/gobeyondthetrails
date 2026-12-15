@@ -231,6 +231,9 @@ export interface Media {
    * How far the photo is zoomed inside its frame. Easiest to set in Studio → Edit my site.
    */
   zoom?: number | null;
+  phoneX?: number | null;
+  phoneY?: number | null;
+  phoneZoom?: number | null;
   /**
    * Where was this taken? e.g. "Thorong La, Nepal"
    */
@@ -750,6 +753,9 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   zoom?: T;
+  phoneX?: T;
+  phoneY?: T;
+  phoneZoom?: T;
   location?: T;
   credit?: T;
   isIllustration?: T;

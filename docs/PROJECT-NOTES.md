@@ -402,3 +402,9 @@ It doesn't judge looks, so still screenshot new layouts.
   - Owner found the form-style collection screens dull and tiring. Redesigned them as writing pages and picture lists.
   - Added select-many with safe delete and bulk actions; Site settings, Page text and People redesigned to match.
   - Photos: one click opens a large view (`studio/Lightbox.tsx`) with previous/next, Esc and click-outside. Fixed: a settings tab holding only the writing box no longer stretches full width.
+  - **Studio on a phone** (`app/(payload)/phone.scss`): the page editor fills the screen with Publish on top, tools along the bottom and panels that slide up; photos upload straight from the phone. Anything that needed hover or drag has arrows on touch screens (cards, sections, gallery, lists). Publish is pinned to the bottom of edit pages. Rule: every new admin control must work by tapping, at 390px wide.
+  - **Photo framing per screen** (`lib/framing.ts`, media `phoneX/phoneY/phoneZoom`): computers and phones each keep their own framing; a phone follows the computer until set. In the Studio you tap the subject and it is centred. Render photos through `Img` so both framings apply.
+  - **Phone editing:** words are typed in a box at the top (above the keyboard), photos carry a "Change photo" button, and move/hide/add/spacing only show in Arrange mode. The page chooser is a full list (`studio/PagePicker.tsx`).
+  - **Sign-in** (`components/admin/login`): the site's cover, flags and headline beside the form; every password box has a show/hide eye. 
+  - **Testing from a phone at home:** `LAN_TEST=1 NEXT_PUBLIC_SERVER_URL= npm run build`, then `npm run start` with the same two settings, and open `http://<Mac's address>:3000`. It drops the HTTPS requirements for that build only; never set `LAN_TEST` on a host.
+

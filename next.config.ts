@@ -4,6 +4,8 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 const isDev = process.env.NODE_ENV !== 'production'
+// Only for trying the built site from a phone on the home network, which has no HTTPS. Never set it on a host.
+const httpsOnly = !isDev && process.env.LAN_TEST !== '1'
 
 // Map tiles come from OpenStreetMap unless NEXT_PUBLIC_MAP_TILES points elsewhere.
 const tileOrigin = (() => {
@@ -33,13 +35,13 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self' https://checkout.stripe.com",
   "frame-ancestors 'self'",
-  ...(isDev ? [] : ['upgrade-insecure-requests']),
+  ...(httpsOnly ? ['upgrade-insecure-requests'] : []),
 ].join('; ')
 
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: csp },
   // Browsers must use HTTPS for two years (TLS — on Netlify with hybrid post-quantum key exchange).
-  ...(isDev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }]),
+  ...(httpsOnly ? [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }] : []),
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

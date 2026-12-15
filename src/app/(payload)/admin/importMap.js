@@ -54,7 +54,9 @@ import { Wording as Wording_8ec495aaa85ebe8a742545cde91fc92a } from '@/component
 import { Icon as Icon_6d8b800a274e9ecd5368b2dfab1b3df2 } from '@/components/admin/studio/Brand'
 import { Logo as Logo_6d8b800a274e9ecd5368b2dfab1b3df2 } from '@/components/admin/studio/Brand'
 import { HeaderActions as HeaderActions_498a254d5bbf9966f0692480369e0a57 } from '@/components/admin/studio/HeaderActions'
+import { Scene as Scene_93b44b192add1a5ac1359a62a9dfde95 } from '@/components/admin/login/Scene'
 import { NavHome as NavHome_033f45928b5559e158d7874cf9ef7c5d } from '@/components/admin/studio/NavHome'
+import { PasswordEyes as PasswordEyes_ac94cfeaad0dc98971da97ffff9e7099 } from '@/components/admin/login/PasswordEyes'
 import { Dashboard as Dashboard_a94b526c4951984fbcb8eed3dcc4f263 } from '@/components/admin/studio/Dashboard'
 import { EditSite as EditSite_b46dc541188053db708aad0203e366ea } from '@/components/admin/studio/EditSite'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -118,7 +120,9 @@ export const importMap = {
   "@/components/admin/studio/Brand#Icon": Icon_6d8b800a274e9ecd5368b2dfab1b3df2,
   "@/components/admin/studio/Brand#Logo": Logo_6d8b800a274e9ecd5368b2dfab1b3df2,
   "@/components/admin/studio/HeaderActions#HeaderActions": HeaderActions_498a254d5bbf9966f0692480369e0a57,
+  "@/components/admin/login/Scene#Scene": Scene_93b44b192add1a5ac1359a62a9dfde95,
   "@/components/admin/studio/NavHome#NavHome": NavHome_033f45928b5559e158d7874cf9ef7c5d,
+  "@/components/admin/login/PasswordEyes#PasswordEyes": PasswordEyes_ac94cfeaad0dc98971da97ffff9e7099,
   "@/components/admin/studio/Dashboard#Dashboard": Dashboard_a94b526c4951984fbcb8eed3dcc4f263,
   "@/components/admin/studio/EditSite#EditSite": EditSite_b46dc541188053db708aad0203e366ea,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

@@ -1,4 +1,6 @@
 @use './pages.scss';
+@use './phone.scss';
+@use '../../components/admin/login/login.scss';
 /*
  * The Studio's look. Structure and motion follow a restrained dashboard style
  * (hairline borders, 12px panels, small type at weight 510, pill buttons, quick
@@ -1367,3 +1369,60 @@ dialog.st-cmd {
     stroke: currentColor;
   }
 }
+
+/* Tap-to-frame: the whole photo, with a mark on the part that stays in view. */
+html body .st-editor .st-framer {
+  display: grid;
+  gap: 10px;
+  p {
+    margin: 0;
+  }
+}
+html body .st-editor .st-framer-shot {
+  display: flex;
+  justify-content: center;
+  button {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: none;
+    cursor: crosshair;
+    line-height: 0;
+  }
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 220px;
+  }
+  span {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2px rgb(0 0 0 / 0.45),
+      inset 0 0 0 2px rgb(0 0 0 / 0.45);
+    pointer-events: none;
+    transition:
+      left 0.25s ease,
+      top 0.25s ease;
+  }
+}
+html body .st-editor .st-screens {
+  align-self: center;
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 0 14px;
+  }
+}
+

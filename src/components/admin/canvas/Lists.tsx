@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useField, useForm, useFormFields } from '@payloadcms/ui'
-import { ChevronDown, GripVertical, MapPin, Plus, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, GripVertical, MapPin, Plus, Trash2, X } from 'lucide-react'
 import { Gallery } from './Photos'
 import { Grow } from './Text'
 
@@ -31,9 +31,20 @@ function useRows({ path, schemaPath }: ListProps) {
 }
 
 /** Drag a row by its handle. */
-function useDrag(move: (from: number, to: number) => void) {
+function useDrag(move: (from: number, to: number) => void, count: number) {
   const [from, setFrom] = useState<number | null>(null)
   return {
+    /** Dragging doesn't work with a finger, so touch screens get arrows. */
+    arrows: (i: number) => (
+      <span className="cv-move">
+        <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, i - 1)}>
+          <ArrowUp size={15} aria-hidden />
+        </button>
+        <button type="button" aria-label="Move down" disabled={i === count - 1} onClick={() => move(i, i + 1)}>
+          <ArrowDown size={15} aria-hidden />
+        </button>
+      </span>
+    ),
     handle: (i: number) => ({
       draggable: true,
       onDragStart: (e: React.DragEvent) => {
@@ -84,7 +95,7 @@ function LineRow({ path, onEnter, onEmpty, focus }: { path: string; onEnter: () 
 /** A simple list you type like a note: Enter for the next line. */
 export function Lines({ path, schemaPath, label, mark = 'dot', add: addLabel = 'Add a line' }: ListProps & { mark?: 'dot' | 'yes' | 'no' | 'star'; add?: string }) {
   const { rows, add, remove, move } = useRows({ path, schemaPath })
-  const drag = useDrag(move)
+  const drag = useDrag(move, rows.length)
   const [focus, setFocus] = useState<number | null>(null)
   const insert = (at: number) => {
     add(at)
@@ -99,6 +110,7 @@ export function Lines({ path, schemaPath, label, mark = 'dot', add: addLabel = '
             <span className="cv-grip" {...drag.handle(i)} title="Drag to reorder">
               <GripVertical size={14} aria-hidden />
             </span>
+            {drag.arrows(i)}
             <span className="cv-bullet" aria-hidden />
             <LineRow path={`${path}.${i}.text`} focus={focus === i} onEnter={() => insert(i + 1)} onEmpty={() => (remove(i), setFocus(Math.max(0, i - 1)))} />
             <button type="button" aria-label="Remove this line" onClick={() => remove(i)}>
@@ -166,6 +178,7 @@ function Day({ path, index, open, toggle, remove, drag }: { path: string; index:
         <span className="cv-grip" {...drag.handle(index)} title="Drag to reorder">
           <GripVertical size={15} aria-hidden />
         </span>
+        {drag.arrows(index)}
         <b className="cv-num">{index + 1}</b>
         <input type="text" aria-label={`Day ${index + 1} title`} aria-invalid={title.showError} placeholder="Where did the day take you?" value={title.value ?? ''} onChange={(e) => title.setValue(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} onFocus={() => !open && toggle()} />
         {!open && typeof height === 'number' && <small>{height.toLocaleString('en-US')} m</small>}
@@ -200,7 +213,7 @@ export function Days({ path, schemaPath, label = 'Day by day' }: ListProps) {
   const drag = useDrag((a, b) => {
     move(a, b)
     setOpen(null)
-  })
+  }, rows.length)
   const wantNew = useRef(false)
   const heights = useFormFields(([f]) => rows.map((_, i) => Number(f[`${path}.${i}.altitudeM`]?.value) || 0))
   useEffect(() => {
@@ -255,6 +268,7 @@ function Question({ path, index, remove, drag }: { path: string; index: number; 
       <span className="cv-grip" {...drag.handle(index)} title="Drag to reorder">
         <GripVertical size={15} aria-hidden />
       </span>
+      {drag.arrows(index)}
       <div>
         <input type="text" aria-label="Question" aria-invalid={q.showError} placeholder="What do people ask?" value={q.value ?? ''} onChange={(e) => q.setValue(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
         <textarea aria-label="Answer" aria-invalid={a.showError} rows={2} placeholder="Your answer" value={a.value ?? ''} onChange={(e) => a.setValue(e.target.value)} />
@@ -268,7 +282,7 @@ function Question({ path, index, remove, drag }: { path: string; index: number; 
 
 export function Faq({ path, schemaPath, label = 'Questions people ask' }: ListProps) {
   const { rows, add, remove, move } = useRows({ path, schemaPath })
-  const drag = useDrag(move)
+  const drag = useDrag(move, rows.length)
   return (
     <div className="cv-block cv-faq">
       <span className="cv-label">{label}</span>
@@ -294,6 +308,7 @@ function Pair({ path, spec, remove, drag, index }: { path: string; spec: PairSpe
       <span className="cv-grip" {...drag.handle(index)} title="Drag to reorder">
         <GripVertical size={15} aria-hidden />
       </span>
+      {drag.arrows(index)}
       <div>
         <input type="text" aria-label={spec.aLabel} aria-invalid={a.showError} placeholder={spec.aLabel} maxLength={spec.aMax} value={a.value ?? ''} onChange={(e) => a.setValue(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
         <Grow aria-label={spec.bLabel} aria-invalid={b.showError} placeholder={spec.bLabel} maxLength={spec.bMax} value={b.value ?? ''} onChange={(v) => b.setValue(v)} />
@@ -308,7 +323,7 @@ function Pair({ path, spec, remove, drag, index }: { path: string; spec: PairSpe
 /** Short cards of two lines each, up to a maximum. */
 export function Pairs({ path, schemaPath, label, help, add: addLabel, max, ...spec }: ListProps & PairSpec & { help?: string; add: string; max: number }) {
   const { rows, add, remove, move } = useRows({ path, schemaPath })
-  const drag = useDrag(move)
+  const drag = useDrag(move, rows.length)
   return (
     <div className="cv-block cv-faq">
       <span className="cv-label">{label}</span>

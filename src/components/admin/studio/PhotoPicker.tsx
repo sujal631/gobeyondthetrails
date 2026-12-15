@@ -202,7 +202,7 @@ export function PhotoPicker({
         </div>
 
         {!inline && (
-        <aside>
+        <aside data-empty={!picked && !multiple}>
           {multiple && (
             <button
               type="button"

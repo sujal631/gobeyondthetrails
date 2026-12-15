@@ -1,0 +1,182 @@
+/* Sign-in: the site's cover beside (or above) the form. */
+html body .template-minimal.login {
+  min-height: 100svh;
+  padding: 40px clamp(20px, 4vw, 64px);
+  justify-content: flex-end;
+  .template-minimal__wrap {
+    width: min(360px, 100%);
+    margin: auto 0;
+    margin-inline-end: max(0px, calc(21vw - 180px - clamp(20px, 4vw, 64px)));
+  }
+  .btn[type='submit'],
+  .form-submit .btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 99px;
+  }
+  input {
+    min-height: 48px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+}
+.gb-scene {
+  position: fixed;
+  inset: 0 42% 0 0;
+  overflow: hidden;
+  background: #2c3318;
+  color: #fff;
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--fx) var(--fy);
+    transform: scale(var(--fz));
+    transform-origin: var(--fx) var(--fy);
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgb(0 0 0 / 0.42), transparent 30%),
+      linear-gradient(transparent 45%, rgb(14 16 6 / 0.78));
+  }
+}
+.gb-flags {
+  position: absolute;
+  z-index: 1;
+  inset: 62px 0 auto;
+  height: 110px;
+  overflow-x: clip;
+  > .lungta {
+    height: 100%;
+  }
+  .gb-flags-small {
+    display: none;
+  }
+}
+.gb-home {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 24px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gb-words {
+  position: absolute;
+  z-index: 2;
+  left: clamp(24px, 4vw, 56px);
+  right: 24px;
+  bottom: clamp(28px, 6vh, 64px);
+  p {
+    margin: 0;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.45);
+  }
+  .gb-head {
+    max-width: 11ch;
+    font-size: clamp(2rem, 4.6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.04;
+  }
+  .gb-hand {
+    margin-top: 10px;
+    color: #ffd8b8;
+    font-size: 1.6rem;
+    rotate: -2deg;
+  }
+}
+.gb-sun {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  color: #ffd8b8;
+}
+@media (max-width: 860px) {
+  html body .template-minimal.login {
+    display: block;
+    padding: 0;
+    .template-minimal__wrap {
+      width: 100%;
+      margin: 0;
+      padding: 0 22px calc(28px + env(safe-area-inset-bottom));
+    }
+    /* The cover already carries the site's name. */
+    .login__brand {
+      display: none;
+    }
+  }
+  .gb-scene {
+    position: relative;
+    inset: auto;
+    height: 40svh;
+    min-height: 260px;
+    margin: 0 -22px 26px;
+    border-radius: 0 0 26px 26px;
+    img {
+      object-position: var(--px) var(--py);
+      transform: scale(var(--pz));
+      transform-origin: var(--px) var(--py);
+    }
+  }
+  .gb-flags {
+    top: 50px;
+    .gb-flags-small {
+      display: block;
+    }
+    .gb-flags-large {
+      display: none;
+    }
+  }
+  .gb-words {
+    left: 22px;
+    bottom: 22px;
+    .gb-head {
+      font-size: 1.85rem;
+    }
+    .gb-hand {
+      margin-top: 4px;
+      font-size: 1.25rem;
+    }
+  }
+  .gb-sun {
+    display: none;
+  }
+}
+
+/* The eye on password boxes. */
+.pw-wrap {
+  position: relative;
+  display: block;
+  input {
+    width: 100%;
+    padding-inline-end: 52px !important;
+  }
+}
+html body .pw-eye {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--theme-elevation-500);
+  translate: 0 -50%;
+  cursor: pointer;
+  svg {
+    fill: none;
+    stroke: currentColor;
+  }
+  &[aria-pressed='false'] .pw-slash {
+    display: none;
+  }
+}

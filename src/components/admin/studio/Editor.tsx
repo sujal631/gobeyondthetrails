@@ -3,10 +3,13 @@
 import { useTheme } from '@payloadcms/ui'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ExternalLink, HelpCircle, Images, Moon, Plus, Sun, Undo2, Monitor, Smartphone, Layers } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, ExternalLink, HelpCircle, ImageUp, Images, Move, Moon, MoreHorizontal, Plus, Sun, Undo2, Monitor, Smartphone, Layers } from 'lucide-react'
 import { AddCard } from './AddCard'
+import { Framer, type Box } from './Framer'
+import { PagePicker } from './PagePicker'
+import { desktopFrame, frameVars, phoneFrame, type Frame } from '@/lib/framing'
 import { PhotoPicker } from './PhotoPicker'
-import { uploadPhoto, type Photo } from './photos'
+import { ACCEPT, uploadPhoto, type Photo } from './photos'
 import { api, send } from './api'
 import { addTools, KINDS, movable, TOOL_CSS, type Kind } from './frameTools'
 import { arrangeByKey, cleanLayout, mergeOrder } from '@/lib/layout'
@@ -21,12 +24,12 @@ import { cleanSpacing, GAP_TARGETS, MAX_SPACE, spacingCss, type Device, type Sid
  * the signed-in user's permissions.
  */
 
-type Frame = { x: number; y: number; z: number }
 type Flag = 'prayerFlagsHomeHero' | 'prayerFlagsBands'
 type Changes = {
   text: Record<string, string>
   photo: Record<string, Photo>
-  frame: Record<number, Frame>
+  /** "photo id|d" or "|p": how computers and phones each frame it. Null: a phone follows the computer. */
+  frame: Record<string, Frame | null>
   flags: Partial<Record<Flag, boolean>>
   /** "section|device|side" → pixels, or null to go back to the design's own. */
   space: Record<string, number | null>
@@ -82,10 +85,13 @@ const spare = (box: { width: number; height: number }, photo: Photo, zoom: numbe
   const fit = Math.max(box.width / w, box.height / h) * zoom
   return { x: Math.max(0, w * fit - box.width), y: Math.max(0, h * fit - box.height) }
 }
-const paint = (img: HTMLImageElement, f: Frame) => {
-  img.style.objectPosition = `${f.x}% ${f.y}%`
-  img.style.transform = f.z > 1 ? `scale(${f.z})` : ''
-  img.style.transformOrigin = `${f.x}% ${f.y}%`
+const paint = (img: HTMLImageElement, d: Frame, p: Frame) => {
+  img.style.objectPosition = ''
+  img.style.transform = ''
+  img.style.transformOrigin = ''
+  for (const [name, value] of Object.entries(frameVars(d, p))) img.style.setProperty(name, value)
+  img.classList.add('framed')
+  img.classList.toggle('framed-zoom', d.z > 1 || p.z > 1)
 }
 const fieldName = (id: string) =>
   id
@@ -128,6 +134,23 @@ export function Editor({ start }: { start: string }) {
   const canvasRef = useRef<HTMLDivElement>(null)
   const [device, setDevice] = useState<'desktop' | 'phone'>('desktop')
   const [size, setSize] = useState({ w: 1000, h: 700 })
+  /** Editing on a phone: the page fills the screen and the tools sit under the thumb. */
+  const [narrow, setNarrow] = useState(false)
+  /** On a phone the page stays clean until you ask to move things around. */
+  const [arrange, setArrange] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 760px)')
+    const read = () => {
+      setNarrow(query.matches)
+      if (query.matches) setDevice('phone')
+    }
+    const first = window.setTimeout(read, 0)
+    query.addEventListener('change', read)
+    return () => {
+      window.clearTimeout(first)
+      query.removeEventListener('change', read)
+    }
+  }, [])
   const [ready, setReady] = useState(0)
   const [path, setPath] = useState(start)
   /** The list of this page's photos and sections. */
@@ -153,7 +176,7 @@ export function Editor({ start }: { start: string }) {
   /** The photo library: choosing for a frame on the page, or just looking. */
   const [picker, setPicker] = useState<{ slot: string | null } | null>(null)
   /** The "+ New" menu and the help card. */
-  const [pop, setPop] = useState<'new' | 'help' | null>(null)
+  const [pop, setPop] = useState<'new' | 'help' | 'more' | null>(null)
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [leaving, setLeaving] = useState(false)
@@ -242,13 +265,22 @@ export function Editor({ start }: { start: string }) {
     [changes.photo, loaded, fallbacks],
   )
   const photoIn = useCallback((s: string): Photo | null => pickedFor(s) ?? loaded[s] ?? loaded[fallbacks[s]] ?? null, [pickedFor, loaded, fallbacks])
-  const frameOf = useCallback((m: Photo | null): Frame => (m && changes.frame[m.id]) || { x: m?.focalX ?? 50, y: m?.focalY ?? 50, z: m?.zoom ?? 1 }, [changes.frame])
+  const framesOf = useCallback(
+    (m: Photo | null): { d: Frame; p: Frame } => {
+      const d = (m && changes.frame[`${m.id}|d`]) || desktopFrame(m ?? {})
+      // Until a phone has its own framing, it follows the computer's.
+      const own = m ? changes.frame[`${m.id}|p`] : undefined
+      return { d, p: own === undefined ? phoneFrame(m ?? {}, d) : (own ?? d) }
+    },
+    [changes.frame],
+  )
+  const frameOf = useCallback((m: Photo | null): Frame => framesOf(m)[spaceDevice], [framesOf, spaceDevice])
 
   // Keep the newest helpers reachable from listeners attached inside the frame.
-  const tools = useRef({ photoIn, frameOf, change, path, loadSettings, device: spaceDevice, follow: (href: string) => void href, tool: (name: string, arg: string) => void [name, arg], drop: (to: string, file: File) => void [to, file], keys: (ev: KeyboardEvent) => void ev })
+  const tools = useRef({ photoIn, frameOf, framesOf, change, path, loadSettings, device: spaceDevice, follow: (href: string) => void href, tool: (name: string, arg: string) => void [name, arg], drop: (to: string, file: File) => void [to, file], keys: (ev: KeyboardEvent) => void ev })
   useEffect(() => {
-    Object.assign(tools.current, { photoIn, frameOf, change, path, loadSettings, device: spaceDevice })
-  }, [photoIn, frameOf, change, path, loadSettings, spaceDevice])
+    Object.assign(tools.current, { photoIn, frameOf, framesOf, change, path, loadSettings, device: spaceDevice })
+  }, [photoIn, frameOf, framesOf, change, path, loadSettings, spaceDevice])
 
   /* ---------- wire up the page inside the frame ---------- */
   const wire = useCallback(() => {
@@ -260,11 +292,13 @@ export function Editor({ start }: { start: string }) {
     style.textContent = FRAME_CSS + TOOL_CSS
     doc.head.appendChild(style)
     const start: Record<string, string> = {}
+    const touch = window.matchMedia('(max-width: 760px)').matches
+    doc.documentElement.dataset.touch = touch ? 'edit' : ''
     doc.querySelectorAll<HTMLElement>('[data-edit]').forEach((el) => {
       const id = el.dataset.edit!
       const long = el.dataset.long
       start[id] = long ?? el.textContent ?? ''
-      if (long !== undefined) {
+      if (long !== undefined || touch) {
         el.tabIndex = 0
         return
       }
@@ -365,7 +399,11 @@ export function Editor({ start }: { start: string }) {
         if (ed) {
           // Short words are typed straight onto the page; only long ones need the panel.
           close()
-          if (ed.dataset.long !== undefined) setField(ed.dataset.edit!)
+          if (ed.dataset.long !== undefined || touch) {
+            setField(ed.dataset.edit!)
+            // Keep the words in view below the box you type in.
+            if (touch) window.setTimeout(() => doc.documentElement.scrollTo({ top: Math.max(0, ed.getBoundingClientRect().top + doc.documentElement.scrollTop - 300), behavior: 'smooth' }), 60)
+          }
           return
         }
         if (link) return tools.current.follow(link.getAttribute('href')!)
@@ -389,6 +427,8 @@ export function Editor({ start }: { start: string }) {
 
     // Drag a photo to choose which part of it stays in view.
     doc.addEventListener('pointerdown', (e) => {
+      // A finger on a photo is scrolling the page, not reframing it.
+      if (e.pointerType === 'touch') return
       const target = e.target as HTMLElement
       if (target.closest('[data-edit], a, button, input, select, textarea, label, li[data-idx], .st-guide, .leaflet-container')) return
       const holder = target.closest<HTMLElement>('[data-photo]') ?? target.closest('.hero-stage, [data-photo-behind]')?.querySelector<HTMLElement>('[data-photo]')
@@ -407,12 +447,14 @@ export function Editor({ start }: { start: string }) {
           y: room.y > 1 ? clamp(from.y - ((m.clientY - e.clientY) / room.y) * 100) : from.y,
           z: from.z,
         }
-        paint(img, to)
+        const both = tools.current.framesOf(media)
+        if (tools.current.device === 'd') paint(img, to, both.p)
+        else paint(img, both.d, to)
       }
       const up = () => {
         doc.removeEventListener('pointermove', move)
         doc.removeEventListener('pointerup', up)
-        if (to.x !== from.x || to.y !== from.y) tools.current.change((c) => ({ ...c, frame: { ...c.frame, [media.id]: to } }))
+        if (to.x !== from.x || to.y !== from.y) tools.current.change((c) => ({ ...c, frame: { ...c.frame, [`${media.id}|${tools.current.device}`]: to } }))
       }
       doc.addEventListener('pointermove', move)
       doc.addEventListener('pointerup', up)
@@ -524,8 +566,7 @@ export function Editor({ start }: { start: string }) {
           img.setAttribute('src', img.dataset.src)
           if (img.dataset.srcset) img.setAttribute('srcset', img.dataset.srcset)
         }
-        const f = frameOf(media)
-        if (media) paint(img, f)
+        if (media) paint(img, framesOf(media).d, framesOf(media).p)
       })
     })
     doc.querySelectorAll<HTMLElement>('[data-flags]').forEach((el) => {
@@ -543,7 +584,8 @@ export function Editor({ start }: { start: string }) {
     })
     const style = doc.getElementById('site-spacing')
     if (style && settings) style.textContent = spacingCss(mergeSpacing(settings.spacing, changes.space))
-  }, [changes, theme, ready, photoIn, pickedFor, frameOf, original, settings, loadedOrder])
+    doc.documentElement.setAttribute('data-touch', narrow ? (arrange ? 'arrange' : 'edit') : '')
+  }, [changes, theme, ready, photoIn, pickedFor, framesOf, original, settings, loadedOrder, narrow, arrange])
 
   /* ---------- spacing: read the selected section and draw its handles ---------- */
   const setSpace = useCallback(
@@ -666,8 +708,10 @@ export function Editor({ start }: { start: string }) {
   }, [])
   const frame = useMemo(() => {
     if (device === 'desktop') return { w: screen.w, h: screen.h, scale: Math.min(1, size.w / screen.w) }
+    // On a phone the preview is simply the screen.
+    if (narrow) return { w: size.w, h: size.h, scale: 1 }
     return { w: 390, h: 844, scale: Math.max(0.1, Math.min(1, (size.w - 28) / 390, (size.h - 92) / 844)) }
-  }, [device, size, screen])
+  }, [device, size, screen, narrow])
   useEffect(() => {
     if (!count) return
     const warn = (e: BeforeUnloadEvent) => e.preventDefault()
@@ -730,7 +774,12 @@ export function Editor({ start }: { start: string }) {
         const latest = await api(`/api/${key}?draft=true&depth=0`)
         if (latest._status === 'draft') throw new Error(`“${latest.title}” has unpublished draft changes. Publish or discard them in its form first.`)
       }
-      for (const [id, f] of Object.entries(todo.frame)) await send(`/api/media/${id}`, { focalX: f.x, focalY: f.y, zoom: f.z }, 'PATCH')
+      const framed: Record<string, Record<string, number | null>> = {}
+      for (const [key, f] of Object.entries(todo.frame)) {
+        const [id, d] = key.split('|')
+        Object.assign((framed[id] ??= {}), d === 'd' ? f && { focalX: f.x, focalY: f.y, zoom: f.z } : { phoneX: f?.x ?? null, phoneY: f?.y ?? null, phoneZoom: f?.z ?? null })
+      }
+      for (const [id, data] of Object.entries(framed)) await send(`/api/media/${id}`, data, 'PATCH')
       for (const [key, data] of Object.entries(docs)) await send(`/api/${key}`, data, 'PATCH')
       if (Object.keys(copy).length) await send('/api/globals/copy', copy)
       if (Object.keys(todo.space).length || Object.keys(todo.sections).length || Object.keys(todo.cards).length) {
@@ -826,7 +875,7 @@ export function Editor({ start }: { start: string }) {
     }
     const doc = frameRef.current?.contentDocument
     const el = doc?.querySelector<HTMLElement>(`[data-space="${key}"]`)
-    if (el && doc) doc.documentElement.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + doc.documentElement.scrollTop - 90), behavior: 'smooth' })
+    if (el && doc) doc.documentElement.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + doc.documentElement.scrollTop - (narrow ? 8 : 90)), behavior: 'smooth' })
   }
 
   /** Move one section to where another is. */
@@ -844,9 +893,21 @@ export function Editor({ start }: { start: string }) {
     })
   }
 
+  /** Pick a photo from the list: bring it into view and open its controls. */
+  const goToPhoto = (next: string) => {
+    const doc = frameRef.current?.contentDocument
+    const el = [...(doc?.querySelectorAll<HTMLElement>(`[data-photo="${next}"]`) ?? [])].find((n) => n.offsetWidth > 0)
+    setSection(narrow ? '' : (el?.closest<HTMLElement>('[data-space]')?.dataset.space ?? ''))
+    setField(null)
+    setCard(null)
+    setSlot(next)
+    if (el && doc) doc.documentElement.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + doc.documentElement.scrollTop - (narrow ? 8 : 160)), behavior: 'smooth' })
+  }
+
   const tool = (name: string, arg: string) => {
     ;(frameRef.current?.contentDocument?.activeElement as HTMLElement | null)?.blur?.()
     if (name === 'drag') return
+    if (name === 'photo') return goToPhoto(arg)
     if (name === 'add') return setAdding(arg as Kind)
     if (name === 'up' || name === 'down') {
       const before = startOrder.current.sections
@@ -854,6 +915,25 @@ export function Editor({ start }: { start: string }) {
       moveSection(arg, order.indexOf(arg) + (name === 'up' ? -1 : 1))
       // Follow the section to its new place once it has moved.
       window.setTimeout(() => goTo(arg, false), 60)
+      return
+    }
+    if (name === 'step') {
+      const [key, slug, by] = arg.split('|')
+      const row = frameRef.current?.contentDocument?.querySelector(`[data-cardlist="${key}"]`)
+      const before = startOrder.current.cards[key]
+      if (!row || !before) return
+      const order = cardOrder(row)
+      const from = order.indexOf(slug)
+      const to = from + Number(by)
+      if (from < 0 || to < 0 || to >= order.length) return
+      order.splice(to, 0, ...order.splice(from, 1))
+      change((c) => {
+        const cards = { ...c.cards, [key]: order }
+        if (same(order, before)) delete cards[key]
+        return { ...c, cards }
+      })
+      // Keep the card that moved on screen.
+      window.setTimeout(() => row.querySelector(`[data-card="${slug}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }), 60)
       return
     }
     if (name === 'space') {
@@ -895,31 +975,21 @@ export function Editor({ start }: { start: string }) {
     return () => window.clearTimeout(first)
   }, [])
 
-  /** Pick a photo from the list: bring it into view and open its controls. */
-  const goToPhoto = (next: string) => {
-    const doc = frameRef.current?.contentDocument
-    const el = [...(doc?.querySelectorAll<HTMLElement>(`[data-photo="${next}"]`) ?? [])].find((n) => n.offsetWidth > 0)
-    setSection(el?.closest<HTMLElement>('[data-space]')?.dataset.space ?? '')
-    setField(null)
-    setCard(null)
-    setSlot(next)
-    if (el && doc) doc.documentElement.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + doc.documentElement.scrollTop - 160), behavior: 'smooth' })
-  }
-
   const media = slot ? photoIn(slot) : null
   const at = frameOf(media)
-  const [room, setRoom] = useState({ x: true, y: true })
+  /** The shape of the spot on the page, so a tap can centre what was tapped. */
+  const [box, setBox] = useState<Box | null>(null)
   useEffect(() => {
-    if (!slot || !media) return
-    const timer = window.setTimeout(() => {
+    if (!slot) return
+    const read = () => {
       const holder = [...(frameRef.current?.contentDocument?.querySelectorAll<HTMLElement>(`[data-photo="${slot}"]`) ?? [])].find((el) => el.offsetWidth > 0)
-      if (!holder) return
-      const left = spare({ width: holder.offsetWidth, height: holder.offsetHeight }, media, at.z)
-      setRoom({ x: left.x > 4, y: left.y > 4 })
-    }, 60)
-    return () => window.clearTimeout(timer)
-  }, [slot, media, at.z, device, ready, screen])
-  const setFrame = (next: Frame) => media && change((c) => ({ ...c, frame: { ...c.frame, [media.id]: next } }))
+      setBox((b) => (!holder ? null : b && b.width === holder.offsetWidth && b.height === holder.offsetHeight ? b : { width: holder.offsetWidth, height: holder.offsetHeight }))
+    }
+    const timers = [60, 500].map((ms) => window.setTimeout(read, ms))
+    return () => timers.forEach(window.clearTimeout)
+  }, [slot, media, device, ready, screen, size])
+  const setFrame = (next: Frame | null) => media && change((c) => ({ ...c, frame: { ...c.frame, [`${media.id}|${spaceDevice}`]: next } }))
+  const ownPhone = media ? (changes.frame[`${media.id}|p`] !== undefined ? changes.frame[`${media.id}|p`] !== null : media.phoneX != null || media.phoneZoom != null) : false
   const value = field ? (changes.text[field] ?? original[field] ?? '') : ''
   const flagKey: Flag | null = section === 'home.cover' ? 'prayerFlagsHomeHero' : section === 'home.why' || section === 'about.why' ? 'prayerFlagsBands' : null
   const here = sections.find((s) => s.key === section)
@@ -952,7 +1022,7 @@ export function Editor({ start }: { start: string }) {
   const form = /^\/(trips|journal|destinations)\//.test(current) && record ? `/admin/collections/${record[1]}/${record[2]}` : null
 
   return (
-    <div className="st-editor" data-device={device}>
+    <div className="st-editor" data-device={device} data-narrow={narrow}>
       <div className="st-canvas" ref={canvasRef}>
         <div className="st-holder" style={{ width: frame.w * frame.scale, height: frame.h * frame.scale }}>
           <iframe key={path} ref={frameRef} src={path} title="Your page" onLoad={onLoad} style={{ width: frame.w, height: frame.h, transform: `scale(${frame.scale})` }} />
@@ -960,8 +1030,8 @@ export function Editor({ start }: { start: string }) {
         {!ready && <span className="st-loading">Loading your page…</span>}
       </div>
 
-      <header className="st-bar">
-        {leaving ? (
+      {(() => {
+        const back = leaving ? (
           <span className="st-leave">
             Leave and lose {count} unpublished {count === 1 ? 'change' : 'changes'}?
             <Link className="st-btn" href="/admin">
@@ -972,105 +1042,177 @@ export function Editor({ start }: { start: string }) {
             </button>
           </span>
         ) : count ? (
-          <button type="button" className="st-btn" onClick={() => setLeaving(true)}>
-            ← Studio
+          <button type="button" className="st-btn st-back" aria-label="Back to Studio" onClick={() => setLeaving(true)}>
+            {narrow ? <ArrowLeft size={18} aria-hidden /> : '← Studio'}
           </button>
         ) : (
-          <Link className="st-btn" href="/admin">
-            ← Studio
+          <Link className="st-btn st-back" href="/admin" aria-label="Back to Studio">
+            {narrow ? <ArrowLeft size={18} aria-hidden /> : '← Studio'}
           </Link>
-        )}
-        <select className="st-select" aria-label="Page to edit" value={current} onChange={(e) => openPage(e.target.value)}>
-          <optgroup label="Pages">
-            {PAGES.map((p) => (
-              <option key={p.path} value={p.path}>
-                {p.label}
-              </option>
-            ))}
-          </optgroup>
-          {docPages.map((g) => (
-            <optgroup key={g.group} label={g.group}>
-              {g.pages.map((p) => (
+        )
+        const choose = (
+          <select className="st-select" aria-label="Page to edit" value={current} onChange={(e) => openPage(e.target.value)}>
+            <optgroup label="Pages">
+              {PAGES.map((p) => (
                 <option key={p.path} value={p.path}>
                   {p.label}
                 </option>
               ))}
             </optgroup>
-          ))}
-        </select>
-        <button type="button" className="st-btn" aria-expanded={pop === 'new'} onClick={() => setPop(pop === 'new' ? null : 'new')}>
-          <Plus size={16} aria-hidden /> New
-        </button>
-        <button type="button" className="st-btn" onClick={() => (setPop(null), setPicker({ slot: null }))}>
-          <Images size={16} aria-hidden /> Photos
-        </button>
-        <button type="button" className="st-btn" aria-expanded={menu} onClick={() => (setPop(null), closePanels(), setMenu(!menu))}>
-          <Layers size={16} aria-hidden /> Sections
-        </button>
-        {form && (
-          <Link className="st-btn" href={form} target="_blank">
+            {docPages.map((g) => (
+              <optgroup key={g.group} label={g.group}>
+                {g.pages.map((p) => (
+                  <option key={p.path} value={p.path}>
+                    {p.label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        )
+        const publishButton = (
+          <button type="button" className="st-btn st-primary st-publish" title="Publish (⌘S)" onClick={publish} disabled={!count || busy}>
+            {count ? (narrow ? `Publish ${count}` : `Publish ${count} ${count === 1 ? 'change' : 'changes'}`) : 'Published'}
+          </button>
+        )
+        const openNew = () => (closePanels(), setPop(pop === 'new' ? null : 'new'))
+        const openPhotos = () => (setPop(null), setPicker({ slot: null }))
+        const openSections = () => (setPop(null), closePanels(), setMenu(!menu))
+        const details = form && (
+          <Link className="st-btn" href={form} target={narrow ? undefined : '_blank'}>
             All details
           </Link>
-        )}
-        <span className="st-divide" aria-hidden />
-        <div className="st-seg" role="group" aria-label="Screen size">
-          <button type="button" aria-pressed={device === 'desktop'} aria-label="Desktop" title="Desktop" onClick={() => setDevice('desktop')}>
-            <Monitor size={15} aria-hidden />
-          </button>
-          <button type="button" aria-pressed={device === 'phone'} aria-label="Phone" title="Phone" onClick={() => setDevice('phone')}>
-            <Smartphone size={15} aria-hidden />
-          </button>
-        </div>
-        <button type="button" className="st-btn st-icon st-hidesm" aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-          {theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
-        </button>
-        <a className="st-btn st-icon st-hidesm" href={current} target="_blank" rel="noreferrer" aria-label="View the live page" title="View the live page">
-          <ExternalLink size={16} aria-hidden />
-        </a>
-        <button type="button" className="st-btn st-icon" aria-label="How to edit" title="How to edit" aria-expanded={pop === 'help'} onClick={() => setPop(pop === 'help' ? null : 'help')}>
-          <HelpCircle size={16} aria-hidden />
-        </button>
-        <button type="button" className="st-btn st-icon" aria-label="Undo" title="Undo (⌘Z)" onClick={undo} disabled={!history.length}>
-          <Undo2 size={16} aria-hidden />
-        </button>
-        <button type="button" className="st-btn st-primary" title="Publish (⌘S)" onClick={publish} disabled={!count || busy}>
-          {count ? `Publish ${count} ${count === 1 ? 'change' : 'changes'}` : 'Published'}
-        </button>
-
-        {pop === 'new' && (
-          <div className="st-pop">
-            {(Object.keys(KINDS) as Kind[]).map((k) => (
-              <button type="button" key={k} onClick={() => (setPop(null), setAdding(k))}>
-                New {KINDS[k].one}
-              </button>
-            ))}
-          </div>
-        )}
-        {pop === 'help' && (
-          <div className="st-pop st-help">
-            <h2>This is your site. Change it where you see it.</h2>
-            <dl>
-              <dt>Words</dt>
-              <dd>Click them and type.</dd>
-              <dt>Photos</dt>
-              <dd>Click one, or drag a new one onto it.</dd>
-              <dt>Cards</dt>
-              <dd>Hover: Move or Hide. “+ Add” makes a new one.</dd>
-              <dt>Sections</dt>
-              <dd>Hover: ↑ ↓ to move, Spacing to adjust.</dd>
-              <dt>Other pages</dt>
-              <dd>Click links as a visitor would.</dd>
-              <dt>Save</dt>
-              <dd>Publish (⌘S). Nothing changes until then.</dd>
-            </dl>
-            <button type="button" className="st-btn st-primary" onClick={() => setPop(null)}>
-              Got it
+        )
+        const sizes = (
+          <div className="st-seg" role="group" aria-label="Screen size">
+            <button type="button" aria-pressed={device === 'desktop'} aria-label="Desktop" title="Desktop" onClick={() => setDevice('desktop')}>
+              <Monitor size={15} aria-hidden />
+            </button>
+            <button type="button" aria-pressed={device === 'phone'} aria-label="Phone" title="Phone" onClick={() => setDevice('phone')}>
+              <Smartphone size={15} aria-hidden />
             </button>
           </div>
-        )}
-      </header>
-
-
+        )
+        const dark = theme === 'dark' ? 'Light mode' : 'Dark mode'
+        const themeIcon = theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />
+        const popups = (
+          <>
+            {pop === 'new' && (
+              <div className="st-pop">
+                {(Object.keys(KINDS) as Kind[]).map((k) => (
+                  <button type="button" key={k} onClick={() => (setPop(null), setAdding(k))}>
+                    New {KINDS[k].one}
+                  </button>
+                ))}
+              </div>
+            )}
+            {pop === 'help' && (
+              <div className="st-pop st-help">
+                <h2>This is your site. Change it where you see it.</h2>
+                <dl>
+                  <dt>Words</dt>
+                  <dd>{narrow ? 'Tap them and type.' : 'Click them and type.'}</dd>
+                  <dt>Photos</dt>
+                  <dd>{narrow ? 'Tap one to change or reframe it.' : 'Click one, or drag a new one onto it.'}</dd>
+                  <dt>Cards</dt>
+                  <dd>{narrow ? 'Tap Arrange below to reorder, hide or add.' : 'Hover: Move or Hide. “+ Add” makes a new one.'}</dd>
+                  <dt>Sections</dt>
+                  <dd>{narrow ? 'Also under Arrange: move them, or change spacing.' : 'Hover: ↑ ↓ to move, Spacing to adjust.'}</dd>
+                  <dt>Other pages</dt>
+                  <dd>{narrow ? 'Tap links, or pick a page at the top.' : 'Click links as a visitor would.'}</dd>
+                  <dt>Save</dt>
+                  <dd>{narrow ? 'Publish.' : 'Publish (⌘S).'} Nothing changes until then.</dd>
+                </dl>
+                <button type="button" className="st-btn st-primary" onClick={() => setPop(null)}>
+                  Got it
+                </button>
+              </div>
+            )}
+          </>
+        )
+        if (narrow)
+          return (
+            <>
+              <header className="st-top">
+                {back}
+                {!leaving && (
+                  <PagePicker groups={[{ group: 'Pages', pages: PAGES }, ...docPages]} current={current} onPick={openPage} />
+                )}
+                {!leaving && publishButton}
+              </header>
+              <nav className="st-dock" aria-label="Editing tools">
+                <button type="button" aria-expanded={pop === 'new'} onClick={openNew}>
+                  <Plus size={20} aria-hidden /> New
+                </button>
+                <button type="button" onClick={openPhotos}>
+                  <Images size={20} aria-hidden /> Photos
+                </button>
+                <button type="button" aria-pressed={arrange} onClick={() => (closePanels(), setPop(null), setArrange(!arrange), say(arrange ? 'Back to editing words and photos.' : 'Arrange is on. Scroll down to move, hide or add.'))}>
+                  <Move size={20} aria-hidden /> Arrange
+                </button>
+                <button type="button" onClick={undo} disabled={!history.length}>
+                  <Undo2 size={20} aria-hidden /> Undo
+                </button>
+                <button type="button" aria-expanded={pop === 'more'} onClick={() => (closePanels(), setPop(pop === 'more' ? null : 'more'))}>
+                  <MoreHorizontal size={20} aria-hidden /> More
+                </button>
+              </nav>
+              {pop === 'more' && (
+                <div className="st-pop">
+                  <span className="st-pop-row">
+                    Preview as {sizes}
+                  </span>
+                  <button type="button" onClick={openSections}>
+                    All photos and sections
+                  </button>
+                  <button type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+                    {dark}
+                  </button>
+                  <a href={current} target="_blank" rel="noreferrer">
+                    View the live page
+                  </a>
+                  {form && <Link href={form}>All details of this page</Link>}
+                  <button type="button" onClick={() => setPop('help')}>
+                    How to edit
+                  </button>
+                </div>
+              )}
+              {popups}
+            </>
+          )
+        return (
+          <header className="st-bar">
+            {back}
+            {choose}
+            <button type="button" className="st-btn" aria-expanded={pop === 'new'} onClick={openNew}>
+              <Plus size={16} aria-hidden /> New
+            </button>
+            <button type="button" className="st-btn" onClick={openPhotos}>
+              <Images size={16} aria-hidden /> Photos
+            </button>
+            <button type="button" className="st-btn" aria-expanded={menu} onClick={openSections}>
+              <Layers size={16} aria-hidden /> Sections
+            </button>
+            {details}
+            <span className="st-divide" aria-hidden />
+            {sizes}
+            <button type="button" className="st-btn st-icon st-hidesm" aria-label={dark} title={dark} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+              {themeIcon}
+            </button>
+            <a className="st-btn st-icon st-hidesm" href={current} target="_blank" rel="noreferrer" aria-label="View the live page" title="View the live page">
+              <ExternalLink size={16} aria-hidden />
+            </a>
+            <button type="button" className="st-btn st-icon" aria-label="How to edit" title="How to edit" aria-expanded={pop === 'help'} onClick={() => setPop(pop === 'help' ? null : 'help')}>
+              <HelpCircle size={16} aria-hidden />
+            </button>
+            <button type="button" className="st-btn st-icon" aria-label="Undo" title="Undo (⌘Z)" onClick={undo} disabled={!history.length}>
+              <Undo2 size={16} aria-hidden />
+            </button>
+            {publishButton}
+            {popups}
+          </header>
+        )
+      })()}
 
       {menu && (
       <nav className="st-pane st-left" aria-label="Photos and sections on this page">
@@ -1086,10 +1228,11 @@ export function Editor({ start }: { start: string }) {
         <span className="st-fig">On this page</span>
         {shownSections.map((n) => {
           const at = movableKeys.indexOf(n.key)
+          const sortable = at >= 0 && movableKeys.length > 1
           return (
+            <div className="st-row" key={n.key}>
             <button
               type="button"
-              key={n.key}
               aria-current={n.key === section}
               draggable={at >= 0 && movableKeys.length > 1}
               className={at >= 0 && movableKeys.length > 1 ? 'st-sortable' : undefined}
@@ -1103,6 +1246,17 @@ export function Editor({ start }: { start: string }) {
             >
               {n.label}
             </button>
+              {sortable && (
+                <>
+                  <button type="button" className="st-arrow" aria-label={`Move ${n.label} up`} disabled={at === 0} onClick={() => (moveSection(n.key, at - 1), window.setTimeout(() => goTo(n.key, false), 60))}>
+                    <ArrowUp size={16} aria-hidden />
+                  </button>
+                  <button type="button" className="st-arrow" aria-label={`Move ${n.label} down`} disabled={at === movableKeys.length - 1} onClick={() => (moveSection(n.key, at + 1), window.setTimeout(() => goTo(n.key, false), 60))}>
+                    <ArrowDown size={16} aria-hidden />
+                  </button>
+                </>
+              )}
+            </div>
           )
         })}
         {hidden.length > 0 && <span className="st-fig">Not on your site</span>}
@@ -1115,20 +1269,26 @@ export function Editor({ start }: { start: string }) {
       )}
 
       {open && (
-      <aside className="st-pane st-right">
+      <aside className="st-pane st-right" data-kind={field ? 'text' : slot ? 'photo' : 'section'}>
         <button type="button" className="st-close" aria-label="Close" onClick={closePanels}>
           ×
         </button>
         <h2>{field ? fieldName(field) : slot ? photoName(slot) : (here?.label ?? 'Edit your page')}</h2>
+        {narrow && (
+          <button type="button" className="st-btn st-primary st-done" onClick={closePanels}>
+            Done
+          </button>
+        )}
 
         {field ? (
           <>
-            <p>Type on the page, or here. Left empty, the original wording comes back.</p>
+            <p>{narrow ? 'Left empty, the original wording comes back.' : 'Type on the page, or here. Left empty, the original wording comes back.'}</p>
             <textarea
               rows={field === 'settings.manifesto' ? 9 : 4}
               maxLength={field.startsWith('copy.') ? 400 : undefined}
               value={value}
               aria-label={fieldName(field)}
+              autoFocus={narrow}
               onChange={(e) => {
                 const next = e.target.value
                 change((c) => {
@@ -1141,37 +1301,44 @@ export function Editor({ start }: { start: string }) {
           </>
         ) : slot ? (
           <>
-            {media && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="st-now" src={media.sizes?.card?.url ?? media.url ?? ''} alt={media.alt || 'The photo in this spot'} />
-            )}
-            <p>Drag the photo on the page to choose what stays in view. The framing follows this photo wherever it is used.</p>
+            <div className="st-replace">
+              <label className="st-btn st-primary st-file">
+                <ImageUp size={16} aria-hidden /> {busy ? 'Uploading…' : narrow ? 'Upload from phone' : 'Upload a photo'}
+                <input
+                  type="file"
+                  accept={ACCEPT}
+                  disabled={busy}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    e.target.value = ''
+                    if (file && slot) void dropPhoto(slot, file)
+                  }}
+                />
+              </label>
+              <button type="button" className="st-btn" disabled={busy} onClick={() => setPicker({ slot })}>
+                <Images size={16} aria-hidden /> My library
+              </button>
+            </div>
             {media && (
               <>
-                <label className="st-fig">
-                  Zoom {at.z.toFixed(2)}×
-                  <input type="range" min={1} max={2.5} step={0.05} value={at.z} onChange={(e) => setFrame({ ...at, z: +e.target.value })} />
-                </label>
-                <label className="st-fig">
-                  Left ↔ right
-                  <input type="range" min={0} max={100} value={at.x} disabled={!room.x} onChange={(e) => setFrame({ ...at, x: +e.target.value })} />
-                </label>
-                <label className="st-fig">
-                  Up ↕ down
-                  <input type="range" min={0} max={100} value={at.y} disabled={!room.y} onChange={(e) => setFrame({ ...at, y: +e.target.value })} />
-                </label>
-                {(!room.x || !room.y) && (
-                  <p>
-                    On {device === 'phone' ? 'phones' : 'desktop'} the whole {room.x ? 'height' : 'width'} of this photo already shows, so it cannot move {room.x ? 'up or down' : 'sideways'}. Zoom in to make room.
-                  </p>
+                <div className="st-seg st-screens" role="group" aria-label="Frame this photo for">
+                  <button type="button" aria-pressed={device === 'phone'} onClick={() => setDevice('phone')}>
+                    <Smartphone size={15} aria-hidden /> Phones
+                  </button>
+                  <button type="button" aria-pressed={device === 'desktop'} onClick={() => setDevice('desktop')}>
+                    <Monitor size={15} aria-hidden /> Computers
+                  </button>
+                </div>
+                <Framer photo={media} box={box} frame={at} onChange={setFrame} />
+                {device === 'phone' && ownPhone && (
+                  <button type="button" className="st-btn" onClick={() => setFrame(null)}>
+                    Frame phones like computers
+                  </button>
                 )}
                 {(media.width ?? 0) < 2000 && slot.endsWith('heroImage') && <p>This photo is {media.width}px wide. For a sharp cover, use one at least 2400px wide.</p>}
               </>
             )}
-            <button type="button" className="st-btn st-primary" disabled={busy} onClick={() => setPicker({ slot })}>
-              Replace photo
-            </button>
-            <p>Or drag a photo from your computer straight onto the picture.</p>
+            {!narrow && <p>You can also drag the photo on the page, or drop a new one onto it.</p>}
           </>
         ) : card ? (
           <>
@@ -1181,10 +1348,10 @@ export function Editor({ start }: { start: string }) {
             </Link>
           </>
         ) : (
-          !section && <p>Click any text to rewrite it. Click a photo to move or replace it. Pick a section on the left to change its spacing. Nothing changes on your site until you press Publish.</p>
+          !section && <p>Tap or click any text to rewrite it, or a photo to replace it. Nothing changes on your site until you press Publish.</p>
         )}
 
-        {here && !field && (
+        {here && !field && !(narrow && slot) && (
           <>
             <span className="st-fig">Spacing · {device === 'phone' ? 'phones' : 'desktop'}</span>
             {shared && <p>Applies to {shared}.</p>}
@@ -1202,7 +1369,7 @@ export function Editor({ start }: { start: string }) {
             <button type="button" className="st-btn" disabled={!spaceChanged} onClick={() => (['t', 'b', 'g'] as Side[]).forEach((side) => setSpace(side, null))}>
               Back to the original spacing
             </button>
-            <p>Or drag the pink handles on the page. Switch to {device === 'phone' ? 'Desktop' : 'Phone'} above to set that size separately.</p>
+            <p>{narrow ? 'This sets the spacing on phones. Set desktop spacing from a computer.' : `Or drag the pink handles on the page. Switch to ${device === 'phone' ? 'Desktop' : 'Phone'} above to set that size separately.`}</p>
             {sectionPhoto && !slot && (
               <button type="button" className="st-btn" onClick={() => setSlot(sectionPhoto)}>
                 Change this photo
@@ -1211,7 +1378,7 @@ export function Editor({ start }: { start: string }) {
           </>
         )}
 
-        {flagKey && !field && (
+        {flagKey && !field && !(narrow && slot) && (
           <>
             <span className="st-fig">Prayer flags</span>
             <div className="st-seg" role="group" aria-label="Prayer flags">

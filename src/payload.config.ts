@@ -46,6 +46,9 @@ export default buildConfig({
         editSite: { Component: '@/components/admin/studio/EditSite#EditSite', path: '/edit-site' },
       },
       actions: ['@/components/admin/studio/HeaderActions#HeaderActions'],
+      // Sign-in: the site's own cover, and an eye on every password box.
+      beforeLogin: ['@/components/admin/login/Scene#Scene'],
+      providers: ['@/components/admin/login/PasswordEyes#PasswordEyes'],
       beforeNavLinks: ['@/components/admin/studio/NavHome#NavHome'],
       graphics: {
         Icon: '@/components/admin/studio/Brand#Icon',

@@ -45,7 +45,7 @@ export function PageHero({
     <section className="hero-stage hero-size relative isolate flex items-end text-cream">
       <div data-photo={photoId} data-fallback={photoFallback} className="hero-media absolute inset-0 -z-10 overflow-hidden bg-forest">
         <div className="ken-burns absolute inset-0">
-          <Img media={media} size="hero" sizes="100vw" priority />
+          <Img media={media} size="hero" sizes="(max-width: 767px) 250vw, 100vw" priority />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(20_22_10/0.55)_0%,rgb(20_22_10/0.12)_32%,rgb(20_22_10/0.35)_58%,rgb(20_22_10/0.85)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(20_22_10/0.6)_0%,rgb(20_22_10/0.25)_45%,transparent_70%)]" />

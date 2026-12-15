@@ -31,6 +31,7 @@ export function Lightbox({
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const words = useRef<HTMLTextAreaElement>(null)
+  const swipe = useRef<number | null>(null)
   const at = photos.findIndex((p) => p.id === id)
   const photo = photos[at]
 
@@ -80,7 +81,14 @@ export function Lightbox({
       }}
     >
       <figure>
-        <img key={photo.id} src={photo.sizes?.hero?.url ?? photo.url ?? ''} alt={photo.alt || photo.filename || 'Photo'} />
+        <img
+          onTouchStart={(e) => (swipe.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            const moved = swipe.current === null ? 0 : e.changedTouches[0].clientX - swipe.current
+            swipe.current = null
+            if (Math.abs(moved) > 50) step(moved < 0 ? 1 : -1)
+          }}
+          key={photo.id} src={photo.sizes?.hero?.url ?? photo.url ?? ''} alt={photo.alt || photo.filename || 'Photo'} />
         <figcaption>
           <span>
             <b>{photo.filename}</b>

@@ -66,7 +66,7 @@ export default async function HomePage() {
           />
         ) : (
           <div className="ken-burns absolute inset-0">
-            <Img media={hero} size="hero" sizes="100vw" priority />
+            <Img media={hero} size="hero" sizes="(max-width: 767px) 250vw, 100vw" priority />
           </div>
         )}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(20_22_10/0.55),rgb(20_22_10/0.25)_70%)]" />

@@ -13,7 +13,8 @@ export const Users: CollectionConfig = {
     // Studio sessions last a working day.
     tokenExpiration: 60 * 60 * 8,
     cookies: {
-      secure: process.env.NODE_ENV === 'production',
+      // LAN_TEST is for trying the site from a phone at home, without HTTPS (see next.config.ts).
+      secure: process.env.NODE_ENV === 'production' && process.env.LAN_TEST !== '1',
       sameSite: 'Lax',
     },
   },

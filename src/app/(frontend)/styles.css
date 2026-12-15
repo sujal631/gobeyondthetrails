@@ -898,102 +898,29 @@ html[data-theme='dark'] .leaflet-bar a {
 /* ------------------------------------------------------------------
    Lungta (prayer flags) — PrayerFlags.tsx
    ------------------------------------------------------------------ */
-.lungta {
-  perspective: 600px;
-}
-.lungta-hang {
-  min-width: 18px;
-  max-width: 44px;
-  translate: -50% 0;
-  transform-origin: top center;
-}
-.lungta-flag {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 5;
-  width: 100%;
-  transform-origin: top center;
-  /* Om Mani Padme Hum printed on coloured cotton */
-  background:
-    var(--print) center / 100% 100% no-repeat,
-    var(--flag);
-  /* straight hem, very slightly worn */
-  clip-path: polygon(0 0, 100% 0, 99% 50%, 100% 98%, 74% 100%, 50% 98.5%, 26% 100%, 0 98%, 1% 50%);
-  transform: rotateX(16deg);
-}
-/* the folded top edge the cord runs through, and soft folds in the thin cloth */
-.lungta-flag::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.18)) top / 100% 7% no-repeat,
-    linear-gradient(100deg, rgb(255 255 255 / 0.14), transparent 24%, rgb(0 0 0 / 0.1) 46%, transparent 62%, rgb(255 255 255 / 0.12) 80%, rgb(0 0 0 / 0.08));
-}
-html[data-theme='dark'] .lungta-flag {
-  filter: brightness(0.82) saturate(0.95);
-}
-html[data-theme='dark'] .lungta .lungta-rope {
-  stroke: #b9b09f;
-}
-/* Over photos the flags keep their full colour in both themes. */
-html[data-theme='dark'] .lungta-on-photo .lungta-flag {
-  filter: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Each flag lifts and ripples on its own rhythm… */
-  .lungta-flag {
-    animation: lungta-flutter var(--dur) ease-in-out var(--delay) infinite;
-  }
-  /* …the whole string sways slowly… */
-  .lungta-string {
-    animation: lungta-sway 9s ease-in-out infinite;
-  }
-  /* …and now and then a gust lifts them all at once. */
-  .lungta-hang {
-    animation: lungta-gust 13s ease-in-out infinite;
-  }
-}
-@keyframes lungta-flutter {
-  0%,
-  100% {
-    transform: rotateX(10deg) skewX(0deg) scaleY(1);
-  }
-  25% {
-    transform: rotateX(24deg) skewX(-5deg) scaleY(0.96);
-  }
-  50% {
-    transform: rotateX(13deg) skewX(3deg) scaleY(0.99);
-  }
-  75% {
-    transform: rotateX(20deg) skewX(-2deg) scaleY(0.97);
-  }
-}
-@keyframes lungta-sway {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(3px) rotate(0.25deg);
-  }
-}
-@keyframes lungta-gust {
-  0%,
-  70%,
-  100% {
-    transform: rotateY(0deg);
-  }
-  80% {
-    transform: rotateY(-28deg);
-  }
-  88% {
-    transform: rotateY(-12deg);
-  }
-}
+
 
 /* Looping decoration rests while it is off screen (set by RevealBoot). */
 .is-away,
 .is-away * {
   animation-play-state: paused !important;
+}
+
+/* Photo framing, set per screen size in the Studio (lib/framing.ts). */
+.framed {
+  object-position: var(--fx) var(--fy);
+}
+/* Zooming around the chosen point gives room to frame in both directions. */
+.framed-zoom {
+  transform: scale(var(--fz));
+  transform-origin: var(--fx) var(--fy);
+}
+@media (max-width: 767px) {
+  .framed {
+    object-position: var(--px) var(--py);
+  }
+  .framed-zoom {
+    transform: scale(var(--pz));
+    transform-origin: var(--px) var(--py);
+  }
 }

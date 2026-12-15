@@ -69,6 +69,16 @@ export function addTools(doc: Document) {
   }
   const canMove = movable(doc).length > 1
 
+  // A finger needs something to aim at: every changeable photo says so.
+  const chipped = new Set<HTMLElement>()
+  doc.querySelectorAll<HTMLElement>('[data-photo]').forEach((photo) => {
+    const holder = photo.closest<HTMLElement>('.hero-stage, [data-photo-behind]') ?? photo
+    if (chipped.has(holder) || !photo.offsetWidth) return
+    chipped.add(holder)
+    positioned(holder)
+    holder.appendChild(button('Change photo', 'photo', photo.dataset.photo!, 'st-cam'))
+  })
+
   doc.querySelectorAll<HTMLElement>('[data-space]').forEach((section) => {
     const key = section.dataset.space!
     if (CARD_LISTS.has(key)) markRow(section)
@@ -96,7 +106,13 @@ export function addTools(doc: Document) {
       positioned(card)
       const tools = doc.createElement('div')
       tools.className = 'st-card-tools'
-      if (sortable) tools.appendChild(button('⠿ Move', 'drag', found[2], 'st-drag', 'Drag to move this card'))
+      if (sortable) {
+        tools.appendChild(button('⠿ Move', 'drag', found[2], 'st-drag', 'Drag to move this card'))
+        // Dragging along a sideways row is hopeless with a finger: arrows instead.
+        const row = card.closest<HTMLElement>('[data-cardlist]')?.dataset.cardlist ?? section.dataset.space
+        tools.appendChild(button('‹', 'step', `${row}|${found[2]}|-1`, 'st-step', 'Move this card earlier'))
+        tools.appendChild(button('›', 'step', `${row}|${found[2]}|1`, 'st-step', 'Move this card later'))
+      }
       if (hideable) tools.appendChild(button('Hide', 'hide', `${found[1] === 'trips' ? 'trips' : 'posts'}/${found[2]}`))
       card.appendChild(tools)
     })
@@ -113,7 +129,16 @@ export const TOOL_CSS = `
 [data-space]:hover > .st-tools button,.st-card-tools:focus-within button,*:hover > .st-card-tools button,.st-tools button:focus-visible{opacity:1}
 .st-card-tools{position:absolute;top:10px;right:10px;z-index:10;display:flex;gap:6px}
 .st-card-tools button.st-drag{cursor:grab;touch-action:none}
+.st-card-tools button.st-step{display:none;min-width:40px;padding:0;font-size:20px}
 [data-card].st-dragging{opacity:.55;outline:3px dashed #8f87ff;outline-offset:2px}
 .st-moving,.st-moving *{cursor:grabbing !important;user-select:none !important}
-@media (hover:none),(max-width:767px){.st-tools button,.st-card-tools button{opacity:1 !important}}
+.st-cam{display:none}
+html[data-touch]:not([data-touch=""]) .st-cam{display:block;position:absolute;right:12px;bottom:12px;z-index:30;height:38px;padding:0 16px;border:0;border-radius:99px;background:rgb(20 18 16 / .72);color:#fff;font:600 13px/1 system-ui,sans-serif;backdrop-filter:blur(8px)}
+html[data-touch] .hero-stage > .st-cam{top:88px;bottom:auto}
+html[data-touch="arrange"] .hero-stage > .st-cam{top:138px}
+@media (hover:none),(max-width:767px){.st-tools button,.st-card-tools button{opacity:1 !important;height:38px}
+.st-card-tools button.st-step{display:block}
+.st-card-tools button.st-drag,.st-tools button[data-tool="up"],.st-tools button[data-tool="down"]{display:none}
+html[data-touch="edit"] .st-tools,html[data-touch="edit"] .st-card-tools{display:none}
+html[data-touch="edit"] [data-edit]{box-shadow:none;text-decoration:underline dashed rgb(143 135 255 / .9);text-decoration-thickness:1.5px;text-underline-offset:5px}}
 `

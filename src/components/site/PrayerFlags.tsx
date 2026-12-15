@@ -10,6 +10,8 @@
  *
  * Motion is CSS only (.lungta-* in styles.css).
  */
+import './flags.css'
+
 const COLORS = ['#2f6fb8', '#f3efe3', '#c4382c', '#2f8a4c', '#e6b523'] // blue, white, red, green, yellow
 const WORDS = ['1-om', '2-mani', '3-padme', '4-hum']
 

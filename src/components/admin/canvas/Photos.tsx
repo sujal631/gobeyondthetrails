@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useField } from '@payloadcms/ui'
-import { ImagePlus, Images, RefreshCw, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ImagePlus, Images, RefreshCw, X } from 'lucide-react'
 import { Tick } from '../board/select'
 import { PhotoPicker } from '../studio/PhotoPicker'
 import { uploadPhoto, type Photo } from '../studio/photos'
@@ -82,7 +82,7 @@ export function Cover({ path, label, help }: { path: string; label?: string; hel
         <button type="button" className="cv-drop" onClick={() => setOpen(true)}>
           <ImagePlus size={28} aria-hidden />
           <b>{label ? 'Add a photo' : 'Add a cover photo'}</b>
-          <span>Drag one here, or click to choose</span>
+          <span>Tap to choose, or drag one here</span>
         </button>
       )}
       {up.busy && <p className="cv-busy">Uploading…</p>}
@@ -119,6 +119,12 @@ export function Gallery({ path, label = 'Photos', help, small }: { path: string;
     setFrom(to)
   }
 
+  const swap = (a: number, b: number) => {
+    const next = [...ids]
+    ;[next[a], next[b]] = [next[b], next[a]]
+    setValue(next)
+  }
+
   return (
     <div className={`cv-block cv-gallery ${small ? 'cv-small' : ''}`} {...dropping(up.send)}>
       <span className="cv-label">
@@ -139,9 +145,19 @@ export function Gallery({ path, label = 'Photos', help, small }: { path: string;
                 <Tick on={ticked.includes(id)} />
               </button>
             ) : (
-              <button type="button" aria-label="Take this photo out" onClick={() => setValue(ids.filter((x) => x !== id))}>
+              <>
+              <span className="cv-move">
+                <button type="button" aria-label="Move earlier" disabled={i === 0} onClick={() => swap(i, i - 1)}>
+                  <ArrowLeft size={15} aria-hidden />
+                </button>
+                <button type="button" aria-label="Move later" disabled={i === ids.length - 1} onClick={() => swap(i, i + 1)}>
+                  <ArrowRight size={15} aria-hidden />
+                </button>
+              </span>
+              <button type="button" className="cv-out" aria-label="Take this photo out" onClick={() => setValue(ids.filter((x) => x !== id))}>
                 <X size={14} aria-hidden />
               </button>
+              </>
             )}
           </li>
         ))}

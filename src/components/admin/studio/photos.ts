@@ -8,6 +8,9 @@ export type Photo = {
   focalX?: number | null
   focalY?: number | null
   zoom?: number | null
+  phoneX?: number | null
+  phoneY?: number | null
+  phoneZoom?: number | null
   width?: number | null
   height?: number | null
   filesize?: number | null

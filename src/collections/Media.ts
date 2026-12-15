@@ -33,6 +33,10 @@ export const Media: CollectionConfig = {
       defaultValue: 1,
       admin: { description: 'How far the photo is zoomed inside its frame. Easiest to set in Studio → Edit my site.', step: 0.05 },
     },
+    // How phones frame the photo. Empty: the same as on a computer. Set in Studio → Edit my site.
+    { name: 'phoneX', type: 'number', min: 0, max: 100, admin: { hidden: true } },
+    { name: 'phoneY', type: 'number', min: 0, max: 100, admin: { hidden: true } },
+    { name: 'phoneZoom', type: 'number', min: 1, max: 2.5, admin: { hidden: true } },
     {
       name: 'location',
       type: 'text',

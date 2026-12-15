@@ -5,6 +5,7 @@ import { Arrow } from './Brand'
 import type { Destination, Post, Trip } from '@/payload-types'
 import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, nights, regionLabel, statusLabel } from '@/lib/format'
 import { ElevationProfile } from './ElevationProfile'
+import { framing } from '@/lib/framing'
 import { Peak, symbolFor, type SymbolName } from './Symbols'
 
 /* ---------------------------------------------------------------- */
@@ -33,10 +34,8 @@ export function Img({
       </div>
     )
   }
-  const fp = { x: m.focalX ?? 50, y: m.focalY ?? 50 }
-  const zoom = Math.min(2.5, Math.max(1, m.zoom ?? 1))
-  // Zooming around the focal point gives a photo room to be framed in both directions.
-  const zoomed = zoom > 1 ? { transform: `scale(${zoom})`, transformOrigin: `${fp.x}% ${fp.y}%` } : null
+  // Computers and phones crop differently, so each can have its own framing.
+  const frame = framing(m)
   return fill ? (
     <Image
       src={src}
@@ -45,8 +44,8 @@ export function Img({
       sizes={sizes}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
-      className={`object-cover ${className}`}
-      style={{ objectPosition: `${fp.x}% ${fp.y}%`, ...zoomed }}
+      className={`object-cover ${frame.className} ${className}`}
+      style={frame.style}
     />
   ) : (
     <Image
