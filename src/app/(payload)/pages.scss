@@ -1590,6 +1590,10 @@ html[data-theme='dark'] .cv-google textarea:first-of-type {
     animation: none;
   }
 }
+/* Room to scroll the last photos out from under the selection bar. */
+body:has(.bd-bar) .st-library-dialog .st-grid {
+  padding-bottom: 150px;
+}
 .cv-select {
   margin-left: auto;
   padding: 0;

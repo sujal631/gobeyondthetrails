@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ImageUp } from 'lucide-react'
 import { api, send } from './api'
-import { Lightbox } from './Lightbox'
+import { Lightbox, startHere } from './Lightbox'
 import { cautions } from '../board/cautions'
 import { SelectBar, SelectButton, Tick, useSelect } from '../board/select'
 import { ACCEPT, uploadPhoto, type Photo } from './photos'
@@ -13,7 +13,8 @@ const PER_PAGE = 40
 
 /**
  * The photo library, full size: drop photos in, look at them large, choose one.
- * With `onUse` it picks a photo for a place on the page; without, it just browses.
+ * With `onUse` it picks a photo for a place on the page; without, it just browses,
+ * and there photos can be ticked and deleted.
  */
 export function PhotoPicker({
   current,
@@ -23,6 +24,7 @@ export function PhotoPicker({
   taken = [],
   onUseMany,
   inline,
+  onDeleted,
 }: {
   current?: number
   onUse?: (photo: Photo) => void
@@ -33,8 +35,17 @@ export function PhotoPicker({
   onUseMany?: (photos: Photo[]) => void
   /** The library as a page of its own, not a window over one. */
   inline?: boolean
+  /** Told which photos were deleted from the library. */
+  onDeleted?: (ids: number[]) => void
 }) {
-  const dialog = useRef<HTMLDialogElement>(null)
+  const dialog = useRef<HTMLDialogElement | null>(null)
+  /** The window itself: the selection bar has to be inside it, or it sits hidden behind. */
+  const [shell, setShell] = useState<HTMLElement | null>(null)
+  const hold = useCallback((el: HTMLDialogElement | null) => {
+    dialog.current = el
+    setShell(el)
+  }, [])
+  const managing = !onUse && !multiple
   const [photos, setPhotos] = useState<Photo[] | null>(null)
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
@@ -109,11 +120,12 @@ export function PhotoPicker({
   const Shell = (inline ? 'section' : 'dialog') as 'dialog'
   return (
     <Shell
-      ref={dialog}
+      ref={hold}
       className={inline ? 'st-library-dialog st-inline' : 'st-library-dialog'}
       data-over={over}
       aria-label="Your photos"
-      onClose={onClose}
+      // Closing a window opened from this one (delete, large view) must not close this one.
+      onClose={(e) => e.target === e.currentTarget && onClose?.()}
       onDragOver={(e) => {
         if (!e.dataTransfer.types.includes('Files')) return
         e.preventDefault()
@@ -152,9 +164,9 @@ export function PhotoPicker({
             }}
           />
         </label>
-        {inline && <SelectButton sel={sel} />}
+        {managing && <SelectButton sel={sel} />}
         {!inline && (
-          <button type="button" className="st-btn" onClick={() => dialog.current?.close()}>
+          <button type="button" className="st-btn" ref={startHere} onClick={() => dialog.current?.close()}>
             Close
           </button>
         )}
@@ -255,9 +267,10 @@ export function PhotoPicker({
           onNearEnd={loadMore}
         />
       )}
-      {inline && (
+      {managing && (
         <SelectBar
           sel={sel}
+          into={inline ? undefined : shell}
           shown={things.map((t) => t.id)}
           things={things}
           collection="media"
@@ -266,6 +279,7 @@ export function PhotoPicker({
           onDeleted={(ids) => {
             setPhotos((old) => old?.filter((p) => !ids.includes(p.id)) ?? null)
             setPicked((p) => (p && ids.includes(p.id) ? null : p))
+            if (ids.length) onDeleted?.(ids)
           }}
         />
       )}

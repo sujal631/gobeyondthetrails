@@ -2,9 +2,6 @@
 
 import { useEffect } from 'react'
 
-/** Runs before first paint (inlined in <head>): saved choice, else the device setting. No flash. */
-export const themeBootScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`
-
 const current = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light')
 
 function apply(theme: 'light' | 'dark') {

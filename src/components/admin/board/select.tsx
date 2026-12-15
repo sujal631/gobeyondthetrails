@@ -55,6 +55,7 @@ export function SelectBar({
   actions = [],
   caution,
   onDeleted,
+  into,
 }: {
   sel: Selection
   /** Ids in view now, for "Select all". */
@@ -65,6 +66,8 @@ export function SelectBar({
   actions?: Action[]
   caution?: (ids: number[]) => Promise<Caution>
   onDeleted: (ids: number[]) => void
+  /** Where the bar goes, when the list is inside a window. Otherwise the page. */
+  into?: HTMLElement | null
 }) {
   const [asking, setAsking] = useState<Thing[] | null>(null)
   const [busy, setBusy] = useState('')
@@ -123,7 +126,7 @@ export function SelectBar({
         />
       )}
     </>,
-    document.body,
+    into ?? document.body,
   )
 }
 

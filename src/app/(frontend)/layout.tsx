@@ -5,7 +5,7 @@ import { Footer } from '@/components/site/Footer'
 import { Suspense } from 'react'
 import { RevealBoot } from '@/components/site/Reveal'
 import { NavMotion } from '@/components/site/NavMotion'
-import { themeBootScript } from '@/components/site/ThemeToggle'
+import { themeBootScript } from '@/lib/themeBoot'
 import { getCopy, getSettings, siteUrl } from '@/lib/payload'
 import { socialLinks } from '@/components/site/Brand'
 import { EditButton } from '@/components/site/EditButton'
@@ -45,11 +45,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const copy = await getCopy()
   return (
     <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${dm.variable} ${caveat.variable}`}>
-      <head>
-        {/* Sets light/dark before first paint so the page never flashes the wrong theme. */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
       <body className="min-h-dvh bg-paper text-ink">
+        {/*
+          Sets light/dark before anything is drawn. Keep it here, not in <head>: there,
+          React fails to match it on a slow connection, rebuilds the page and loses the theme.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         {/* Section spacing chosen in the Studio (validated numbers only). */}
         <style id="site-spacing" dangerouslySetInnerHTML={{ __html: spacingCss(s.spacing) }} />
         <RevealBoot />

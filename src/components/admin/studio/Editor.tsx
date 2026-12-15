@@ -750,6 +750,19 @@ export function Editor({ start }: { start: string }) {
     frameRef.current?.contentWindow?.location.reload()
   }
 
+  /** Photos deleted in the library: drop them from anything unpublished, then draw the page again. */
+  const forgetPhotos = (ids: number[]) => {
+    const clean = (c: Changes): Changes => ({
+      ...c,
+      photo: Object.fromEntries(Object.entries(c.photo).filter(([, p]) => !ids.includes(p.id))),
+      frame: Object.fromEntries(Object.entries(c.frame).filter(([k]) => !ids.includes(Number(k.split('|')[0])))),
+    })
+    live.current = clean(live.current)
+    setChanges(live.current)
+    setHistory((h) => h.map(clean))
+    reload()
+  }
+
   const publish = async () => {
     setBusy(true)
     const todo = live.current
@@ -1405,6 +1418,7 @@ export function Editor({ start }: { start: string }) {
           current={picker.slot ? photoIn(picker.slot)?.id : undefined}
           onUse={picker.slot ? (photo) => (placePhoto(picker.slot!, photo), say('Photo placed. Press Publish to put it on your site.')) : undefined}
           onClose={() => setPicker(null)}
+          onDeleted={forgetPhotos}
         />
       )}
 

@@ -8,6 +8,12 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { Photo } from './photos'
 
 /**
+ * A dialog puts the cursor in the first box it finds, which opens the keyboard on a phone.
+ * Give this to a button instead, so it starts there.
+ */
+export const startHere = (el: HTMLElement | null) => el?.setAttribute('autofocus', '')
+
+/**
  * One photo, large, over the page. Arrows (or the keyboard) step through the
  * others; the close button, Esc or a click anywhere outside closes it.
  */
@@ -106,7 +112,7 @@ export function Lightbox({
           )}
         </figcaption>
       </figure>
-      <button type="button" className="st-lb-close" aria-label="Close" autoFocus onClick={close}>
+      <button type="button" className="st-lb-close" aria-label="Close" ref={startHere} onClick={close}>
         <X size={20} aria-hidden />
       </button>
       <button type="button" className="st-lb-prev" aria-label="Previous photo" disabled={at === 0} onClick={() => step(-1)}>
