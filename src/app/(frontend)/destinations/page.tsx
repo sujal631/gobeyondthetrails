@@ -132,11 +132,23 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
       <div id="places" className="anchor-target" aria-hidden />
       {all.length === 0 && (
         <div className="mx-auto mt-[50px] grid max-w-lg justify-items-center rounded-[24px] bg-stone px-8 py-14 text-center">
-          <p className="display text-3xl">No places match</p>
-          <p className="mt-2 text-earth">Try another region or country.</p>
-          <Link href="/destinations#places" className="btn btn-primary mt-7">
-            Show every destination
-          </Link>
+          {filtered ? (
+            <>
+              <p className="display text-3xl">No places match</p>
+              <p className="mt-2 text-earth">Try another region or country.</p>
+              <Link href="/destinations#places" className="btn btn-primary mt-7">
+                Show every destination
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="display text-3xl">New places are on the way</p>
+              <p className="mt-2 text-earth">The map fills in as trips and stories go live. Meanwhile, see where the next group heads.</p>
+              <Link href="/trips" className="btn btn-primary mt-7">
+                See upcoming trips
+              </Link>
+            </>
+          )}
         </div>
       )}
       {places.length > 0 && (

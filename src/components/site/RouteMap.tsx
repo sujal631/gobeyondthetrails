@@ -17,7 +17,7 @@ function pin(n: number, active: boolean) {
     iconAnchor: [15, 15],
     html: `<div style="cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--font-sans);
       background:${active ? '#ee6b17' : '#faf9f4'};color:${active ? '#fff' : '#404823'};
-      border:2px solid ${active ? '#fff' : '#404823'};box-shadow:0 2px 6px rgb(0 0 0 / .25);
+      border:2px solid ${active ? '#fff' : '#404823'};box-shadow:0 2px 6px rgb(32 30 8 / .3);
       transform:scale(${active ? 1.18 : 1});transition:transform .2s">${n}</div>`,
   })
 }

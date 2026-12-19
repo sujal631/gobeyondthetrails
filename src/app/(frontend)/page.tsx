@@ -69,8 +69,8 @@ export default async function HomePage() {
             <Img media={hero} size="hero" sizes="(max-width: 767px) 250vw, 100vw" priority />
           </div>
         )}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(20_22_10/0.55),rgb(20_22_10/0.25)_70%)]" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(20_22_10/0.55),rgb(20_22_10/0.5)_20%,rgb(20_22_10/0.4)_45%,rgb(20_22_10/0.25)_70%)]" />
+        <div className="absolute inset-x-0 top-0 h-40 scrim-b [--s:0.45]" />
         {/* Lungta across the sky: the first thing every visitor sees. */}
         {s.prayerFlagsHomeHero !== false && (
           <div data-flags="hero">

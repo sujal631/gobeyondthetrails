@@ -51,7 +51,7 @@ export default async function AboutPage() {
         sub={s.aboutShort ? <Ed id="settings.aboutShort">{s.aboutShort}</Ed> : undefined}
         stats={(s.stats ?? []).map((st) => ({ value: st.value, label: st.label }))}
         aside={
-          <figure className="relative mx-auto hidden w-[260px] rotate-[3deg] rounded-[20px] bg-white p-3 pb-14 shadow-[0_24px_60px_rgb(0_0_0/0.35)] lg:block">
+          <figure className="relative mx-auto hidden w-[260px] rotate-[3deg] rounded-[20px] bg-white p-3 pb-14 shadow-[0_24px_60px_rgb(20_22_10/0.4)] lg:block">
             <div data-photo="settings.portrait" className="relative aspect-[4/5] overflow-hidden rounded-[12px] bg-stone">
               <Img media={s.portrait} sizes="260px" />
             </div>

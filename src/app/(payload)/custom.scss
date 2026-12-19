@@ -44,7 +44,7 @@ html[data-theme='dark'] {
   --st-on-primary: #12150c;
   --st-sel: #2c3418;
   --st-ember: #f29a5f;
-  --st-shadow: 0 2px 32px rgb(0 0 0 / 0.35);
+  --st-shadow: 0 2px 32px rgb(20 22 10 / 0.35);
 }
 
 /* Payload's grey scale, warmed to the site's paper and night colours. */
@@ -536,14 +536,14 @@ h4 {
 
 /* Command palette */
 dialog.st-cmd {
-  margin: 14vh auto auto;
+  margin: 14svh auto auto;
   padding: 0;
   width: min(520px, calc(100vw - 32px));
   border: 1px solid var(--st-edge2);
   border-radius: 12px;
   background: var(--st-panel);
   color: var(--st-body);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 0.4);
+  box-shadow: 0 24px 80px rgb(20 22 10 / 0.4);
   &::backdrop {
     background: rgb(10 12 6 / 0.45);
     backdrop-filter: blur(3px);
@@ -562,7 +562,7 @@ dialog.st-cmd {
     list-style: none;
     margin: 0;
     padding: 6px;
-    max-height: 46vh;
+    max-height: 46svh;
     overflow: auto;
   }
   li button {
@@ -1101,7 +1101,7 @@ dialog.st-cmd {
   border-radius: 999px;
   background: var(--st-raise);
   color: var(--st-head);
-  box-shadow: 0 8px 40px rgb(0 0 0 / 0.25);
+  box-shadow: 0 8px 40px rgb(20 22 10 / 0.25);
   font-size: 14px;
   opacity: 0;
   pointer-events: none;
@@ -1189,7 +1189,7 @@ dialog.st-cmd {
   border: 1px solid var(--st-edge2);
   border-radius: 24px;
   background: var(--st-raise);
-  box-shadow: 0 12px 48px rgb(0 0 0 / 0.3);
+  box-shadow: 0 12px 48px rgb(20 22 10 / 0.3);
   transform: translateX(-50%);
 }
 .st-left,
@@ -1203,7 +1203,7 @@ dialog.st-cmd {
   border: 1px solid var(--st-edge2);
   border-radius: 16px;
   background: var(--st-panel);
-  box-shadow: 0 12px 48px rgb(0 0 0 / 0.3);
+  box-shadow: 0 12px 48px rgb(20 22 10 / 0.3);
   animation: st-in 0.22s var(--st-ease) both;
 }
 .st-left {
@@ -1262,16 +1262,16 @@ dialog.st-cmd {
 }
 .st-dialog {
   width: min(440px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
+  max-height: calc(100svh - 24px);
   padding: 22px;
   border: 1px solid var(--st-edge2);
   border-radius: 16px;
   background: var(--st-panel);
   color: var(--st-head);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 0.35);
+  box-shadow: 0 24px 80px rgb(20 22 10 / 0.35);
   animation: st-in 0.22s var(--st-ease) both;
   &::backdrop {
-    background: rgb(0 0 0 / 0.45);
+    background: rgb(20 22 10 / 0.45);
   }
   form {
     display: grid;
@@ -1321,7 +1321,7 @@ dialog.st-cmd {
     top: auto;
     bottom: 120px;
     width: auto;
-    max-height: 48vh;
+    max-height: 48svh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1368,7 +1368,7 @@ dialog.st-cmd {
   border: 1px solid var(--st-edge2);
   border-radius: 14px;
   background: var(--st-raise);
-  box-shadow: 0 12px 48px rgb(0 0 0 / 0.3);
+  box-shadow: 0 12px 48px rgb(20 22 10 / 0.3);
   transform: translateX(-50%);
   animation: st-fade 0.18s var(--st-ease) both;
   > button:not(.st-btn) {
@@ -1461,7 +1461,7 @@ dialog.st-cmd {
 /* The photo library */
 .st-library-dialog {
   width: min(1180px, calc(100vw - 32px));
-  height: min(820px, calc(100dvh - 32px));
+  height: min(820px, calc(100svh - 32px));
   max-width: none;
   max-height: none;
   padding: 0;
@@ -1470,14 +1470,14 @@ dialog.st-cmd {
   border-radius: 18px;
   background: var(--st-panel);
   color: var(--st-head);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 0.4);
+  box-shadow: 0 24px 80px rgb(20 22 10 / 0.4);
   &[open] {
     display: flex;
     flex-direction: column;
     animation: st-in 0.22s var(--st-ease) both;
   }
   &::backdrop {
-    background: rgb(0 0 0 / 0.5);
+    background: rgb(20 22 10 / 0.5);
   }
   &[data-over='true'] {
     outline: 3px dashed var(--st-accent);
@@ -1602,7 +1602,7 @@ dialog.st-cmd {
       bottom: 8px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgb(0 0 0 / 0.72);
+      background: rgb(20 22 10 / 0.72);
       color: #fff;
       font: 600 12px var(--font-body);
     }
@@ -1616,7 +1616,7 @@ dialog.st-cmd {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     aside {
-      max-height: 40vh;
+      max-height: 40svh;
       border-left: 0;
       border-top: 1px solid var(--st-edge);
     }
@@ -1678,8 +1678,8 @@ html body .st-editor .st-framer-shot {
     border: 3px solid #fff;
     border-radius: 50%;
     box-shadow:
-      0 0 0 2px rgb(0 0 0 / 0.45),
-      inset 0 0 0 2px rgb(0 0 0 / 0.45);
+      0 0 0 2px rgb(20 22 10 / 0.45),
+      inset 0 0 0 2px rgb(20 22 10 / 0.45);
     pointer-events: none;
     transition:
       left 0.25s ease,
@@ -1737,7 +1737,7 @@ html body .template-default :is(.LexicalEditorTheme__placeholder, .ContentEditab
     left: 0;
     z-index: 100;
     width: 100%;
-    height: 100dvh;
+    height: 100svh;
     opacity: 1;
     visibility: hidden;
     transform: translateX(-100%);
@@ -1794,5 +1794,34 @@ html body .template-default .LexicalEditorTheme__h2 {
 @media (max-width: 768px) {
   html body .template-default :is(.nav__link-label, .st-navtop a, .field-label, .field-label .required) {
     font-size: 16px;
+  }
+}
+
+
+/* ---- Polish pass (2026-12-18) ---- */
+/* Slashed zeros so 0 never reads as O in counts, prices and dates. */
+body {
+  font-variant-numeric: slashed-zero;
+  font-feature-settings: 'zero' 1;
+}
+/* Nothing in the Studio scrolls sideways ('clip' keeps sticky bars working). */
+html {
+  overflow-x: clip;
+}
+/* Inline editors (titles, lists, notes) hid their outline; keep a clear keyboard focus ring. */
+body :is(input, textarea, select, [contenteditable='true']):focus-visible {
+  outline: 2px solid var(--st-accent) !important;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+/* Reduced motion: no movement, instant state changes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

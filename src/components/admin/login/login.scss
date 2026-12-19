@@ -17,7 +17,7 @@ html body .template-minimal.login {
     margin: auto 0;
     margin-inline-end: max(0px, calc(21vw - 180px - clamp(20px, 4vw, 64px)));
     /* Room for the mountains under the form. */
-    padding-bottom: min(12vh, 120px);
+    padding-bottom: min(12svh, 120px);
   }
   .login__brand {
     margin-bottom: 4px;
@@ -82,7 +82,7 @@ html[data-theme='dark'] body .template-minimal.login {
 .gb-dawn {
   position: absolute;
   inset: auto 0 0;
-  height: clamp(190px, 34vh, 320px);
+  height: clamp(190px, 34svh, 320px);
   svg {
     position: relative;
     display: block;
@@ -181,8 +181,25 @@ html[data-theme='dark'] .gb-star {
     z-index: 1;
     inset: 0;
     background:
-      linear-gradient(rgb(0 0 0 / 0.42), transparent 30%),
-      linear-gradient(transparent 45%, rgb(14 16 6 / 0.78));
+      linear-gradient(
+        rgb(20 22 10 / 0.42) 0%,
+        rgb(20 22 10 / 0.31) 6%,
+        rgb(20 22 10 / 0.2) 12%,
+        rgb(20 22 10 / 0.11) 18%,
+        rgb(20 22 10 / 0.05) 24%,
+        rgb(20 22 10 / 0.01) 28%,
+        transparent 30%
+      ),
+      linear-gradient(
+        transparent 45%,
+        rgb(14 16 6 / 0.02) 52%,
+        rgb(14 16 6 / 0.08) 59%,
+        rgb(14 16 6 / 0.2) 66%,
+        rgb(14 16 6 / 0.36) 74%,
+        rgb(14 16 6 / 0.54) 83%,
+        rgb(14 16 6 / 0.69) 92%,
+        rgb(14 16 6 / 0.78) 100%
+      );
   }
   &:first-child {
     opacity: 1;
@@ -241,10 +258,10 @@ html[data-theme='dark'] .gb-star {
   z-index: 2;
   left: clamp(24px, 4vw, 56px);
   right: 24px;
-  bottom: clamp(68px, 11vh, 96px);
+  bottom: clamp(68px, 11svh, 96px);
   p {
     margin: 0;
-    text-shadow: 0 2px 18px rgb(0 0 0 / 0.45);
+    text-shadow: 0 2px 18px rgb(20 22 10 / 0.45);
   }
   .gb-head {
     max-width: 11ch;

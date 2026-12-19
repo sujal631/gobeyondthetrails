@@ -122,7 +122,7 @@ export function addTools(doc: Document) {
 export const TOOL_CSS = `
 .st-tools{position:absolute;top:12px;right:14px;z-index:30;display:flex;gap:6px}
 [data-space]:first-of-type > .st-tools{top:92px}
-.st-tools button,.st-card-tools button{height:32px;padding:0 14px;border:1px solid rgb(0 0 0 / .12);border-radius:99px;background:rgb(255 255 255 / .96);color:#1c1a18;font:600 12.5px/1 system-ui,sans-serif;box-shadow:0 4px 16px rgb(0 0 0 / .18);cursor:pointer;transition:opacity .16s,transform .16s}
+.st-tools button,.st-card-tools button{height:32px;padding:0 14px;border:1px solid rgb(20 22 10 / .12);border-radius:99px;background:rgb(255 255 255 / .96);color:#1c1a18;font:600 12.5px/1 system-ui,sans-serif;box-shadow:0 4px 16px rgb(20 22 10 / .18);cursor:pointer;transition:opacity .16s,transform .16s}
 .st-tools button:active,.st-card-tools button:active{transform:scale(.97)}
 .st-tools button.st-add{background:#4f6814;border-color:#4f6814;color:#fff}
 .st-tools button:not(.st-add),.st-card-tools button{opacity:0}

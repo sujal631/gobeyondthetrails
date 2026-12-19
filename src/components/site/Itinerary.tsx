@@ -57,7 +57,7 @@ export function Itinerary({ days, showNotes = true }: { days: ItineraryDay[]; sh
   return (
     <div className={`grid items-start gap-10 ${hasMap ? 'lg:grid-cols-[minmax(0,640px)_1fr] lg:gap-12' : ''}`}>
       {hasMap && (
-        <div className="order-first h-[300px] overflow-hidden rounded-[20px] border-[1.5px] border-edge lg:order-last lg:sticky lg:top-[152px] lg:h-[calc(100dvh-176px)]">
+        <div className="order-first h-[300px] overflow-hidden rounded-[20px] border-[1.5px] border-edge lg:order-last lg:sticky lg:top-[152px] lg:h-[calc(100svh-176px)]">
           <RouteMap days={mapDays} active={mapIndex(active)} onSelect={(mi) => select(mapDays[mi].n - 1, true)} />
         </div>
       )}

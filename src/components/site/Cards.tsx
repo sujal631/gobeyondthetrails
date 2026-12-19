@@ -143,9 +143,9 @@ export function TripCard({
       <div className="relative aspect-[5/4] overflow-hidden bg-stone">
         <Img media={trip.heroImage} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" priority={priority} className="transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]" />
         <span className={`eyebrow absolute left-4 top-4 rounded-lg px-2.5 py-1.5 text-[0.68rem] ${statusTone[trip.status]}`}>
-          {few ? `${trip.spotsLeft} ${trip.spotsLeft === 1 ? 'spot' : 'spots'} left` : statusLabel[trip.status]}
+          {few ? (trip.spotsLeft === 1 ? 'Last spot' : `Only ${trip.spotsLeft} spots left`) : statusLabel[trip.status]}
         </span>
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 scrim-t [--s:0.4]" />
         <ElevationProfile days={trip.days ?? []} variant="mini" tone="cream" className="absolute inset-x-0 bottom-0 h-16 w-full" />
       </div>
       <p className="eyebrow truncate px-6 pt-6 text-earth">{where || '\u00a0'}</p>
@@ -153,7 +153,7 @@ export function TripCard({
       <ul className="grid min-h-[5.75rem] content-start gap-2 px-6 pt-4 text-sm text-earth">
         <li className="flex items-center gap-2">
           <CalendarDays className="h-4 w-4 shrink-0 text-moss" aria-hidden />
-          {dateRange(trip.startDate, trip.endDate)} · {nights(trip.startDate, trip.endDate) + 1} days
+          {dateRange(trip.startDate, trip.endDate)} · {nights(trip.startDate, trip.endDate) + 1 === 1 ? '1 day' : `${nights(trip.startDate, trip.endDate) + 1} days`}
         </li>
         {high > 0 && (
           <li className="flex items-center gap-2">
@@ -309,8 +309,8 @@ export function DestinationCard({
     <Link href={`/destinations/${dest.slug}`} style={style} className={`group flex h-full flex-col ${className}`}>
       <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-stone">
         <Img media={dest.heroImage} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.05]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
-        <span className="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-[14px] bg-cream/95 text-olive shadow-[0_4px_12px_rgb(0_0_0/0.15)] transition-[rotate] duration-300 ease-[var(--ease-expo)] group-hover:-rotate-6">
+        <div className="absolute inset-x-0 bottom-0 h-1/2 scrim-t [--s:0.5]" />
+        <span className="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-[14px] bg-cream/95 text-olive shadow-[0_4px_12px_rgb(64_72_35/0.2)] transition-[rotate] duration-300 ease-[var(--ease-expo)] group-hover:-rotate-6">
           <Sym className="h-6 w-auto" />
         </span>
         {counts.length > 0 && (

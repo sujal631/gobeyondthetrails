@@ -24,7 +24,7 @@ export function Collage({
 }) {
   return (
     // Phones: panel and photo stack (no overlap to collide). sm and up: the tilted collage.
-    <div className={`relative mx-auto grid w-full max-w-[560px] gap-5 sm:block sm:aspect-square ${className}`}>
+    <div className={`relative mx-auto grid w-full max-w-[560px] gap-5 pb-4 sm:block sm:aspect-square sm:pb-0 ${className}`}>
       <div
         className={`collage-panel relative overflow-hidden rounded-[24px] bg-cream p-6 shadow-[0_10px_30px_rgb(64_72_35/0.10)] sm:absolute sm:top-[4%] sm:h-[64%] sm:w-[62%] ${
           flip ? 'rotate-[1deg] sm:left-[2%] sm:rotate-[3deg]' : 'rotate-[-1deg] sm:right-[2%] sm:rotate-[-3deg]'
@@ -34,7 +34,7 @@ export function Collage({
       </div>
       <div
         data-photo={photoId}
-        className={`collage-photo relative aspect-[4/5] w-[62%] overflow-hidden rounded-[24px] border-[6px] border-white shadow-[0_14px_34px_rgb(64_72_35/0.16)] sm:absolute sm:bottom-[2%] sm:aspect-auto sm:h-[50%] sm:w-[44%] ${
+        className={`collage-photo relative aspect-[4/5] w-[62%] overflow-hidden rounded-[24px] border-[6px] border-white shadow-[0_14px_34px_rgb(64_72_35/0.16)] sm:absolute sm:bottom-[6%] sm:aspect-auto sm:h-[50%] sm:w-[44%] ${
           flip ? 'justify-self-end rotate-[-3deg] sm:right-[2%] sm:rotate-[-4deg]' : 'rotate-[3deg] sm:left-[2%] sm:rotate-[4deg]'
         }`}
       >

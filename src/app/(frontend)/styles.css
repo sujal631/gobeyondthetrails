@@ -147,6 +147,16 @@ html[data-theme='dark']
     font-family: var(--font-sans);
     font-weight: 450;
     line-height: 1.55;
+    /* Slashed zeros: 0 never reads as O in prices, dates and counts. */
+    font-variant-numeric: slashed-zero;
+    font-feature-settings: 'zero' 1;
+  }
+  /* Small text never goes thin. */
+  .text-xs,
+  [class*='text-[0.6'],
+  [class*='text-[0.7'],
+  small {
+    font-weight: 500;
   }
   ::selection {
     background: var(--color-citron);
@@ -270,20 +280,100 @@ html[data-theme='dark']
     transition: border-color 150ms;
   }
   .field:focus {
-    outline: none;
     border-color: var(--color-moss);
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
   }
   .field::placeholder {
     color: #8c7f6f;
   }
 
-  /* Warm gradient for photo story cards. */
+  /* Warm gradient for photo story cards (eased). */
   .shade-warm {
     background: linear-gradient(
       rgb(39 35 21 / 0.45) 0%,
-      rgb(39 35 21 / 0) 38%,
-      rgb(39 35 21 / 0.62) 62%,
+      rgb(39 35 21 / 0.33) 8%,
+      rgb(39 35 21 / 0.2) 18%,
+      rgb(39 35 21 / 0.08) 28%,
+      rgb(39 35 21 / 0.02) 38%,
+      rgb(39 35 21 / 0.06) 46%,
+      rgb(39 35 21 / 0.18) 54%,
+      rgb(39 35 21 / 0.36) 62%,
+      rgb(39 35 21 / 0.56) 72%,
+      rgb(39 35 21 / 0.72) 84%,
       rgb(39 35 21 / 0.82) 100%
+    );
+  }
+
+  /* Eased scrims: a straight two-stop fade shows a hard edge; these stops follow
+     a smooth curve. --s is the strongest opacity. Tinted with the site's dark olive. */
+  .scrim-t {
+    background: linear-gradient(
+      to top,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 1)) 0%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.738)) 8.1%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.541)) 15.5%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.382)) 22.5%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.278)) 29%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.194)) 35.3%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.126)) 42.4%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.075)) 50.2%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.042)) 58.3%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.021)) 66.7%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.008)) 75.2%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.002)) 87.5%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0)) 100%
+    );
+  }
+  .scrim-b {
+    background: linear-gradient(
+      to bottom,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 1)) 0%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.738)) 8.1%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.541)) 15.5%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.382)) 22.5%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.278)) 29%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.194)) 35.3%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.126)) 42.4%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.075)) 50.2%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.042)) 58.3%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.021)) 66.7%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.008)) 75.2%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0.002)) 87.5%,
+      rgb(20 22 10 / calc(var(--s, 0.5) * 0)) 100%
+    );
+  }
+  .scrim-hero {
+    background: linear-gradient(
+      180deg,
+      rgb(20 22 10 / 0.55) 0%,
+      rgb(20 22 10 / 0.4) 8%,
+      rgb(20 22 10 / 0.26) 16%,
+      rgb(20 22 10 / 0.16) 24%,
+      rgb(20 22 10 / 0.12) 32%,
+      rgb(20 22 10 / 0.15) 40%,
+      rgb(20 22 10 / 0.23) 50%,
+      rgb(20 22 10 / 0.36) 60%,
+      rgb(20 22 10 / 0.52) 70%,
+      rgb(20 22 10 / 0.68) 80%,
+      rgb(20 22 10 / 0.79) 90%,
+      rgb(20 22 10 / 0.85) 100%
+    );
+  }
+  .scrim-side {
+    background: linear-gradient(
+      90deg,
+      rgb(20 22 10 / 0.6) 0%,
+      rgb(20 22 10 / 0.5) 12%,
+      rgb(20 22 10 / 0.37) 25%,
+      rgb(20 22 10 / 0.25) 38%,
+      rgb(20 22 10 / 0.16) 50%,
+      rgb(20 22 10 / 0.08) 60%,
+      rgb(20 22 10 / 0.03) 70%,
+      rgb(20 22 10 / 0.01) 80%,
+      transparent 100%
     );
   }
 
@@ -401,6 +491,20 @@ html[data-theme='dark']
     color: var(--color-olive);
     border-left: 3px solid var(--color-citron);
     padding-left: 1.1rem;
+    quotes: '\201C' '\201D';
+    hanging-punctuation: first;
+  }
+  /* Hang the opening quote mark in the margin so the text lines up. */
+  .prose-journal blockquote > :first-child::before {
+    content: open-quote;
+    display: inline-block;
+    width: 0;
+    margin-left: -0.45em;
+    overflow: visible;
+    transform: translateX(-0.02em);
+  }
+  .prose-journal blockquote > :last-child::after {
+    content: close-quote;
   }
   .prose-journal strong {
     font-weight: 700;
@@ -415,8 +519,12 @@ html[data-theme='dark']
   .prose-journal mark.check {
     color: #1c1a18;
     background: #fff1a8;
-    padding: 0 0.25em;
+    /* The highlight sticks out past the text; negative margin keeps the words in line. */
+    padding: 0.05em 0.3em;
+    margin: 0 -0.3em;
     border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
     font-size: 0.92em;
   }
 }
@@ -637,6 +745,12 @@ html[data-theme='dark']
 }
 
 /* Leaflet map container polish */
+/* Leaflet panes use z-index up to 1000; without a stacking context of its own the
+   map floats above the sticky filter bar (z-30) and the header. Isolate it. */
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
+}
 .leaflet-container {
   font-family: var(--font-sans);
   background: var(--color-stone);
@@ -685,7 +799,7 @@ html[data-theme='dark'] .leaflet-bar a {
   border-radius: 50%;
   background: var(--color-moss);
   border: 3px solid #fff;
-  box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
+  box-shadow: 0 3px 10px rgb(32 30 8 / 0.28);
   transition: transform 200ms var(--ease-expo);
 }
 .place-pin__dot.is-active {
@@ -698,7 +812,7 @@ html[data-theme='dark'] .leaflet-bar a {
   padding: 4px 9px;
   font: 700 13px/1.2 var(--font-sans);
   color: #1c1a18;
-  box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
+  box-shadow: 0 3px 10px rgb(32 30 8 / 0.18);
 }
 .place-pin__label small {
   font-weight: 500;
@@ -843,7 +957,7 @@ html[data-theme='dark'] .leaflet-bar a {
 .spotlight:focus-visible {
   translate: 0 -6px;
   box-shadow:
-    0 34px 80px rgb(0 0 0 / 0.45),
+    0 34px 80px rgb(20 22 10 / 0.5),
     0 0 0 1px rgb(250 249 244 / 0.2);
 }
 /* Quiet edge: a fixed cream highlight along the top-left, no motion. */

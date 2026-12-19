@@ -51,7 +51,7 @@ export function BookingPanel({ trip, stripeReady }: { trip: BookingTrip; stripeR
         </p>
         {open && typeof trip.spotsLeft === 'number' && trip.spotsLeft <= 6 && (
           <span className="eyebrow rounded-lg bg-peach px-2.5 py-1.5 text-[0.68rem] text-ember-ink">
-            {trip.spotsLeft} left
+            {trip.spotsLeft === 1 ? 'Last spot' : `Only ${trip.spotsLeft} left`}
           </span>
         )}
       </div>

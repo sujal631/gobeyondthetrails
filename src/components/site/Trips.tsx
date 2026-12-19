@@ -55,7 +55,7 @@ export function DepartureRow({ trip, className = '', style }: { trip: Trip; clas
 
       <div className="flex min-w-0 flex-col px-2 md:px-0 md:py-2">
         <p className="eyebrow text-ember-ink">
-          {dateRange(trip.startDate, trip.endDate)} · {days} days
+          {dateRange(trip.startDate, trip.endDate)} · {days === 1 ? '1 day' : `${days} days`}
         </p>
         <h3 className="display mt-2 text-[1.7rem] leading-[1.1] transition-colors group-hover:text-moss md:text-3xl">{trip.title}</h3>
         <p className="mt-2 line-clamp-2 max-w-2xl text-earth">{trip.summary}</p>

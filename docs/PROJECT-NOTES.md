@@ -428,3 +428,17 @@ It doesn't judge looks, so still screenshot new layouts.
   - **Testing from a phone at home:** `LAN_TEST=1 NEXT_PUBLIC_SERVER_URL= npm run build`, then `npm run start` with the same two settings, and open `http://<Mac's address>:3000`. It drops the HTTPS requirements for that build only; never set `LAN_TEST` on a host.
 
   - **Theme script** (`lib/themeBoot.ts`) stays first inside `<body>`. In `<head>` it made React fail to match the live page on real connections and lose dark mode; it never happens on localhost.
+
+- **2026-12-18** (design polish pass)
+  - Slashed zeros site-wide (`font-variant-numeric: slashed-zero` on body); text-xs / 0.6–0.7rem text is weight 500, never thin.
+  - Eased gradients: `.scrim-t`, `.scrim-b`, `.scrim-hero`, `.scrim-side`, `.shade-warm` use many-stop curves (set strength with `[--s:0.4]`). Use these, not `bg-gradient-to-*`.
+  - Shadows over colour are tinted olive (`rgb(20 22 10 / …)` or `rgb(64 72 35 / …)`), never pure black.
+  - `.field` keeps a visible focus ring (`:focus-visible` outline); never `outline: none` without a replacement.
+  - Journal blockquotes hang the opening quote mark in the margin; `mark.check` highlights stick out past the text (`box-decoration-break: clone`).
+  - Itinerary map height uses `svh`, not `dvh`.
+  - Urgency wording: "Only 3 spots left" / "Last spot" (trip card and booking panel).
+  - Destinations map no longer slides over the sticky filter bar: `.leaflet-container` gets `isolation: isolate; z-index: 0` (Leaflet panes use z-index up to 1000).
+  - Destinations with no places at all shows "New places are on the way" + upcoming trips, instead of "No places match".
+  - Trip lengths say "1 day", not "1 days".
+  - About collage: the tilted photo no longer runs into the next section (extra room under it on phones and desktop).
+  - Studio: shadows and scrims tinted olive instead of black; `vh`/`dvh` → `svh`; slashed zeros; `html { overflow-x: clip }`; inline editors keep a visible `:focus-visible` ring; login scrims eased; reduced-motion turns off Studio motion.
