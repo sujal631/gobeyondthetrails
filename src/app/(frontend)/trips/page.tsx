@@ -10,7 +10,6 @@ import { SectionHead, TripCard } from '@/components/site/Cards'
 import { FilterBar, PageHero, RidgeBand, Spotlight, type Filter } from '@/components/site/Page'
 import { BookingSteps, DepartureRow, defaultSteps, highPoint } from '@/components/site/Trips'
 import { Rail } from '@/components/site/Rail'
-import { Arrow } from '@/components/site/Brand'
 import { NewsletterNudge } from '@/components/site/Forms'
 import { Peak } from '@/components/site/Symbols'
 import { Ed } from '@/components/site/Editable'
@@ -179,29 +178,14 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
         </div>
       </RidgeBand>
 
-      <section data-space="trips.dates" data-section="Dates and private treks" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="reveal rounded-[24px] bg-stone p-6 md:p-10">
+      <section data-space="trips.dates" data-section="New dates" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
+        <div className="reveal grid gap-6 rounded-[24px] bg-stone p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10">
+          <div>
             <h2 className="display text-3xl md:text-4xl"><Ed id="copy.trips.datesTitle">{c.datesTitle}</Ed></h2>
-            <p className="mt-3 max-w-md text-earth"><Ed id="copy.trips.datesBody">{c.datesBody}</Ed></p>
-            {/* One sign-up form on the site (footer); this glides there. */}
-            <NewsletterNudge label={<Ed id="copy.trips.datesButton">{c.datesButton}</Ed>} source="trips" className="btn btn-primary mt-8" />
+            <p className="mt-3 max-w-xl text-earth"><Ed id="copy.trips.datesBody">{c.datesBody}</Ed></p>
           </div>
-          <Link
-            href="/work-with-me#contact"
-            className="reveal group relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-forest p-6 text-cream md:p-10"
-            style={{ '--i': 1 } as React.CSSProperties}
-          >
-            <Peak className="absolute -bottom-6 -right-6 -z-10 h-48 w-auto text-cream/10 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-2" />
-            <div>
-              <p className="eyebrow text-sand"><Ed id="copy.trips.privateEyebrow">{c.privateEyebrow}</Ed></p>
-              <h2 className="display mt-3 text-3xl md:text-4xl"><Ed id="copy.trips.privateTitle">{c.privateTitle}</Ed></h2>
-              <p className="mt-3 max-w-md text-cream/85"><Ed id="copy.trips.privateBody">{c.privateBody}</Ed></p>
-            </div>
-            <p className="mt-8 inline-flex items-center gap-2 font-bold text-sand">
-              Plan a private trek <Arrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </p>
-          </Link>
+          {/* One sign-up form on the site (footer); this glides there. */}
+          <NewsletterNudge label={<Ed id="copy.trips.datesButton">{c.datesButton}</Ed>} source="trips" className="btn btn-primary justify-self-start md:justify-self-end" />
         </div>
       </section>
 

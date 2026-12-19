@@ -3,7 +3,8 @@
  * Components: src/components/admin/canvas/*. Colours and motion: custom.scss.
  */
 
-/* ---- layout: one centred page, settings in a quiet card beside it ---- */
+/* ---- layout: the page starts on the same left edge as the title and status bar
+   (Payload's --gutter-h), settings in a quiet card beside it. One alignment line. ---- */
 :is(.collection-edit, .global-edit):has(.cv-title, .cv-block, .cv-writing, .auth-fields) {
   .document-fields__main,
   .document-fields__edit {
@@ -11,10 +12,10 @@
   }
   .document-fields {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: flex-start;
     gap: 40px;
-    padding: 0 28px;
+    padding: 0 var(--gutter-h);
     min-height: 0;
   }
   .document-fields__main {
@@ -82,7 +83,7 @@
     .document-fields {
       flex-direction: column;
       align-items: stretch;
-      padding: 0 16px;
+      padding: 0 var(--gutter-h);
       gap: 0;
     }
     .document-fields__main {
@@ -1735,7 +1736,9 @@ body:has(.bd-bar) .st-library-dialog .st-grid {
 :is(.collection-edit, .global-edit):has(.cv-wording) .render-fields > .cv-wording {
   margin-bottom: 10px;
 }
-.global-edit:has(.cv-block, .cv-writing) .group-field {
+.global-edit:has(.cv-block, .cv-writing) .group-field.group-field.group-field {
+  /* Payload pulls top-level groups out into the gutter with a rule above them;
+     keep them on the page's one left edge. */
   margin: 0;
   padding: 0;
   border: 0;

@@ -9,7 +9,7 @@ import type { Trip } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
 import { isPreview } from '@/lib/preview'
 import { getStripe } from '@/lib/stripe'
-import { asMedia, dateRange, mediaUrl, money, nights, statusLabel, toItinerary } from '@/lib/format'
+import { asMedia, dateRange, mediaUrl, money, nights, statusLabel, toItinerary, daysLabel } from '@/lib/format'
 import { regionName } from '@/lib/regions'
 import { isUpcoming } from '@/lib/places'
 import { Img, SectionHead, TripCard } from '@/components/site/Cards'
@@ -136,7 +136,7 @@ export default async function TripPage({ params, searchParams }: Props) {
           </>
         }
         stats={[
-          { value: `${length} days`, label: dateRange(trip.startDate, trip.endDate) },
+          { value: daysLabel(length), label: dateRange(trip.startDate, trip.endDate) },
           ...(maxAlt > 0 ? [{ value: `${maxAlt.toLocaleString('en-US')} m`, label: 'high point' }] : []),
           { value: `${trip.groupMin}–${trip.groupMax}`, label: 'travellers' },
           ...(trip.difficulty ? [{ value: difficultyLabel[trip.difficulty], label: 'difficulty' }] : []),
@@ -152,7 +152,7 @@ export default async function TripPage({ params, searchParams }: Props) {
                 <span className="text-sm font-normal text-cream/75"> per person</span>
               </>
             }
-            meta={`${dateRange(trip.startDate, trip.endDate)} · ${length} days`}
+            meta={`${dateRange(trip.startDate, trip.endDate)} · ${daysLabel(length)}`}
             cta={mobileLabel}
           />
         }
@@ -192,7 +192,7 @@ export default async function TripPage({ params, searchParams }: Props) {
                   Elevation profile
                 </h2>
                 <p className="text-sm text-earth">
-                  {days.length} days on the trail · high point {maxAlt.toLocaleString('en-US')} m
+                  {daysLabel(days.length)} on the trail · high point {maxAlt.toLocaleString('en-US')} m
                 </p>
               </div>
               {/* Grows to fill the card, so the row height comes from the booking panel. */}
@@ -207,7 +207,7 @@ export default async function TripPage({ params, searchParams }: Props) {
               <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 {[
                   ['Dates', dateRange(trip.startDate, trip.endDate)],
-                  ['Length', `${length} days`],
+                  ['Length', daysLabel(length)],
                   ['Difficulty', trip.difficulty ? difficultyLabel[trip.difficulty] : 'To be confirmed'],
                   ['Group size', `${trip.groupMin}–${trip.groupMax} travellers`],
                   ['Where', [trip.country, trip.region && regionName(trip.region)].filter(Boolean).join(' · ') || '—'],
@@ -252,7 +252,7 @@ export default async function TripPage({ params, searchParams }: Props) {
         </div>
       </div>
 
-      <section id="itinerary" data-space="trip.itinerary" data-section="Day by day" className="anchor-target bg-stone/60">
+      <section id="itinerary" data-space="trip.itinerary" data-section="Day by day" className="edge anchor-target bg-stone/60">
         <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <SectionHead eyebrow={<Ed id="copy.trip.itineraryEyebrow">{c.itineraryEyebrow}</Ed>} title={<Ed id="copy.trip.itineraryTitle">{c.itineraryTitle}</Ed>} />
           {days.length > 0 ? (
@@ -310,7 +310,7 @@ export default async function TripPage({ params, searchParams }: Props) {
                 flip
                 note={<Ed id="copy.trip.galleryNote">{c.galleryNote}</Ed>}
                 panel={
-                  <div className="relative h-full overflow-hidden rounded-2xl">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-auto sm:h-full">
                     <Img media={gallery[1] ?? gallery[0]} sizes="340px" />
                   </div>
                 }

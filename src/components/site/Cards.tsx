@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { CalendarDays, Mountain, Users } from 'lucide-react'
 import { Arrow } from './Brand'
 import type { Destination, Post, Trip } from '@/payload-types'
-import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, nights, statusLabel, statusTone } from '@/lib/format'
+import { asMedia, dateRange, formatDate, kindLabel, mediaUrl, money, nights, statusLabel, statusTone, daysLabel } from '@/lib/format'
 import { regionName } from '@/lib/regions'
 import { ElevationProfile } from './ElevationProfile'
 import { framing } from '@/lib/framing'
@@ -153,7 +153,7 @@ export function TripCard({
       <ul className="grid min-h-[5.75rem] content-start gap-2 px-6 pt-4 text-sm text-earth">
         <li className="flex items-center gap-2">
           <CalendarDays className="h-4 w-4 shrink-0 text-moss" aria-hidden />
-          {dateRange(trip.startDate, trip.endDate)} · {nights(trip.startDate, trip.endDate) + 1 === 1 ? '1 day' : `${nights(trip.startDate, trip.endDate) + 1} days`}
+          {dateRange(trip.startDate, trip.endDate)} · {daysLabel(nights(trip.startDate, trip.endDate) + 1)}
         </li>
         {high > 0 && (
           <li className="flex items-center gap-2">

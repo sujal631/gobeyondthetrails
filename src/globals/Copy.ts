@@ -21,6 +21,15 @@ const human = (key: string) =>
     .replace(/^./, (c) => c.toUpperCase())
     .trim()
 
+/**
+ * Lines whose section was removed from the site. Their columns stay (dropping them
+ * needs a migration and would stop the local dev server with a prompt), but they
+ * are hidden so the Studio never shows text that appears nowhere.
+ */
+const RETIRED: Partial<Record<keyof typeof copyDefaults, string[]>> = {
+  trips: ['privateEyebrow', 'privateTitle', 'privateBody'],
+}
+
 /** One text box per line of copy, pre-filled with today's wording. */
 const fieldsFor = (page: keyof typeof copyDefaults): Field[] =>
   Object.entries(copyDefaults[page]).map(([name, value]) => ({
@@ -29,7 +38,9 @@ const fieldsFor = (page: keyof typeof copyDefaults): Field[] =>
     type: value.length > 70 ? 'textarea' : 'text',
     defaultValue: value,
     maxLength: 400,
-    admin: { components: { Field: { path: '@/components/admin/canvas/Text#Wording', clientProps: { label: human(name), original: value } } } },
+    admin: RETIRED[page]?.includes(name)
+      ? { hidden: true }
+      : { components: { Field: { path: '@/components/admin/canvas/Text#Wording', clientProps: { label: human(name), original: value } } } },
   })) as Field[]
 
 export const Copy: GlobalConfig = {

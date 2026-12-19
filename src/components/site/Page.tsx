@@ -177,7 +177,7 @@ export function RidgeBand({
   'data-section'?: string
 }) {
   return (
-    <section {...data} id={id} className={`relative isolate mt-12 bg-sage md:mt-[90px] ${className}`}>
+    <section {...data} id={id} className={`ridge-band edge relative isolate bg-sage ${className}`}>
       <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute inset-x-0 bottom-full -mb-px h-[48px] w-full text-sage md:h-[90px]" aria-hidden>
         <path
           fill="currentColor"

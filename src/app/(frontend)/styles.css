@@ -755,49 +755,99 @@ html[data-theme='dark']
 /* Leaflet map container polish */
 /* ------------------------------------------------------------------
    Section rhythm: one scale for every page.
-   - Each section ([data-space]) gets the same space above and below, so content
-     to content is always 2 × --sec (120px desktop, 80px phones), whatever the
-     background. A ridge edge belongs to its band and sits outside this space.
+   - Each section ([data-space]) gets --sec above and below, so content to
+     content is 2 × --sec (120px desktop, 80px phones).
+   - Optical corrections, because equal numbers don't look equal:
+     · A colour edge (sage band, stone section, footer) reads as a hard line, so
+       content gets --edge-x more room on both sides of it.
+     · A ridge is drawn in its own margin above its band, plus --edge-x before
+       the peaks.
+     · The hiker trail under a rail is faint, so the eye measures from the cards;
+       the trail sits inside the section's bottom space instead of adding to it.
    - The first section under a hero sits 50px below it, on every screen.
-   - The gap between a section heading and what it introduces is --sec-head.
-   Unlayered on purpose: it outranks stray utilities. Spacing saved in the
-   Studio (#site-spacing, !important) still wins.
+   - Heading to content: --sec-head.
+   Selectors use :where() so source order, not specificity, decides. Unlayered:
+   outranks stray utilities. Studio spacing (#site-spacing, !important) wins.
    ------------------------------------------------------------------ */
 :root {
   --sec: 40px;
   --sec-head: 32px;
   --sec-first: 50px;
+  --edge-x: 16px;
+  --ridge: 48px;
+  --ridge-foot: 48px;
+  --trail: 36px;
 }
 @media (min-width: 768px) {
   :root {
     --sec: 60px;
     --sec-head: 50px;
+    --edge-x: 24px;
+    --ridge: 90px;
+    --ridge-foot: 80px;
   }
 }
-[data-space]:not(.hero-stage):not(.signoff) {
+:where([data-space]:not(.hero-stage, .signoff)) {
   padding-top: var(--sec);
   padding-bottom: var(--sec);
 }
-.hero-stage ~ [data-space]:not(.hero-stage ~ [data-space] ~ [data-space]):not(.signoff) {
+/* Colour sections: extra room inside, and on the paper next to a flat edge. */
+:where([data-space].edge) {
+  padding-top: calc(var(--sec) + var(--edge-x));
+  padding-bottom: calc(var(--sec) + var(--edge-x));
+}
+:where(.edge + [data-space]:not(.edge)) {
+  padding-top: calc(var(--sec) + var(--edge-x));
+}
+:where([data-space]:has(+ .edge:not(.ridge-band))) {
+  padding-bottom: calc(var(--sec) + var(--edge-x));
+}
+:where(.ridge-band) {
+  margin-top: calc(var(--ridge) + var(--edge-x));
+}
+/* A rail's trail lives in the bottom space. */
+:where([data-space]:has(.rail-trail:not(.hidden))) {
+  padding-bottom: max(0px, calc(var(--sec) - var(--trail)));
+}
+:where([data-space].edge:has(.rail-trail:not(.hidden))) {
+  padding-bottom: max(0px, calc(var(--sec) + var(--edge-x) - var(--trail)));
+}
+/* Under the hero: always 50px. */
+:where(.hero-stage ~ [data-space]:not(.hero-stage ~ [data-space] ~ [data-space], .signoff)) {
   padding-top: var(--sec-first);
 }
-[data-space] :is(.section-head + *, :has(> .section-head) + *) {
+:where([data-space] :is(.section-head + *, :has(> .section-head) + *)) {
   margin-top: var(--sec-head);
 }
 
-/* The footer's ridge is drawn above it; give it its own room (like a RidgeBand's
-   margin) so it never covers the last section. After the dark sign-off photo the
-   ridge sits on the photo instead, dark on dark. */
+/* Footer: its ridge is drawn above it, in its own margin, with the same extra
+   room as any colour edge. */
 .site-footer {
-  margin-top: 48px;
+  margin-top: calc(var(--ridge-foot) + var(--edge-x));
 }
-@media (min-width: 768px) {
-  .site-footer {
-    margin-top: 80px;
-  }
+:where(.site-footer [data-space]) {
+  padding-top: calc(var(--sec) + var(--edge-x));
 }
+/* Dark mode: the page is already dark, so the footer goes darker still. At the
+   light-mode colour its ridge nearly vanished into the page, and the space above
+   it read as one big empty gap. */
+html[data-theme='dark'] .site-footer {
+  --color-night: #080a05;
+}
+/* After the dark sign-off photo the ridge sits on the photo (dark on dark). */
 main:has(.signoff) + .site-footer {
   margin-top: 0;
+}
+/* A page that ends on a coloured band: the ridge sits on the band, never on a
+   strip of paper between them. The band makes room for it. */
+main:has(> .edge:last-child, > :last-child > .edge:last-child) + .site-footer {
+  margin-top: 0;
+}
+:where(main > .edge:last-child, main > :last-child > .edge:last-child) {
+  padding-bottom: calc(var(--sec) + var(--edge-x) + var(--ridge-foot) + var(--edge-x));
+}
+:where(main > .edge:last-child, main > :last-child > .edge:last-child):has(.rail-trail:not(.hidden)) {
+  padding-bottom: calc(var(--sec) + var(--edge-x) - var(--trail) + var(--ridge-foot) + var(--edge-x));
 }
 
 /* The phone booking bar is fixed to the bottom: room for it goes under the

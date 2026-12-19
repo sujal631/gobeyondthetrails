@@ -56,12 +56,15 @@ Security detail lives in [`../SECURITY.md`](../SECURITY.md).
   - **Never put `pt-*`, `pb-*` or `py-*` on a `[data-space]` section.** The rule sets it; Studio spacing (`#site-spacing`, `!important`) overrides it per section.
   - The first section under a hero gets `--sec-first` (50px) automatically (CSS sibling selector, so it still works after sections are reordered).
   - Heading to content: `--sec-head` (**50px desktop, 32px phones**) on whatever follows a `.section-head`.
-  - Colour edges: a ridge (RidgeBand, footer) sits in its own margin outside the rhythm: 60px → ridge → 60px. The footer has `.site-footer` margin for its ridge (none after the home sign-off photo).
+  - **Optical corrections (equal numbers don't look equal):** a colour edge (sage band, stone section, footer) gets `--edge-x` (24px desktop / 16px phones) extra on both sides; mark coloured sections with `.edge` (ridge bands also `.ridge-band`). A ridge sits in its own margin (`--ridge` / `--ridge-foot` + `--edge-x`). The hiker trail under a rail sits inside the section's bottom space (`--trail`), because the eye measures from the cards.
+  - A page ending on a coloured band: the footer ridge sits on the band (no strip of paper); after the home sign-off photo it sits on the photo.
+  - Dark mode: the footer is darker than the page (`#080a05`) so its ridge stays visible.
   - New section types: add `data-space="page.name"` and the rhythm applies. A band without `data-space` breaks the rhythm.
   - Don't stack padding plus margin plus inner padding. Measure with a script, not by eye.
 - **Card padding: three tiers only.** Tile (FAQ, itinerary day, highlight) `p-5 md:p-6`; card (services, booking panel, included lists, sign-up thanks) `p-6 md:p-8`; panel (newsletter, contact form, dates/private panels, empty states, CTA blocks) `p-6 md:p-10`. The departure row's photo inset (`p-3 md:p-4`) and polaroids are their own thing.
 - **Type gaps:** eyebrow → heading 12px (`mt-3`); section heading → paragraph 16px (`mt-4`); card heading → paragraph 12px (`mt-3`); text → buttons 32px (`mt-8`); handwritten note ↔ heading `mt-3`/`mt-4`. Tilted `p.hand` notes are `width: fit-content` so the tilt pivots on the words (a full-width tilted block drops ~20px into the next line).
 - **Rails:** with one card the trail scrubber isn't rendered (no empty band under the row).
+- **Alignment:** one left edge per page (the gutter). Story text is a 680px column on that edge, not centred. In the Studio, edit pages start on the title's edge (`--gutter-h`), and sidebar section labels line up with the links.
 - **Card rows:** use `TripGrid` + `TripCard`. Cards are on a CSS **subgrid**, so title, facts and price line up across a row whatever the text length. Any new card type shown in a row should do the same.
 - **Mobile:**
   - Design at 375–390px first.
@@ -454,3 +457,12 @@ It doesn't judge looks, so still screenshot new layouts.
   - Measured every page (desktop + phone): section gaps ranged 60–374px. Replaced ~15 ad-hoc padding combos with one rhythm (`--sec`, `--sec-head`, `--sec-first`); card padding on three tiers; type gaps unified.
   - Fixed: footer ridge covering the last section, empty rail scrubber band, destinations empty state outside its section, phone booking-bar space moved under the footer, tilted notes colliding with headings, story trek-data and sign-up blocks joined the rhythm (`story.data`, `story.signup`).
   - Spacing saved in the Studio still overrides per section; the live site's saved values (120px under some sections, 30px phone values on two home sections) now disagree with the system — reset them in Studio → Spacing to use the design spacing.
+
+- **2026-12-19** (second pass, from the owner's review)
+  - Journal "Everything" now includes the newest story (it was left out because the hero also shows it, which emptied the grid with one story).
+  - Trips: "Private & custom" panel removed; "Don't see your dates?" is one full-width panel. Its Page text lines are hidden in the Studio (`RETIRED` in `globals/Copy.ts`; columns kept, no migration).
+  - Story end: "walk it with me" is a compact trip card beside the sign-up card (one `story.signup` section) instead of two big stacked boxes.
+  - Trip page (phones): the collage's second photo had no height, so it showed as an empty white box.
+  - "1 day" everywhere (`daysLabel` in `lib/format.ts`), including the Studio's itinerary check.
+  - Live Studio spacing overrides cleared (backup: `deploy/settings-backup-live-2026-12-19.json`).
+  - Studio: edit pages aligned to the title, phone tabs fill even rows, top-level groups no longer stick out into the gutter, sidebar labels aligned.

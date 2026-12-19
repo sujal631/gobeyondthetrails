@@ -63,8 +63,9 @@ export default async function JournalPage({ searchParams }: { searchParams: SP }
   if (page > 1 && page > res.totalPages) notFound()
 
   const latest = latestRes.docs[0] as Post | undefined
-  // The newest story is already the hero on the first, unfiltered page.
-  const docs = !filtered && page === 1 && latest ? res.docs.filter((d) => d.id !== latest.id) : res.docs
+  // "Everything" means everything: the newest story stays in the grid even though
+  // the hero also points to it (leaving it out emptied the grid when there was one story).
+  const docs = res.docs
   const [feature, ...rest] = page === 1 ? docs : [undefined, ...docs]
 
   // Facet counts: types within the chosen region, regions within the chosen type.

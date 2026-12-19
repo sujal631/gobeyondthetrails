@@ -167,6 +167,8 @@ h4 {
   display: none;
 }
 .nav-group__toggle {
+  /* Labels start on the same line as the link icons and text below them. */
+  padding-inline: 10px;
   font: 400 12px var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.04em;

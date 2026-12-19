@@ -289,7 +289,7 @@ export function Rail({ children, label }: { children: React.ReactNode; label: st
       </div>
 
       {/* The trail is the control: click to glide there, drag the hiker to scrub, arrows to step. */}
-      <div className={`gutter-x mt-3 ${ends.scrollable ? '' : 'hidden'}`}>
+      <div className={`rail-trail gutter-x mt-2 ${ends.scrollable ? '' : 'hidden'}`}>
         <div
           ref={trailRef}
           role="slider"
@@ -299,7 +299,7 @@ export function Rail({ children, label }: { children: React.ReactNode; label: st
           aria-valuemax={100}
           aria-valuenow={0}
           aria-valuetext={ends.start ? 'At the start' : ends.end ? 'At the end' : 'Part way'}
-          className="trail rail-scrubber relative cursor-pointer touch-none select-none rounded-xl py-2 outline-offset-4"
+          className="trail rail-scrubber relative cursor-pointer touch-none select-none rounded-xl py-1 outline-offset-4"
           onPointerDown={onTrailDown}
           onPointerMove={onTrailMove}
           onPointerUp={onTrailUp}

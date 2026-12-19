@@ -21,6 +21,7 @@ export function ItineraryCheck() {
   const dates = dayCount(start, end)
   const days = typeof rows === 'number' ? rows : Array.isArray(rows) ? rows.length : 0
 
+  const n = (k: number) => `${k} ${k === 1 ? 'day' : 'days'}`
   let tone = '#e7f0d8'
   let text: string
   if (dates === null) {
@@ -28,12 +29,12 @@ export function ItineraryCheck() {
     text = 'Add start and end dates to check the itinerary.'
   } else if (days === 0) {
     tone = '#fce1d1'
-    text = `The dates cover ${dates} days but there's no itinerary yet. The trip page will say the route is being finalised.`
+    text = `The dates cover ${n(dates)} but there's no itinerary yet. The trip page will say the route is being finalised.`
   } else if (days === dates) {
-    text = `✓ Itinerary matches the dates: ${dates} days.`
+    text = `✓ Itinerary matches the dates: ${n(dates)}.`
   } else {
     tone = '#fce1d1'
-    text = `The dates cover ${dates} days but the itinerary has ${days}. Add the missing days, or adjust the dates, so visitors see the whole trip.`
+    text = `The dates cover ${n(dates)} but the itinerary has ${days}. Add the missing days, or adjust the dates, so visitors see the whole trip.`
   }
 
   return (

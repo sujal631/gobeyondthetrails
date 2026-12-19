@@ -112,7 +112,7 @@ export default async function PostPage({ params, searchParams }: Props) {
 
       {/* At-a-glance trek data */}
       {days.length > 0 && (
-        <section data-space="story.data" data-section="Trek data" className="border-b border-edge bg-stone/60" aria-label="Trek data">
+        <section data-space="story.data" data-section="Trek data" className="edge border-b border-edge bg-stone/60" aria-label="Trek data">
           <div className="mx-auto grid max-w-[1440px] gap-8 px-5 md:px-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-[120px]">
             <dl className="grid grid-cols-3 gap-6 sm:gap-10">
               {[
@@ -136,7 +136,7 @@ export default async function PostPage({ params, searchParams }: Props) {
 
       {/* Body */}
       <div data-space="story.body" data-section="Story text" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
-        <div className="mx-auto max-w-[680px]">
+        <div className="max-w-[680px]">
           {post.excerpt && <p className="display text-[1.45rem] leading-[1.4] text-earth"><span data-edit={`doc.posts.${post.id}.excerpt`}>{post.excerpt}</span></p>}
           {post.content && <RichText data={post.content} className="prose-journal mt-10" />}
         </div>
@@ -144,7 +144,7 @@ export default async function PostPage({ params, searchParams }: Props) {
 
       {/* Day by day with sticky map */}
       {days.length > 0 && (
-        <section data-space="story.days" data-section="Day by day" className="bg-stone/60" aria-labelledby="days-title">
+        <section data-space="story.days" data-section="Day by day" className="edge bg-stone/60" aria-labelledby="days-title">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <p className="eyebrow text-ember-ink">Day by day</p>
             <h2 id="days-title" className="display mt-3 text-[2.2rem] md:text-[2.6rem]">
@@ -173,43 +173,44 @@ export default async function PostPage({ params, searchParams }: Props) {
         </section>
       )}
 
-      {/* Trip promotion */}
-      {trip && trip.slug && (
-        <section className="mx-auto max-w-[1440px] px-5 pb-16 md:px-12 lg:px-[120px]">
-          <Link
-            href={`/trips/${trip.slug}`}
-            className="group relative grid overflow-hidden rounded-[24px] bg-lavender md:grid-cols-[1fr_1.1fr]"
+      {/* End of the story: the trip it leads to (if any) beside the sign-up nudge. */}
+      <section data-space="story.signup" data-section="Trip and sign-up" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
+        <div className={`grid gap-5 ${trip?.slug ? 'lg:grid-cols-2' : ''}`}>
+          {trip && trip.slug && (
+            <Link
+              href={`/trips/${trip.slug}`}
+              className="reveal group grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-[24px] bg-lavender text-[#1c1a18] sm:grid-cols-[180px_minmax(0,1fr)]"
+            >
+              <div className="relative">
+                <Img media={trip.heroImage} sizes="180px" />
+              </div>
+              <div className="p-5 md:p-8">
+                <p className="hand -rotate-2 text-2xl text-violet-ink">walk it with me</p>
+                <h2 className="display mt-2 text-2xl leading-tight md:text-3xl">{trip.title}</h2>
+                <p className="mt-3 flex items-center gap-2 text-sm text-earth">
+                  <Mountain className="h-4 w-4 shrink-0" aria-hidden />
+                  {dateRange(trip.startDate, trip.endDate)} · from {money(trip.price, trip.currency ?? 'usd')}
+                </p>
+                <p className="mt-5 inline-flex items-center gap-2 font-bold text-moss">
+                  See the trip <Arrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </p>
+              </div>
+            </Link>
+          )}
+          <div
+            className={`reveal flex flex-col gap-6 rounded-[24px] bg-sage p-6 md:p-8 ${trip?.slug ? '' : 'md:flex-row md:items-center md:justify-between md:p-10'}`}
+            style={{ '--i': 1 } as React.CSSProperties}
           >
-            <div className="relative min-h-[240px]">
-              <Img media={trip.heroImage} sizes="(min-width: 768px) 45vw, 100vw" />
+            <div className="flex items-start gap-4">
+              <Sun className="h-12 w-12 shrink-0 text-ember" />
+              <div>
+                <h2 className="display text-2xl md:text-3xl"><Ed id="copy.journal.storyNudgeTitle">{copy.journal.storyNudgeTitle}</Ed></h2>
+                <p className="mt-3 text-olive"><Ed id="copy.journal.storyNudgeBody">{copy.journal.storyNudgeBody}</Ed></p>
+              </div>
             </div>
-            <div className="p-6 md:p-10">
-              <p className="hand -rotate-2 text-3xl text-violet-ink">walk it with me</p>
-              <h2 className="display mt-3 text-3xl leading-tight md:text-4xl">{trip.title}</h2>
-              <p className="mt-3 flex items-center gap-2 text-earth">
-                <Mountain className="h-4 w-4" aria-hidden />
-                {dateRange(trip.startDate, trip.endDate)} · from {money(trip.price, trip.currency ?? 'usd')}
-              </p>
-              <span className="btn btn-primary mt-6">
-                See the trip <Arrow dir="up-right" className="h-4 w-4" />
-              </span>
-            </div>
-          </Link>
-        </section>
-      )}
-
-      {/* Nudge to the footer sign-up + more */}
-      <section data-space="story.signup" data-section="Sign-up nudge" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
-        <div className="flex flex-col gap-6 rounded-[24px] bg-sage p-6 md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="flex items-start gap-4">
-            <Sun className="h-12 w-12 shrink-0 text-ember" />
-            <div>
-              <h2 className="display text-2xl md:text-3xl"><Ed id="copy.journal.storyNudgeTitle">{copy.journal.storyNudgeTitle}</Ed></h2>
-              <p className="mt-3 text-olive"><Ed id="copy.journal.storyNudgeBody">{copy.journal.storyNudgeBody}</Ed></p>
-            </div>
+            {/* One sign-up form on the site (footer); this glides there. */}
+            <NewsletterNudge label={<Ed id="copy.journal.storyNudgeButton">{copy.journal.storyNudgeButton}</Ed>} source="story" className={`btn btn-primary shrink-0 self-start ${trip?.slug ? '' : 'md:self-auto'}`} />
           </div>
-          {/* One sign-up form on the site (footer); this glides there. */}
-          <NewsletterNudge label={<Ed id="copy.journal.storyNudgeButton">{copy.journal.storyNudgeButton}</Ed>} source="story" className="btn btn-primary shrink-0" />
         </div>
       </section>
 

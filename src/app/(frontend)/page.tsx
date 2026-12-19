@@ -164,7 +164,7 @@ export default async function HomePage() {
 
       {/* 4 · Handwritten editorial pause --------------------------------- */}
       {s.manifesto && (
-        <section data-space="home.why" data-section="Why I walk" className="manifesto relative isolate mt-12 bg-sage md:mt-[90px]">
+        <section data-space="home.why" data-section="Why I walk" className="manifesto ridge-band edge relative isolate bg-sage">
           {/* Ridge line: the section rises out of the page like a mountain range. */}
           <svg
             viewBox="0 0 1440 90"

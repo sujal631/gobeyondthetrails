@@ -91,3 +91,6 @@ export const toItinerary = (days?: RawDay[] | null) =>
       .map((p) => ({ url: mediaUrl(p, 'card'), alt: asMedia(p)?.alt ?? '' }))
       .filter((p): p is { url: string; alt: string } => Boolean(p.url)),
   }))
+
+/** "1 day", "6 days". */
+export const daysLabel = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`
