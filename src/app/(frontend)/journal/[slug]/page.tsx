@@ -1,7 +1,7 @@
 import { Arranged } from '@/components/site/Arranged'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { showPrayerFlags } from '@/fields/prayerFlags'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { Mountain } from 'lucide-react'
@@ -19,6 +19,15 @@ import { Rail } from '@/components/site/Rail'
 import { NewsletterNudge } from '@/components/site/Forms'
 import { Sun } from '@/components/site/Symbols'
 import { Ed } from '@/components/site/Editable'
+
+/**
+ * Addresses a story used to have (it may have been shared). Visitors are sent on, but only
+ * when the new story exists in this database, so a copy without it shows "not found" instead
+ * of redirecting to nowhere.
+ */
+const RETIRED_SLUGS: Record<string, string> = {
+  'crossing-thorong-la-my-annapurna-circuit-notes': 'chasing-stars-beneath-annapurna',
+}
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -52,7 +61,11 @@ export default async function PostPage({ params, searchParams }: Props) {
   const { slug } = await params
   const preview = await isPreview(await searchParams)
   const post = await getPost(slug, preview)
-  if (!post) notFound()
+  if (!post) {
+    const moved = RETIRED_SLUGS[slug]
+    if (moved && (await getPost(moved, false))) permanentRedirect(`/journal/${moved}`)
+    notFound()
+  }
 
   const s = await getSettings()
   const copy = await getCopy()

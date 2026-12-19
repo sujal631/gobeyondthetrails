@@ -58,16 +58,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The round "N" that covers a corner of the screen while developing.
   devIndicators: false,
-  // Old addresses that were live and may have been shared.
-  async redirects() {
-    return [
-      {
-        source: '/journal/crossing-thorong-la-my-annapurna-circuit-notes',
-        destination: '/journal/chasing-stars-beneath-annapurna',
-        permanent: true,
-      },
-    ]
-  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
