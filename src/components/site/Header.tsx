@@ -67,9 +67,12 @@ export function Header({ siteName, socials = [] }: { siteName: string; socials?:
         } ${text}`}
       >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8 lg:px-12 xl:px-[120px]">
-          {/* flex, not inline: an inline link keeps room for descenders under it and rode 4px high. */}
+          {/* One centre line for the whole header, through the letters: the name's capitals line up
+              with the menu links and the round icons; the mountain (its base on the name's
+              baseline) and sun rise above it like tall letters. The lockup centres on the mark, so
+              it's lifted by the gap between the mark's centre and the capitals' centre (0.36rem). */}
           <Link href="/" className={`-ml-1 flex items-center rounded-xl px-1 py-1 ${clear ? '' : '[&_svg]:text-moss'}`} aria-label={`${siteName} — home`}>
-            <Logo name={siteName} markClassName="h-7 w-auto transition-colors duration-200" />
+            <Logo name={siteName} className="-translate-y-[0.36rem]" markClassName="h-7 w-auto transition-colors duration-200" />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
