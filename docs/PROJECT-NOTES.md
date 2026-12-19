@@ -475,7 +475,7 @@ It doesn't judge looks, so still screenshot new layouts.
 - **2026-12-19** (owner review 3)
   - **Dark is the default theme** (saved choice wins; the device setting no longer decides). `<html data-theme="dark">` is rendered on the server, so even without JavaScript it's dark.
   - Light theme warmed: paper #f0eadc, stone #e7e0ce, card #f9f6ee (was pure white), edge #dcd4c1, rule #cdc5b2; ember-ink darkened to #a3400a so eyebrows stay ≥4.5:1 on every surface (checked: paper 5.3, stone 4.8, card 5.9).
-  - Logo lockup: the mountain's base sits on the name's baseline (`items-baseline` + a 4.6% drop for the drawing's inset); the lockup is centred in the header with the menu links (the inline link used to ride 4px high).
+  - Logo lockup: the mountain's base sits on the name's baseline (`items-baseline` + a 4.6% drop for the drawing's inset). **Header has one centre line through the letters:** the name's capitals, the menu links, the theme toggle and the menu button all centre at 32px; the lockup is lifted 0.36rem for that, and the mountain and sun rise above it like ascenders. Re-measure if the logo or name size changes.
   - "Edit this page" (owner only) is an icon in the desktop header and a row in the phone menu, never floating over the page.
   - Nav says "Journals" (site and Studio).
   - Phone menu current page: an ember stroke under the word (it no longer sits behind the letters).
