@@ -88,7 +88,9 @@ export async function Scene({ payload }: ServerProps) {
           <PrayerFlags onPhoto count={10} sag={16} className="gb-flags-small" />
           <PrayerFlags onPhoto count={18} sag={30} className="gb-flags-large" />
         </div>
-        <Link href="/" className="gb-home">
+        {/* No prefetch: the site is a different root layout (always a full page load), and
+            prefetching it preloaded the site's whole stylesheet here, unused. */}
+        <Link href="/" prefetch={false} className="gb-home">
           ← {settings.siteName}
         </Link>
         <div className="gb-words">

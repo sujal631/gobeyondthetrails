@@ -484,3 +484,4 @@ It doesn't judge looks, so still screenshot new layouts.
 - **2026-12-19** (console warnings)
   - Fonts are declared once in `src/lib/fonts.ts` and shared by the site and the Studio sign-in page. The sign-in page had its own Bricolage (no width axis) and Caveat (one weight) declarations, which produced two extra font files that every public page preloaded and never used ("preloaded but not used" warning). **Never call `next/font` anywhere else.**
   - `Permissions-Policy` no longer names `browsing-topics` (Chrome retired the Topics API and logs an error for unknown features).
+  - The sign-in page's link to the site uses `prefetch={false}`: the site is a different root layout, and prefetching it preloaded the site's whole stylesheet on the sign-in page, unused. Links from the Studio to the public site must not prefetch (use `<a>` or `prefetch={false}`).
