@@ -16,6 +16,10 @@ import { Rail } from '@/components/site/Rail'
 import { NewsletterNudge } from '@/components/site/Forms'
 import { Tent } from '@/components/site/Symbols'
 import { Ed } from '@/components/site/Editable'
+import { Prose, headingsOf } from '@/components/site/Prose'
+
+/** A guide with at least one paragraph or list (an empty editor saves an empty root). */
+const guideHas = (g: unknown) => Boolean((g as { root?: { children?: unknown[] } } | null)?.root?.children?.some((c) => /"text":"[^"]/.test(JSON.stringify(c))))
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -95,6 +99,29 @@ export default async function DestinationPage({ params }: Props) {
           )
         }
       />
+
+      {/* The place guide (house format): text on the left, "In this guide" beside it. */}
+      {guideHas(dest.guide) && (
+        <section data-space="place.guide" data-section="Place guide" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,680px)_260px] lg:justify-between">
+            <Prose data={dest.guide} className="prose-journal min-w-0" />
+            {headingsOf(dest.guide).length > 1 && (
+              <aside aria-label="In this guide" className="hidden lg:block">
+                <nav className="sticky top-28 rounded-[20px] border-[1.5px] border-edge bg-card p-6">
+                  <p className="eyebrow text-ember-ink">In this guide</p>
+                  <ol className="mt-3 grid gap-2 border-l-2 border-edge pl-4 text-[0.95rem]">
+                    {headingsOf(dest.guide).map((h) => (
+                      <li key={h.id}>
+                        <a href={`#${h.id}`} className="text-earth transition-colors hover:text-ink">{h.text}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </aside>
+            )}
+          </div>
+        </section>
+      )}
 
       {pin && (
         <section data-space="place.map" data-section="Map" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">

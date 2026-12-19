@@ -4,7 +4,7 @@ import { publishedOrLoggedIn, loggedIn, slugField } from '../fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { difficultyOptions, itineraryField } from '../fields/itinerary'
 import { regionField } from '../fields/region'
-import { aiDraftEndpoint, aiPolishEndpoint } from '../ai/endpoints'
+import { aiDraftEndpoint, aiPolishEndpoint, structureEndpoint } from '../ai/endpoints'
 
 /** All text in a Lexical document, joined, so a marker split across formatting is still found. */
 const plainText = (node: unknown): string => {
@@ -34,7 +34,7 @@ export const Posts: CollectionConfig = {
     update: loggedIn,
     delete: loggedIn,
   },
-  endpoints: [aiDraftEndpoint, aiPolishEndpoint],
+  endpoints: [aiDraftEndpoint, aiPolishEndpoint, structureEndpoint('posts')],
   hooks: {
     beforeChange: [
       ({ data, originalDoc }) => {
@@ -165,6 +165,7 @@ export const Posts: CollectionConfig = {
         components: { Field: '@/components/admin/AiWriter#AiWriter' },
       },
     },
+    { name: 'structureCheck', type: 'ui', admin: { position: 'sidebar', components: { Field: '@/components/admin/StructureCheck#StructureCheck' } } },
     slugField('title', '/journal/'),
     {
       name: 'publishedAt',

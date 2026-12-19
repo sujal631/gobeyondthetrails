@@ -33,6 +33,7 @@ import { Days as Days_02667b676437b49e51756bac049ed41f } from '@/components/admi
 import { SearchPreview as SearchPreview_8ec495aaa85ebe8a742545cde91fc92a } from '@/components/admin/canvas/Text'
 import { Nothing as Nothing_8ec495aaa85ebe8a742545cde91fc92a } from '@/components/admin/canvas/Text'
 import { AiWriter as AiWriter_0b7c6f06617c64a75ecfea1025193130 } from '@/components/admin/AiWriter'
+import { StructureCheck as StructureCheck_4452e5cd5200c13e453eba434165360d } from '@/components/admin/StructureCheck'
 import { Address as Address_8ec495aaa85ebe8a742545cde91fc92a } from '@/components/admin/canvas/Text'
 import { Toggle as Toggle_96687e87a4538e497cabca77ca15b79c } from '@/components/admin/canvas/Choices'
 import { PostsBoard as PostsBoard_c79c2942e6db0a9298c52fdb4c7b1705 } from '@/components/admin/board/boards'
@@ -102,6 +103,7 @@ export const importMap = {
   "@/components/admin/canvas/Text#SearchPreview": SearchPreview_8ec495aaa85ebe8a742545cde91fc92a,
   "@/components/admin/canvas/Text#Nothing": Nothing_8ec495aaa85ebe8a742545cde91fc92a,
   "@/components/admin/AiWriter#AiWriter": AiWriter_0b7c6f06617c64a75ecfea1025193130,
+  "@/components/admin/StructureCheck#StructureCheck": StructureCheck_4452e5cd5200c13e453eba434165360d,
   "@/components/admin/canvas/Text#Address": Address_8ec495aaa85ebe8a742545cde91fc92a,
   "@/components/admin/canvas/Choices#Toggle": Toggle_96687e87a4538e497cabca77ca15b79c,
   "@/components/admin/board/boards#PostsBoard": PostsBoard_c79c2942e6db0a9298c52fdb4c7b1705,

@@ -5,6 +5,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod'
 import { z } from 'zod'
 import type { Media } from '@/payload-types'
+import { DAY_FORMAT, formatPrompt, type FormatKind } from './format'
 
 const MODEL = 'claude-opus-5-5'
 
@@ -61,7 +62,7 @@ export async function toImageBlocks(photos: Media[]) {
 /* ------------------------------------------------------------------ */
 
 function systemPrompt(opts: { author: string; voice?: string | null; rules?: string | null }) {
-  return `You are the writing partner of ${opts.author}, a trekker and small-group trip host who writes a travel journal about the Himalayas, the Andes and Central America.
+  return `You are the writing partner of ${opts.author}, a trekker and small-group trip host who writes a travel journal and hosts small-group hikes and treks.
 
 You write AS the author, in first person, in clear, warm, natural English that a reader enjoys and that ranks well in search. Readers are hikers planning their own trips, so every post mixes story with useful, specific detail.
 
@@ -101,6 +102,9 @@ export const DraftSchema = z.object({
   instagramCaption: z.string(),
   pinterestDescription: z.string(),
   checks: z.array(z.string()).describe('Every [[CHECK: ...]] the author must resolve, as a plain list'),
+  days: z
+    .array(z.object({ title: z.string(), notes: z.string() }))
+    .describe('One entry per itinerary day given, in the same order, rewritten in the day-notes format. Empty if no days were given.'),
 })
 export type Draft = z.infer<typeof DraftSchema>
 
@@ -161,8 +165,10 @@ export async function draftPost(input: DraftInput): Promise<Draft> {
         .join('\n')
     : '(no itinerary entered)'
 
+  const kind = (['story', 'guide', 'itinerary', 'gear'] as const).find((k) => k === input.kind) ?? 'story'
   const brief = `Write a ${input.kind} post.
-Format: ${kindGuide[input.kind] ?? kindGuide.story}
+${formatPrompt(kind)}
+(Also: ${kindGuide[input.kind] ?? kindGuide.story})
 Length: ${lengthGuide[input.length]}.
 ${input.workingTitle ? `Working title: ${input.workingTitle}\n` : ''}Region: ${input.region ?? 'unknown'} · Country: ${input.country ?? 'unknown'} · Difficulty: ${input.difficulty ?? 'unknown'}
 
@@ -244,6 +250,77 @@ ${opts.markdown}
     ],
   })
   if (response.stop_reason === 'refusal') throw new WriterError('The AI declined this request.')
+  if (!response.parsed_output) throw new WriterError('The AI response could not be read. Please try again.')
+  return response.parsed_output
+}
+
+/* ------------------------------------------------------------------ */
+/* Restructure existing material into the house format                  */
+/* (stories, trips and places, without inventing anything)              */
+/* ------------------------------------------------------------------ */
+
+export const RestructureSchema = z.object({
+  bodyMarkdown: z.string().describe('The full body in Markdown, in the house format'),
+  summary: z.string().describe('Trips: the 1–2 sentence card summary. Places: the 2–3 sentence intro. Stories: the excerpt. Empty if not asked for.'),
+  highlights: z.array(z.string()).describe('Trips only: 3–4 short highlight lines (under 60 characters each, no ★). Empty otherwise.'),
+  faq: z.array(z.object({ question: z.string(), answer: z.string() })).describe('Trips only: 3–5 questions a booker asks, answered only from the material. Empty otherwise.'),
+  days: z.array(z.object({ title: z.string(), notes: z.string() })).describe('One entry per day given, same order, in the day-notes format. Empty if no days were given.'),
+  checks: z.array(z.string()).describe('Every [[CHECK: ...]] left in the text, as a plain list'),
+  summaryOfChanges: z.array(z.string()).describe('3–6 short bullets describing what changed'),
+})
+export type Restructure = z.infer<typeof RestructureSchema>
+
+export async function restructure(opts: {
+  author: string
+  voice?: string | null
+  rules?: string | null
+  kind: FormatKind
+  title: string
+  facts: string
+  markdown: string
+  days: { title: string; notes?: string | null; facts?: string }[]
+  extra?: string
+}): Promise<Restructure> {
+  const who = opts.kind === 'trip' ? 'trip page' : opts.kind === 'destination' ? 'place guide' : `${opts.kind} post`
+  const brief = `Rework this ${who} into the house format. You are its editor: pick out the highlights, build the route, turn lessons into Do / Skip lists, and give every section a job. Keep the author’s voice and every true detail; cut repetition.
+
+${formatPrompt(opts.kind)}
+
+Hard rules:
+- Use only facts in the material below. Never invent times, prices, distances, altitudes, names or events.
+- Where a section needs a fact that isn’t there, write the sentence with a [[CHECK: what’s missing]] marker, or leave an optional section out.
+- ${opts.kind === 'trip' ? 'Write to the reader ("you", "we"), future tense. ' : ''}No H1. Use the exact section headings above.
+${opts.days.length ? `
+${DAY_FORMAT}
+Return exactly ${opts.days.length} days, in order.` : ''}
+
+Title: ${opts.title}
+Facts from the page fields:
+${opts.facts || '(none)'}
+
+${opts.days.length ? `Days (keep their facts; rewrite the notes):
+${opts.days.map((d, i) => `Day ${i + 1}: ${d.title}${d.facts ? ` (${d.facts})` : ''}
+${d.notes ?? ''}`).join('\n\n')}
+` : ''}
+${opts.extra ? `Other material from the author (their stories and trips):
+${opts.extra}
+` : ''}
+Current text:
+<page>
+${opts.markdown || '(empty)'}
+</page>`
+
+  const response = await client.beta.messages.parse({
+    model: MODEL,
+    max_tokens: 16000,
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+    output_config: { effort: 'high', format: betaZodOutputFormat(RestructureSchema) },
+    system: systemPrompt(opts),
+    messages: [{ role: 'user', content: brief }],
+  })
+  if (response.stop_reason === 'refusal') throw new WriterError('The AI declined this request.')
+  if (response.stop_reason === 'max_tokens') throw new WriterError('The result ran too long. Try again, or shorten the notes.')
   if (!response.parsed_output) throw new WriterError('The AI response could not be read. Please try again.')
   return response.parsed_output
 }

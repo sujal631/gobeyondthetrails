@@ -1853,3 +1853,86 @@ body :is(input, textarea, select, [contenteditable='true']):focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Structure check (sidebar on stories, trips, places): house format at a glance ---- */
+.st-structure {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--st-edge);
+  border-radius: 12px;
+  background: var(--st-panel);
+  font-size: 14px;
+}
+.st-structure[data-state='ok'] {
+  border-color: color-mix(in oklab, var(--st-primary) 45%, var(--st-edge));
+}
+.st-structure__head {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--st-head);
+  font: inherit;
+  cursor: pointer;
+  span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--st-muted);
+  }
+}
+.st-structure[data-state='todo'] .st-structure__head span {
+  color: var(--st-ember, #b3470b);
+}
+.st-structure__list {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 6px;
+    line-height: 1.4;
+    color: var(--st-head);
+  }
+  li > span:first-child {
+    font-weight: 800;
+    text-align: center;
+  }
+  li[data-ok='true'] > span:first-child {
+    color: var(--st-primary);
+  }
+  li[data-ok='false'][data-required='true'] > span:first-child {
+    color: var(--st-ember, #b3470b);
+  }
+  li[data-ok='false'][data-required='false'] {
+    color: var(--st-muted);
+  }
+  em {
+    font-style: normal;
+    font-size: 12px;
+    color: var(--st-muted);
+  }
+  small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--st-muted);
+  }
+}
+.st-structure__more {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--st-muted);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}

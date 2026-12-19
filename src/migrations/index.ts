@@ -17,6 +17,7 @@ import * as migration_20261215_043457_profile_photo_and_visits from './20261215_
 import * as migration_20261215_045314_hide_places from './20261215_045314_hide_places';
 import * as migration_20261215_045902_visit_gaps from './20261215_045902_visit_gaps';
 import * as migration_20261215_050524_profile_photo_position from './20261215_050524_profile_photo_position';
+import * as migration_20261219_040000_destination_guide from './20261219_040000_destination_guide';
 
 export const migrations = [
   {
@@ -113,5 +114,10 @@ export const migrations = [
     up: migration_20261215_050524_profile_photo_position.up,
     down: migration_20261215_050524_profile_photo_position.down,
     name: '20261215_050524_profile_photo_position'
+  },
+  {
+    up: migration_20261219_040000_destination_guide.up,
+    down: migration_20261219_040000_destination_guide.down,
+    name: '20261219_040000_destination_guide',
   },
 ];

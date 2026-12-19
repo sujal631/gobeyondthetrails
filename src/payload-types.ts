@@ -297,6 +297,21 @@ export interface Destination {
   heroImage?: (number | null) | Media;
   name: string;
   intro?: string | null;
+  guide?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   country?: string | null;
   region?: string | null;
   symbol?:
@@ -793,6 +808,7 @@ export interface DestinationsSelect<T extends boolean = true> {
   heroImage?: T;
   name?: T;
   intro?: T;
+  guide?: T;
   country?: T;
   region?: T;
   symbol?: T;

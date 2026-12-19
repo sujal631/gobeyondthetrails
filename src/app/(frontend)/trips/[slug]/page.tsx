@@ -176,11 +176,12 @@ export default async function TripPage({ params, searchParams }: Props) {
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {trip.highlights!.map((h) => (
+                // Same card as a story's highlights (★ on stone): one look for highlights everywhere.
                 <li key={h.id} className="flex gap-3 rounded-[18px] bg-stone p-5 md:p-6">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-moss text-paper">
-                    <Check className="h-4 w-4" aria-hidden />
+                  <span className="shrink-0 text-[1.1rem] leading-[1.4] text-ember" aria-hidden>
+                    ★
                   </span>
-                  <span className="pt-0.5">{h.text}</span>
+                  <span className="font-medium text-ink">{h.text}</span>
                 </li>
               ))}
             </ul>

@@ -506,3 +506,9 @@ It doesn't judge looks, so still screenshot new layouts.
   - Story pages: the empty right side holds a sticky "In this story" panel (section links from the h2s, difficulty, "Day by day").
   - Hero counts of one ("1 country", "1 region") are hidden until there's a choice.
   - Harpers Ferry hike is Maryland Heights (from the GPS in the Work-with-me hero photo, IMG_1849: 39.3253, −77.7256). Distance from NPS (Overlook Cliff 1.4 mi one way); climb ~210 m / high point ~300 m from onX Maps (third-party, approximate).
+
+- **2026-12-19** (house format everywhere)
+  - **One house format** in `src/ai/format.ts` for stories (story/guide/itinerary/gear), trips and places: sections, order, blocks, day-note shape. Used by the AI writer prompts and the Studio's **Structure check** (sidebar on stories, trips, places; live, never blocks saving).
+  - **AI writer** works on all three: stories "Draft from photos + notes" (now also rewrites day notes) and "Put it in the house format"; trips "Put it in the house format"; places "Write the place guide" (only from linked stories/trips); "Polish" on all. Needs `ANTHROPIC_API_KEY` on Netlify (not set yet, untested live).
+  - **Places have a guide** (`destinations.guide`, migration `20261219_040000_destination_guide`, add-only), shown under the hero with an "In this guide" panel.
+  - Stories and trips share one look: section headings are h2 in both; highlights are ★ cards on stone in both.

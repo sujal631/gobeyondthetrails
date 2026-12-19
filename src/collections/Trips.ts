@@ -1,4 +1,5 @@
 import { APIError, type CollectionConfig } from 'payload'
+import { polishEndpoint, structureEndpoint } from '../ai/endpoints'
 import { prayerFlagsField } from '../fields/prayerFlags'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { publishedOrLoggedIn, loggedIn, slugField } from '../fields/slug'
@@ -18,6 +19,7 @@ export const Trips: CollectionConfig = {
     preview: (doc) => `${process.env.NEXT_PUBLIC_SERVER_URL || ''}/trips/${doc?.slug ?? ''}?preview=1`,
   },
   versions: { drafts: true },
+  endpoints: [structureEndpoint('trips'), polishEndpoint('trips')],
   access: {
     read: publishedOrLoggedIn,
     create: loggedIn,
@@ -135,6 +137,8 @@ export const Trips: CollectionConfig = {
         },
       ],
     },
+    { name: 'aiWriter', type: 'ui', admin: { position: 'sidebar', components: { Field: '@/components/admin/AiWriter#AiWriter' } } },
+    { name: 'structureCheck', type: 'ui', admin: { position: 'sidebar', components: { Field: '@/components/admin/StructureCheck#StructureCheck' } } },
     {
       name: 'itineraryCheck',
       type: 'ui',

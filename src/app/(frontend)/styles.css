@@ -617,16 +617,16 @@ html[data-theme='dark']
   }
   .prose-journal ul.highlight-list > li {
     margin: 0;
-    padding: 1rem 1.1rem 1rem 3rem;
-    border-radius: 16px;
+    padding: 1.25rem 1.25rem 1.25rem 2.9rem;
+    border-radius: 18px;
     background: var(--color-stone);
     font-size: 0.98rem;
     line-height: 1.5;
   }
   .prose-journal ul.highlight-list > li::before {
     content: '★';
-    left: 1.1rem;
-    top: 0.95rem;
+    left: 1.25rem;
+    top: 1.2rem;
     width: auto;
     height: auto;
     background: none;
