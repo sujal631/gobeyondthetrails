@@ -233,6 +233,14 @@ export default async function TripPage({ params, searchParams }: Props) {
                     <strong className="font-semibold text-ink">One day, start to finish.</strong> Where we meet, how long we walk and
                     when we finish are all in the plan above.
                   </p>
+                ) : days.length > 0 ? (
+                  <p className="text-earth">
+                    <strong className="font-semibold text-ink">The full plan is below.</strong>{' '}
+                    <a href="#itinerary" className="font-semibold text-moss underline underline-offset-4">
+                      See it day by day
+                    </a>
+                    , with the route, timings and what to bring.
+                  </p>
                 ) : (
                   <p className="text-earth">
                     <strong className="font-semibold text-ink">The day-by-day plan is being finalised.</strong> Join the waitlist or
