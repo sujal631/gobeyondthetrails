@@ -17,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: s.tagline ? `${s.siteName} — ${s.tagline}` : s.siteName, template: `%s · ${s.siteName}` },
-    description: s.heroSub ?? s.tagline ?? undefined,
+    // `||`, not `??`: an emptied hero line ("") must still fall back to the tagline.
+    description: s.heroSub || s.tagline || undefined,
     openGraph: { siteName: s.siteName, type: 'website' },
   }
 }

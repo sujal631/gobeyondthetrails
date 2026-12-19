@@ -98,9 +98,8 @@ export const Settings: GlobalConfig = {
             {
               name: 'heroSub',
               type: 'textarea',
-              defaultValue:
-                'Honest trek guides and small-group trips through the mountains I grew up in and the ones I fell for.',
-              admin: { components: { Field: { path: '@/components/admin/canvas/Text#Prose', clientProps: { label: 'Under the headline' } } } },
+              // Optional; empty by default (the owner prefers the headline and buttons alone).
+              admin: { components: { Field: { path: '@/components/admin/canvas/Text#Prose', clientProps: { label: 'Under the headline (optional)' } } } },
             },
             { name: 'heroNote', type: 'text', defaultValue: 'boots on?', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Prose', clientProps: { look: 'hand', label: 'Handwritten aside', placeholder: 'A little scribble' } } } } },
             { name: 'heroVideoUrl', type: 'text', validate: httpsUrl, admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Cover video (optional)', placeholder: 'https://….mp4', help: 'A muted loop shown instead of the cover photo.' } } } } },

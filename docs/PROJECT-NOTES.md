@@ -493,3 +493,4 @@ It doesn't judge looks, so still screenshot new layouts.
   - Harpers Ferry trip: new title, summary, description (schedule as a list), highlights, included/not included and FAQ; "United States".
   - One-day trips with no itinerary hide "Day by day" (section and link) and say so in "At a glance". Day notes show their paragraphs. Story trek data hides empty facts.
   - Known dev-only warning: a missing story (`/journal/<unknown>`) logs React's "Encountered a script tag while rendering" in development (the not-found boundary re-renders the layout's theme script). Production React doesn't log it.
+  - Home hero has no line under the headline (owner's call): headline, buttons, "boots on?". `settings.heroSub` stays as an optional field; the site description falls back to the tagline when it's empty.
