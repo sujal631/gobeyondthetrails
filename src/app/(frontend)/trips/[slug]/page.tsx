@@ -1,4 +1,5 @@
 import { Arranged } from '@/components/site/Arranged'
+import { Difficulty } from '@/components/site/Difficulty'
 import { arrangeByKey, cleanLayout } from '@/lib/layout'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -143,7 +144,7 @@ export default async function TripPage({ params, searchParams }: Props) {
           { value: daysLabel(length), label: dateRange(trip.startDate, trip.endDate) },
           ...(maxAlt > 0 ? [{ value: `${maxAlt.toLocaleString('en-US')} m`, label: 'high point' }] : []),
           { value: `${trip.groupMin}–${trip.groupMax}`, label: 'travellers' },
-          ...(trip.difficulty ? [{ value: difficultyLabel[trip.difficulty], label: 'difficulty' }] : []),
+          ...(trip.difficulty ? [{ value: difficultyLabel[trip.difficulty], label: 'difficulty', node: <Difficulty level={trip.difficulty} size="lg" /> }] : []),
         ]}
         aside={
           <Spotlight
@@ -219,7 +220,9 @@ export default async function TripPage({ params, searchParams }: Props) {
                 ].map(([k, v]) => (
                   <div key={k} className="border-t border-edge pt-3">
                     <dt className="eyebrow text-earth">{k}</dt>
-                    <dd className="mt-1 font-semibold">{v}</dd>
+                    <dd className="mt-1 font-semibold">
+                      {k === 'Difficulty' && trip.difficulty ? <Difficulty level={trip.difficulty} /> : v}
+                    </dd>
                   </div>
                 ))}
               </dl>

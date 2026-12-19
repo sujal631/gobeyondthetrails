@@ -492,6 +492,154 @@ html[data-theme='dark']
   .prose-journal li + li {
     margin-top: 0.4em;
   }
+
+  /* ---- Editorial blocks (see Prose.tsx for how they're written) ---- */
+  /* At a glance: a facts card, labels in a column. */
+  .prose-journal .facts-card {
+    display: grid;
+    gap: 0;
+    margin-top: 1.6em;
+    border: 1.5px solid var(--color-edge);
+    border-radius: 20px;
+    background: var(--color-card);
+    padding: 0.4rem 1.25rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .prose-journal .facts-card > div {
+    display: grid;
+    gap: 0.15rem 1.25rem;
+    padding: 0.8rem 0;
+  }
+  .prose-journal .facts-card > div + div {
+    border-top: 1px dashed var(--color-rule);
+  }
+  @media (min-width: 640px) {
+    .prose-journal .facts-card > div {
+      grid-template-columns: 9.5rem 1fr;
+    }
+  }
+  .prose-journal .facts-card dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ember-ink);
+    padding-top: 0.2rem;
+  }
+  .prose-journal .facts-card dd {
+    color: var(--color-ink);
+  }
+
+  /* The route: numbered stops on a dotted trail. */
+  .prose-journal .route-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: stop;
+    position: relative;
+  }
+  .prose-journal .route-list > li {
+    position: relative;
+    padding: 0 0 1.1em 2.6rem;
+    margin: 0;
+    counter-increment: stop;
+  }
+  .prose-journal .route-list > li::before {
+    content: counter(stop);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--color-moss);
+    color: var(--color-paper);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+  .prose-journal .route-list > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(0.875rem - 1px);
+    top: 2.05em;
+    bottom: 0.15em;
+    border-left: 2px dotted color-mix(in oklab, var(--color-moss) 60%, transparent);
+  }
+
+  /* Do / Don't: ticks and crosses in circles instead of bullets. */
+  .prose-journal ul.do-list > li,
+  .prose-journal ul.dont-list > li {
+    padding-left: 2.1em;
+  }
+  .prose-journal ul.do-list > li + li,
+  .prose-journal ul.dont-list > li + li {
+    margin-top: 0.7em;
+  }
+  .prose-journal ul.do-list > li::before,
+  .prose-journal ul.dont-list > li::before {
+    left: 0;
+    top: 0.2em;
+    display: grid;
+    place-items: center;
+    width: 1.4em;
+    height: 1.4em;
+    border-radius: 999px;
+    transform: none;
+    font-size: 0.8em;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .prose-journal ul.do-list > li::before {
+    content: '✓';
+    background: var(--color-moss);
+    color: var(--color-paper);
+  }
+  .prose-journal ul.dont-list > li::before {
+    content: '✕';
+    background: transparent;
+    border: 1.5px solid var(--color-ember-ink);
+    color: var(--color-ember-ink);
+  }
+
+  /* Highlights: small cards, two across, each with a star. */
+  .prose-journal ul.highlight-list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.4em;
+  }
+  @media (min-width: 640px) {
+    .prose-journal ul.highlight-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .prose-journal ul.highlight-list > li {
+    margin: 0;
+    padding: 1rem 1.1rem 1rem 3rem;
+    border-radius: 16px;
+    background: var(--color-stone);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+  .prose-journal ul.highlight-list > li::before {
+    content: '★';
+    left: 1.1rem;
+    top: 0.95rem;
+    width: auto;
+    height: auto;
+    background: none;
+    transform: none;
+    color: var(--color-ember);
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  .prose-journal ul.highlight-list strong {
+    display: block;
+    color: var(--color-ink);
+  }
+
   .prose-journal blockquote {
     font-family: var(--font-display);
     font-size: 1.45rem;
@@ -1023,6 +1171,20 @@ main:has(> .edge:last-child, > :last-child > .edge:last-child) + .site-footer {
 }
 .permit-tear::after {
   right: -35px;
+}
+
+/* Trail grades (difficulty meter): moss → amber → ember → red, brighter at night. */
+:root {
+  --grade-easy: #5f8a1e;
+  --grade-moderate: #d29a12;
+  --grade-challenging: #e0631a;
+  --grade-strenuous: #c8372c;
+}
+html[data-theme='dark'] {
+  --grade-easy: #a6c85a;
+  --grade-moderate: #f0bf3a;
+  --grade-challenging: #f08a3c;
+  --grade-strenuous: #ef5b4f;
 }
 
 /* Leaflet panes use z-index up to 1000; without a stacking context of its own the

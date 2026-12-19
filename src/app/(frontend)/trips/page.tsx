@@ -102,7 +102,8 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
         }
         stats={[
           { value: String(openCount), label: openCount === 1 ? 'departure open' : 'departures open' },
-          { value: String(countries), label: countries === 1 ? 'country' : 'countries' },
+          // A count of one says nothing ("1 country"); show it once there's a choice.
+          ...(countries > 1 ? [{ value: String(countries), label: 'countries' }] : []),
           ...(highest > 0 ? [{ value: `${highest.toLocaleString('en-US')} m`, label: 'highest pass' }] : []),
         ]}
         aside={

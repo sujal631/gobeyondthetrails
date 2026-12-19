@@ -108,7 +108,7 @@ export default async function JournalPage({ searchParams }: { searchParams: SP }
         note={<Ed id="copy.journal.heroNote">{c.heroNote}</Ed>}
         stats={[
           { value: String(posts.length), label: posts.length === 1 ? 'story' : 'stories' },
-          { value: String(countries), label: countries === 1 ? 'country' : 'countries' },
+          ...(countries > 1 ? [{ value: String(countries), label: 'countries' }] : []),
           ...(highest > 0 ? [{ value: `${highest.toLocaleString('en-US')} m`, label: 'highest point written up' }] : []),
         ]}
         aside={

@@ -100,8 +100,8 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         note={<Ed id="copy.destinations.heroNote">{c.heroNote}</Ed>}
         stats={[
           { value: String(everything.length), label: everything.length === 1 ? 'destination' : 'destinations' },
-          { value: String(countries), label: countries === 1 ? 'country' : 'countries' },
-          { value: String(regionsUsed), label: regionsUsed === 1 ? 'region' : 'regions' },
+          ...(countries > 1 ? [{ value: String(countries), label: 'countries' }] : []),
+          ...(regionsUsed > 1 ? [{ value: String(regionsUsed), label: 'regions' }] : []),
         ]}
         aside={
           featured && (

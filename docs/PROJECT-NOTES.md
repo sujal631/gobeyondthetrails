@@ -498,3 +498,11 @@ It doesn't judge looks, so still screenshot new layouts.
 - **2026-12-19** (legit numbers, evergreen copy)
   - Every number on the site is either counted from published content (hero stats, destination cards, journal "highest point written up", trip stats) or typed in Site settings → "Your numbers" (Field log + About hero). Typed numbers can use placeholders that stay current: `{next-trip}`, `{next-trip-name}`, `{highest}`, `{countries}`, `{stories}` (`src/lib/liveStats.ts`); a line with nothing to show is hidden.
   - General copy (about blurb, manifesto, About story) names no specific trip or place except Nepal; trips and stories speak for themselves on their own pages.
+
+- **2026-12-19** (editorial structure)
+  - **Story and trip text blocks** (Prose.tsx), written as plain lists in the Studio: items starting with `✓` → "Do" list; `✕` → "Don't" list; `★` → highlight cards; every item starting with a **bold label:** → facts card ("At a glance"); a numbered list → the route as a trail of stops.
+  - **Day notes** (Itinerary.tsx): blank line = paragraph; `Route: A → B → C` → stop chips; `Highlight:` / `Tip:` / `Heads up:` → coloured callouts.
+  - **Difficulty meter** (`Difficulty.tsx`): four graded bars + word (moss → amber → ember → red, `--grade-*`), in the trip hero, At a glance, departure rows, story trek data and the story's side panel.
+  - Story pages: the empty right side holds a sticky "In this story" panel (section links from the h2s, difficulty, "Day by day").
+  - Hero counts of one ("1 country", "1 region") are hidden until there's a choice.
+  - Harpers Ferry hike is Maryland Heights (from the GPS in the Work-with-me hero photo, IMG_1849: 39.3253, −77.7256). Distance from NPS (Overlook Cliff 1.4 mi one way); climb ~210 m / high point ~300 m from onX Maps (third-party, approximate).

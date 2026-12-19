@@ -31,7 +31,8 @@ export function PageHero({
   note?: ReactNode
   actions?: ReactNode
   aside?: ReactNode
-  stats?: { value: string; label: string }[]
+  /** `node` replaces the counted number (e.g. the difficulty meter). */
+  stats?: { value: string; label: string; node?: ReactNode }[]
   /** Prayer flags across the sky: only for Himalayan pages. */
   flags?: boolean
   /** Where the photo comes from, for the Studio's on-page editor. */
@@ -82,7 +83,11 @@ export function PageHero({
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
-                    <CountUp value={s.value} className="display block text-3xl md:text-4xl" />
+                    {s.node ? (
+                      <span className="display flex h-9 items-center text-3xl md:h-10 md:text-4xl">{s.node}</span>
+                    ) : (
+                      <CountUp value={s.value} className="display block text-3xl md:text-4xl" />
+                    )}
                     <span className="mt-1 block text-sm text-cream/75" aria-hidden>
                       {s.label}
                     </span>

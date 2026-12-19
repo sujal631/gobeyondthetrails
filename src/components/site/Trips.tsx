@@ -7,13 +7,8 @@ import { Arrow } from './Brand'
 import { ElevationProfile } from './ElevationProfile'
 import { WalkingTrail } from './WalkingTrail'
 import { Peak, Sun, Tent, Wave } from './Symbols'
+import { Difficulty } from './Difficulty'
 
-const difficulty: Record<string, string> = {
-  easy: 'Easy',
-  moderate: 'Moderate',
-  challenging: 'Challenging',
-  strenuous: 'Strenuous',
-}
 
 const howToBook = (t: Trip) => {
   if (t.status === 'sold-out') return 'Sold out — join the waitlist'
@@ -35,7 +30,6 @@ export function DepartureRow({ trip, className = '', style }: { trip: Trip; clas
   const high = highPoint(trip)
   const facts = [
     [trip.country, trip.region && regionName(trip.region)].filter(Boolean).join(' · '),
-    trip.difficulty && difficulty[trip.difficulty],
     high > 0 && `High point ${high.toLocaleString('en-US')} m`,
     `${trip.groupMin}–${trip.groupMax} travellers`,
   ].filter(Boolean) as string[]
@@ -60,6 +54,11 @@ export function DepartureRow({ trip, className = '', style }: { trip: Trip; clas
         <h3 className="display mt-2 text-[1.7rem] leading-[1.1] transition-colors group-hover:text-moss md:text-3xl">{trip.title}</h3>
         <p className="mt-2 line-clamp-2 max-w-2xl text-earth">{trip.summary}</p>
         <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+          {trip.difficulty && (
+            <li className="rounded-[10px] bg-stone px-2.5 py-1 text-olive">
+              <Difficulty level={trip.difficulty} size="sm" />
+            </li>
+          )}
           {facts.map((f) => (
             <li key={f} className="rounded-[10px] bg-stone px-2.5 py-1 text-olive">
               {f}

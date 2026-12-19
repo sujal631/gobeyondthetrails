@@ -129,18 +129,7 @@ export function Itinerary({ days, showNotes = true }: { days: ItineraryDay[]; sh
                     </li>
                   )}
                 </ul>
-                {showNotes && d.notes && (
-                  // Notes are plain text; blank lines are paragraph breaks.
-                  <div className="mt-3 grid gap-3 text-[0.98rem] leading-relaxed text-prose">
-                    {d.notes
-                      .split(/\n\s*\n/)
-                      .map((para) => para.trim())
-                      .filter(Boolean)
-                      .map((para, k) => (
-                        <p key={k} className="whitespace-pre-line">{para}</p>
-                      ))}
-                  </div>
-                )}
+                {showNotes && d.notes && <DayNotes text={d.notes} />}
                 {d.photos && d.photos.length > 0 && (
                   <div className="mt-4 grid grid-cols-3 gap-2">
                     {d.photos.slice(0, 3).map((p) => (
@@ -154,6 +143,61 @@ export function Itinerary({ days, showNotes = true }: { days: ItineraryDay[]; sh
           </li>
         ))}
       </ol>
+    </div>
+  )
+}
+
+/*
+ * Day notes are plain text, with a few conventions the Studio can type:
+ *   a blank line           → a new paragraph
+ *   "Route: A → B → C"     → the stops as a row of chips
+ *   "Highlight: …"         → the moment of the day (ember)
+ *   "Tip: …"               → practical advice (moss)
+ *   "Heads up: …"          → a warning (violet)
+ */
+const CALLOUTS = [
+  { re: /^highlight:\s*/i, label: 'Highlight', bar: 'border-ember', text: 'text-ember-ink' },
+  { re: /^tip:\s*/i, label: 'Tip', bar: 'border-moss', text: 'text-moss' },
+  { re: /^heads up:\s*/i, label: 'Heads up', bar: 'border-violet', text: 'text-violet-ink' },
+]
+
+function DayNotes({ text }: { text: string }) {
+  const paras = text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+  return (
+    <div className="mt-4 grid gap-3 text-[0.98rem] leading-relaxed text-prose">
+      {paras.map((para, k) => {
+        const route = para.match(/^route:\s*(.+)$/i)
+        if (route) {
+          const stops = route[1].split(/\s*(?:→|->)\s*/).filter(Boolean)
+          return (
+            <ol key={k} aria-label="Route" className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm">
+              {stops.map((s, i) => (
+                <li key={i} className="flex items-center gap-1.5">
+                  {i > 0 && <span className="text-earth" aria-hidden>→</span>}
+                  <span className="rounded-[10px] bg-stone px-2.5 py-1 font-medium text-olive">{s}</span>
+                </li>
+              ))}
+            </ol>
+          )
+        }
+        const c = CALLOUTS.find((x) => x.re.test(para))
+        if (c) {
+          return (
+            <p key={k} className={`whitespace-pre-line rounded-[12px] border-l-[3px] bg-stone/70 px-4 py-3 ${c.bar}`}>
+              <span className={`mb-0.5 block text-[0.7rem] font-bold uppercase tracking-[0.12em] ${c.text}`}>{c.label}</span>
+              {para.replace(c.re, '')}
+            </p>
+          )
+        }
+        return (
+          <p key={k} className="whitespace-pre-line">
+            {para}
+          </p>
+        )
+      })}
     </div>
   )
 }

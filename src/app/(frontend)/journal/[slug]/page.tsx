@@ -3,7 +3,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { showPrayerFlags } from '@/fields/prayerFlags'
-import { RichText } from '@payloadcms/richtext-lexical/react'
+import { Prose, headingsOf } from '@/components/site/Prose'
+import { Difficulty } from '@/components/site/Difficulty'
 import { Mountain } from 'lucide-react'
 import { Arrow } from '@/components/site/Brand'
 import type { Post, Trip } from '@/payload-types'
@@ -66,6 +67,7 @@ export default async function PostPage({ params, searchParams }: Props) {
     if (moved && (await getPost(moved, false))) permanentRedirect(`/journal/${moved}`)
     notFound()
   }
+  const contents = headingsOf(post.content)
 
   const s = await getSettings()
   const copy = await getCopy()
@@ -141,6 +143,14 @@ export default async function PostPage({ params, searchParams }: Props) {
                   <dd className="display mt-1 text-3xl text-olive">{v}</dd>
                 </div>
               ))}
+              {post.difficulty && (
+                <div>
+                  <dt className="eyebrow text-earth">Difficulty</dt>
+                  <dd className="display mt-1 flex h-9 items-center text-3xl text-olive">
+                    <Difficulty level={post.difficulty} size="lg" />
+                  </dd>
+                </div>
+              )}
             </dl>
             <div>
               <ElevationProfile days={days} className="h-28 w-full md:h-32" />
@@ -152,15 +162,47 @@ export default async function PostPage({ params, searchParams }: Props) {
 
       {/* Body */}
       <div data-space="story.body" data-section="Story text" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
-        <div className="max-w-[680px]">
-          {post.excerpt && <p className="display text-[1.45rem] leading-[1.4] text-earth"><span data-edit={`doc.posts.${post.id}.excerpt`}>{post.excerpt}</span></p>}
-          {post.content && <RichText data={post.content} className="prose-journal mt-10" />}
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,680px)_260px] lg:justify-between">
+          <div className="min-w-0">
+            {post.excerpt && <p className="display text-[1.45rem] leading-[1.4] text-earth"><span data-edit={`doc.posts.${post.id}.excerpt`}>{post.excerpt}</span></p>}
+            {post.content && <Prose data={post.content} className="prose-journal mt-10" />}
+          </div>
+          {/* In this story: the sections, the grade and a jump to the days. Stays in view on desktop. */}
+          {(contents.length > 1 || post.difficulty || days.length > 0) && (
+            <aside aria-label="In this story" className="hidden lg:block">
+              <div className="sticky top-28 grid gap-6 rounded-[20px] border-[1.5px] border-edge bg-card p-6">
+                {contents.length > 1 && (
+                  <nav aria-label="Sections">
+                    <p className="eyebrow text-ember-ink">In this story</p>
+                    <ol className="mt-3 grid gap-2 border-l-2 border-edge pl-4 text-[0.95rem]">
+                      {contents.map((h) => (
+                        <li key={h.id}>
+                          <a href={`#${h.id}`} className="text-earth transition-colors hover:text-ink">{h.text}</a>
+                        </li>
+                      ))}
+                      {days.length > 0 && (
+                        <li>
+                          <a href="#days" className="text-earth transition-colors hover:text-ink">Day by day</a>
+                        </li>
+                      )}
+                    </ol>
+                  </nav>
+                )}
+                {post.difficulty && (
+                  <div>
+                    <p className="eyebrow text-earth">Difficulty</p>
+                    <Difficulty level={post.difficulty} className="mt-2 font-semibold text-ink" />
+                  </div>
+                )}
+              </div>
+            </aside>
+          )}
         </div>
       </div>
 
       {/* Day by day with sticky map */}
       {days.length > 0 && (
-        <section data-space="story.days" data-section="Day by day" className="edge bg-stone/60" aria-labelledby="days-title">
+        <section id="days" data-space="story.days" data-section="Day by day" className="edge anchor-target bg-stone/60" aria-labelledby="days-title">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <p className="eyebrow text-ember-ink">Day by day</p>
             <h2 id="days-title" className="display mt-3 text-[2.2rem] md:text-[2.6rem]">
