@@ -116,7 +116,7 @@ export const Settings: GlobalConfig = {
               name: 'stats',
               type: 'array',
               maxRows: 3,
-              admin: { components: { Field: { path: '@/components/admin/canvas/Lists#Pairs', clientProps: { label: 'Your numbers', help: 'Real numbers only. Up to three.', add: 'Add a number', max: 3, a: 'value', b: 'label', aLabel: 'e.g. 5,416 m', bLabel: 'e.g. highest pass crossed' } } } },
+              admin: { components: { Field: { path: '@/components/admin/canvas/Lists#Pairs', clientProps: { label: 'Your numbers', help: 'Real numbers only, up to three. Or let the site fill one in and keep it current: {next-trip} (date of the next trip), {next-trip-name}, {highest} (highest point in your stories), {countries}, {stories}. A line with nothing to show is hidden.', add: 'Add a number', max: 3, a: 'value', b: 'label', aLabel: 'e.g. 5,416 m', bLabel: 'e.g. highest pass crossed' } } } },
               fields: [
                 { name: 'value', type: 'text', required: true },
                 { name: 'label', type: 'text', required: true },

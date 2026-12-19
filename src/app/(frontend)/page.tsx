@@ -1,4 +1,5 @@
 import { Arranged } from '@/components/site/Arranged'
+import { resolveStats } from '@/lib/liveStats'
 import { arrangeCards } from '@/lib/layout'
 import Link from 'next/link'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
@@ -45,7 +46,7 @@ export default async function HomePage() {
   ])
 
   const hero = asMedia(s.heroImage)
-  const stats = s.stats ?? []
+  const stats = await resolveStats(payload, s.stats)
 
   return (
     <Arranged layout={s.layout} page="home">

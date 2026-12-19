@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { Trip } from '@/payload-types'
 import { getCopy, getPayloadClient, getSettings } from '@/lib/payload'
+import { resolveStats } from '@/lib/liveStats'
 import { dateRange } from '@/lib/format'
 import { isUpcoming } from '@/lib/places'
 import { DestinationTile, Img, SectionHead } from '@/components/site/Cards'
@@ -49,7 +50,7 @@ export default async function AboutPage() {
           </>
         }
         sub={s.aboutShort ? <Ed id="settings.aboutShort">{s.aboutShort}</Ed> : undefined}
-        stats={(s.stats ?? []).map((st) => ({ value: st.value, label: st.label }))}
+        stats={(await resolveStats(payload, s.stats)).map((st) => ({ value: st.value, label: st.label }))}
         aside={
           <figure className="relative mx-auto hidden w-[260px] rotate-[3deg] rounded-[20px] bg-white p-3 pb-14 shadow-[0_24px_60px_rgb(20_22_10/0.4)] lg:block">
             <div data-photo="settings.portrait" className="relative aspect-[4/5] overflow-hidden rounded-[12px] bg-stone">

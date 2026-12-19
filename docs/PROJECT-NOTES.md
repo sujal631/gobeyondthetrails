@@ -494,3 +494,7 @@ It doesn't judge looks, so still screenshot new layouts.
   - One-day trips with no itinerary hide "Day by day" (section and link) and say so in "At a glance". Day notes show their paragraphs. Story trek data hides empty facts.
   - Known dev-only warning: a missing story (`/journal/<unknown>`) logs React's "Encountered a script tag while rendering" in development (the not-found boundary re-renders the layout's theme script). Production React doesn't log it.
   - Home hero has no line under the headline (owner's call): headline, buttons, "boots on?". `settings.heroSub` stays as an optional field; the site description falls back to the tagline when it's empty.
+
+- **2026-12-19** (legit numbers, evergreen copy)
+  - Every number on the site is either counted from published content (hero stats, destination cards, journal "highest point written up", trip stats) or typed in Site settings → "Your numbers" (Field log + About hero). Typed numbers can use placeholders that stay current: `{next-trip}`, `{next-trip-name}`, `{highest}`, `{countries}`, `{stories}` (`src/lib/liveStats.ts`); a line with nothing to show is hidden.
+  - General copy (about blurb, manifesto, About story) names no specific trip or place except Nepal; trips and stories speak for themselves on their own pages.
