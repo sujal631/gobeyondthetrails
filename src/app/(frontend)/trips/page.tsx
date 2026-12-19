@@ -135,14 +135,14 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
         summary={`${upcoming.length} ${upcoming.length === 1 ? 'departure' : 'departures'}`}
       />
 
-      <section id="departures" data-space="trips.board" data-section="Departures" className="mx-auto max-w-[1440px] anchor-target px-5 pb-20 pt-[50px] md:px-12 md:pb-24 lg:px-[120px]">
+      <section id="departures" data-space="trips.board" data-section="Departures" className="mx-auto max-w-[1440px] anchor-target px-5 md:px-12 lg:px-[120px]">
         <SectionHead eyebrow={<Ed id="copy.trips.boardEyebrow">{c.boardEyebrow}</Ed>} title={<Ed id="copy.trips.boardTitle">{c.boardTitle}</Ed>} note={<Ed id="copy.trips.boardNote">{c.boardNote}</Ed>} />
         {upcoming.length === 0 ? (
-          <div className="reveal mx-auto mt-12 grid max-w-lg justify-items-center rounded-[24px] bg-stone px-8 py-14 text-center">
+          <div className="reveal mx-auto grid max-w-lg justify-items-center rounded-[24px] bg-stone p-6 md:p-10 text-center">
             <Peak className="h-14 w-auto text-moss" />
             <p className="display mt-6 text-3xl">No departures match</p>
             <p className="mt-2 text-earth">Try another region — or join the list below and hear first when new dates open.</p>
-            <Link href="/trips" className="btn btn-primary mt-7">
+            <Link href="/trips" className="btn btn-primary mt-8">
               Show all departures
             </Link>
           </div>
@@ -167,11 +167,11 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
         )}
       </section>
 
-      <RidgeBand data-space="trips.steps" data-section="How booking works" className="pb-20 pt-12 md:pb-28 md:pt-14">
+      <RidgeBand data-space="trips.steps" data-section="How booking works">
         <div className="relative mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <div className="reveal mx-auto max-w-2xl text-center">
             <p className="hand -rotate-2 text-4xl text-violet-ink"><Ed id="copy.trips.stepsNote">{c.stepsNote}</Ed></p>
-            <h2 className="display mt-3 text-[2.2rem] leading-[1.08] text-olive md:text-5xl"><Ed id="copy.trips.stepsTitle">{c.stepsTitle}</Ed></h2>
+            <h2 className="display mt-4 text-[2.2rem] leading-[1.08] text-olive md:text-5xl"><Ed id="copy.trips.stepsTitle">{c.stepsTitle}</Ed></h2>
           </div>
           <div className="mt-14">
             <BookingSteps steps={steps} />
@@ -179,17 +179,17 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
         </div>
       </RidgeBand>
 
-      <section data-space="trips.dates" data-section="Dates and private treks" className="mx-auto max-w-[1440px] px-5 py-20 md:px-12 md:py-24 lg:px-[120px]">
+      <section data-space="trips.dates" data-section="Dates and private treks" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="reveal rounded-[24px] bg-stone p-8 md:p-10">
+          <div className="reveal rounded-[24px] bg-stone p-6 md:p-10">
             <h2 className="display text-3xl md:text-4xl"><Ed id="copy.trips.datesTitle">{c.datesTitle}</Ed></h2>
             <p className="mt-3 max-w-md text-earth"><Ed id="copy.trips.datesBody">{c.datesBody}</Ed></p>
             {/* One sign-up form on the site (footer); this glides there. */}
-            <NewsletterNudge label={<Ed id="copy.trips.datesButton">{c.datesButton}</Ed>} source="trips" className="btn btn-primary mt-7" />
+            <NewsletterNudge label={<Ed id="copy.trips.datesButton">{c.datesButton}</Ed>} source="trips" className="btn btn-primary mt-8" />
           </div>
           <Link
             href="/work-with-me#contact"
-            className="reveal group relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-forest p-8 text-cream md:p-10"
+            className="reveal group relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-forest p-6 text-cream md:p-10"
             style={{ '--i': 1 } as React.CSSProperties}
           >
             <Peak className="absolute -bottom-6 -right-6 -z-10 h-48 w-auto text-cream/10 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-2" />
@@ -206,7 +206,7 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
       </section>
 
       {past.length > 0 && (
-        <section data-space="trips.past" data-section="Past trips" className="pb-20 md:pb-24">
+        <section data-space="trips.past" data-section="Past trips">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <SectionHead eyebrow="Been there" title="Past trips" />
           </div>

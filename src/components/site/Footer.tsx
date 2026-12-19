@@ -55,7 +55,7 @@ export async function Footer({ settings, copy }: { settings: Setting; copy: Copy
   const subscriberLine = subscribers >= SHOW_COUNT_FROM ? copy.subscriberLine.replace('{count}', rounded.toLocaleString('en-US')) : null
 
   return (
-    <footer className="tokens-light relative bg-night text-paper">
+    <footer className="site-footer tokens-light relative bg-night text-paper">
       {/* The last ridge on the trail: the footer rises out of the page like a mountain range. */}
       <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute inset-x-0 bottom-full -mb-px h-[48px] w-full text-night md:h-[80px]" aria-hidden>
         <path
@@ -64,10 +64,10 @@ export async function Footer({ settings, copy }: { settings: Setting; copy: Copy
         />
       </svg>
 
-      <div data-space="site.footer" data-section="Footer" className="mx-auto max-w-[1440px] px-5 pb-8 pt-6 md:px-12 md:pb-10 md:pt-10 lg:px-[120px]">
+      <div data-space="site.footer" data-section="Footer" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
         {/* Tier 1 — the invitation: one clear action with room around it. */}
         {/* The site's one sign-up form. Nudges on other pages glide here (#newsletter). */}
-        <div id="newsletter" className="grid gap-6 rounded-[24px] border border-white/10 bg-white/[0.04] p-6 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-12">
+        <div id="newsletter" className="grid gap-6 rounded-[24px] border border-white/10 bg-white/[0.04] p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-12">
           <div className="max-w-xl">
             <p className="hand -rotate-2 text-3xl text-sand"><Ed id="copy.footer.newsletterNote">{copy.newsletterNote}</Ed></p>
             <h2 className="display mt-2 text-[1.75rem] leading-[1.1] text-paper md:text-[2.1rem]"><Ed id="copy.footer.newsletterTitle">{copy.newsletterTitle}</Ed></h2>

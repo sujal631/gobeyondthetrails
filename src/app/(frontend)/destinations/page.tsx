@@ -130,29 +130,8 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
 
       {/* Results anchor: filters glide here. */}
       <div id="places" className="anchor-target" aria-hidden />
-      {all.length === 0 && (
-        <div className="mx-auto mt-[50px] grid max-w-lg justify-items-center rounded-[24px] bg-stone px-8 py-14 text-center">
-          {filtered ? (
-            <>
-              <p className="display text-3xl">No places match</p>
-              <p className="mt-2 text-earth">Try another region or country.</p>
-              <Link href="/destinations#places" className="btn btn-primary mt-7">
-                Show every destination
-              </Link>
-            </>
-          ) : (
-            <>
-              <p className="display text-3xl">New places are on the way</p>
-              <p className="mt-2 text-earth">The map fills in as trips and stories go live. Meanwhile, see where the next group heads.</p>
-              <Link href="/trips" className="btn btn-primary mt-7">
-                See upcoming trips
-              </Link>
-            </>
-          )}
-        </div>
-      )}
       {places.length > 0 && (
-        <section data-space="places.map" data-section="Map" className="mx-auto max-w-[1440px] px-5 pt-[50px] md:px-12 lg:px-[120px]">
+        <section data-space="places.map" data-section="Map" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <SectionHead eyebrow={<Ed id="copy.destinations.mapEyebrow">{c.mapEyebrow}</Ed>} title={<Ed id="copy.destinations.mapTitle">{c.mapTitle}</Ed>} note={<Ed id="copy.destinations.mapNote">{c.mapNote}</Ed>}>
             <p className="max-w-sm text-earth"><Ed id="copy.destinations.mapCaption">{c.mapCaption}</Ed></p>
           </SectionHead>
@@ -160,7 +139,28 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         </section>
       )}
 
-      <section data-space="places.list" data-section="All places" className="mx-auto grid max-w-[1440px] gap-16 px-5 pb-20 pt-16 md:px-12 md:pb-24 md:pt-24 lg:px-[120px]">
+      <section data-space="places.list" data-section="All places" className="mx-auto grid max-w-[1440px] gap-16 px-5 md:px-12 lg:px-[120px]">
+        {all.length === 0 && (
+          <div className="mx-auto grid w-full max-w-lg justify-items-center rounded-[24px] bg-stone p-6 md:p-10 text-center">
+            {filtered ? (
+              <>
+                <p className="display text-3xl">No places match</p>
+                <p className="mt-2 text-earth">Try another region or country.</p>
+                <Link href="/destinations#places" className="btn btn-primary mt-8">
+                  Show every destination
+                </Link>
+              </>
+            ) : (
+              <>
+                <p className="display text-3xl">New places are on the way</p>
+                <p className="mt-2 text-earth">The map fills in as trips and stories go live. Meanwhile, see where the next group heads.</p>
+                <Link href="/trips" className="btn btn-primary mt-8">
+                  See upcoming trips
+                </Link>
+              </>
+            )}
+          </div>
+        )}
         {byRegion.map(([r, list]) => {
           const Sym = symbolFor[regionSymbol[r] ?? (list[0].symbol as SymbolName) ?? 'peak'] ?? Peak
           return (
@@ -189,7 +189,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         })}
       </section>
 
-      <RidgeBand data-space="places.band" data-section="Plan a trail" className="pb-20 pt-12 md:pb-24 md:pt-14">
+      <RidgeBand data-space="places.band" data-section="Plan a trail">
         <div className="reveal relative mx-auto max-w-3xl px-5 text-center md:px-12">
           <p className="hand -rotate-2 text-4xl text-violet-ink"><Ed id="copy.destinations.bandNote">{c.bandNote}</Ed></p>
           <h2 className="display mt-4 text-[2.2rem] leading-[1.08] text-olive md:text-5xl"><Ed id="copy.destinations.bandTitle">{c.bandTitle}</Ed></h2>

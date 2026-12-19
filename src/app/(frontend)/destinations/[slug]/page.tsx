@@ -97,7 +97,7 @@ export default async function DestinationPage({ params }: Props) {
       />
 
       {pin && (
-        <section data-space="place.map" data-section="Map" className="mx-auto max-w-[1440px] px-5 pt-[50px] md:px-12 lg:px-[120px]">
+        <section data-space="place.map" data-section="Map" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <SectionHead eyebrow="On the map" title={routes.length ? `The trails around ${dest.name}` : `Where ${dest.name} is`} />
           <PlacesMap
             className="reveal mt-10"
@@ -109,7 +109,7 @@ export default async function DestinationPage({ params }: Props) {
         </section>
       )}
 
-      <section id="trips" data-space="place.trips" data-section="Trips here" className="mx-auto max-w-[1440px] anchor-target px-5 pt-16 md:px-12 md:pt-24 lg:px-[120px]">
+      <section id="trips" data-space="place.trips" data-section="Trips here" className="mx-auto max-w-[1440px] anchor-target px-5 md:px-12 lg:px-[120px]">
         <SectionHead eyebrow="Trek it together" title={`Trips in ${dest.name}`} />
         {trips.length ? (
           <div className="mt-10 grid gap-5">
@@ -118,7 +118,7 @@ export default async function DestinationPage({ params }: Props) {
             ))}
           </div>
         ) : (
-          <div className="reveal mt-10 grid gap-6 rounded-[24px] bg-stone p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10">
+          <div className="reveal mt-10 grid gap-6 rounded-[24px] bg-stone p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10">
             <Tent className="h-14 w-auto text-moss" />
             <div>
               <p className="display text-2xl">No trips here yet</p>
@@ -129,7 +129,7 @@ export default async function DestinationPage({ params }: Props) {
         )}
       </section>
 
-      <section id="stories" data-space="place.stories" data-section="Stories here" className="mx-auto max-w-[1440px] anchor-target px-5 pb-20 pt-16 md:px-12 md:pb-24 md:pt-24 lg:px-[120px]">
+      <section id="stories" data-space="place.stories" data-section="Stories here" className="mx-auto max-w-[1440px] anchor-target px-5 md:px-12 lg:px-[120px]">
         <SectionHead eyebrow="The journal" title={`Stories from ${dest.name}`}>
           <Link href={`/journal${dest.region ? `?region=${encodeURIComponent(dest.region)}` : ''}`} className="btn btn-ghost self-start md:self-auto">
             More from {dest.region ? fromRegion(dest.region) : 'the journal'}
@@ -148,11 +148,11 @@ export default async function DestinationPage({ params }: Props) {
       </section>
 
       {others.docs.length > 0 && (
-        <RidgeBand data-space="place.more" data-section="Other places" className="pb-16 pt-10 md:pb-20 md:pt-12">
+        <RidgeBand data-space="place.more" data-section="Other places">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <div className="reveal">
               <p className="hand -rotate-2 text-4xl text-violet-ink">keep walking</p>
-              <h2 className="display mt-3 text-[2.1rem] leading-[1.08] text-olive md:text-[2.6rem]">Other places on the trail</h2>
+              <h2 className="display mt-4 text-[2.1rem] leading-[1.08] text-olive md:text-[2.6rem]">Other places on the trail</h2>
             </div>
           </div>
           <div className="mt-8">

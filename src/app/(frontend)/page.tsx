@@ -128,7 +128,7 @@ export default async function HomePage() {
 
       {/* 2 · Next departures -------------------------------------------- */}
       {trips.docs.length > 0 && (
-        <section data-space="home.trips" data-section="Upcoming trips" className="mx-auto max-w-[1440px] px-5 pb-20 pt-[50px] md:px-12 md:pb-28 lg:px-[120px]">
+        <section data-space="home.trips" data-section="Upcoming trips" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <SectionHead eyebrow={<Ed id="copy.home.tripsEyebrow">{c.tripsEyebrow}</Ed>} title={<Ed id="copy.home.tripsTitle">{c.tripsTitle}</Ed>} note={<Ed id="copy.home.tripsNote">{c.tripsNote}</Ed>}>
             <Link href="/trips" className="btn btn-ghost group self-start md:self-auto">
               <Ed id="copy.home.tripsButton">{c.tripsButton}</Ed> <Arrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -144,7 +144,7 @@ export default async function HomePage() {
 
       {/* 3 · Stories rail -------------------------------------------------- */}
       {posts.docs.length > 0 && (
-        <section data-space="home.stories" data-section="Journal stories" className="pb-16 md:pb-20">
+        <section data-space="home.stories" data-section="Journal stories">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <SectionHead eyebrow={<Ed id="copy.home.storiesEyebrow">{c.storiesEyebrow}</Ed>} title={<Ed id="copy.home.storiesTitle">{c.storiesTitle}</Ed>}>
               <p className="max-w-sm text-earth">
@@ -164,7 +164,7 @@ export default async function HomePage() {
 
       {/* 4 · Handwritten editorial pause --------------------------------- */}
       {s.manifesto && (
-        <section data-space="home.why" data-section="Why I walk" className="manifesto relative isolate mt-12 bg-sage pb-20 pt-12 md:mt-[90px] md:pb-24 md:pt-14">
+        <section data-space="home.why" data-section="Why I walk" className="manifesto relative isolate mt-12 bg-sage md:mt-[90px]">
           {/* Ridge line: the section rises out of the page like a mountain range. */}
           <svg
             viewBox="0 0 1440 90"
@@ -201,7 +201,7 @@ export default async function HomePage() {
 
       {/* 5 · Destinations ------------------------------------------------ */}
       {destinations.docs.length > 0 && (
-        <section data-space="home.places" data-section="Places" className="pb-20 pt-16 md:pb-24 md:pt-24">
+        <section data-space="home.places" data-section="Places">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <SectionHead eyebrow={<Ed id="copy.home.placesEyebrow">{c.placesEyebrow}</Ed>} title={<Ed id="copy.home.placesTitle">{c.placesTitle}</Ed>} />
           </div>
@@ -216,7 +216,7 @@ export default async function HomePage() {
       )}
 
       {/* 6 · Meet the author + proof ------------------------------------- */}
-      <section data-space="home.about" data-section="About me" className="mx-auto max-w-[1440px] px-5 pb-20 md:px-12 md:pb-28 lg:px-[120px]">
+      <section data-space="home.about" data-section="About me" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           <div className="reveal reveal-left max-w-xl">
             <p className="eyebrow text-ember-ink">Hi, I’m {s.authorName}</p>
@@ -224,7 +224,7 @@ export default async function HomePage() {
               <Ed id="copy.home.authorHeadline">{c.authorHeadline}</Ed> <span className="text-moss"><Ed id="copy.home.authorAccent">{c.authorAccent}</Ed></span>
             </h2>
             {s.aboutShort && (
-              <p className="mt-6 text-lg text-earth">
+              <p className="mt-4 text-lg text-earth">
                 <Ed id="settings.aboutShort">{s.aboutShort}</Ed>
               </p>
             )}

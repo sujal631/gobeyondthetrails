@@ -72,7 +72,7 @@ export function PageHero({
             </p>
           )}
           {actions && (
-            <div className="mt-7 flex flex-wrap gap-3" style={{ '--i': 4 } as React.CSSProperties}>
+            <div className="mt-8 flex flex-wrap gap-3" style={{ '--i': 4 } as React.CSSProperties}>
               {actions}
             </div>
           )}

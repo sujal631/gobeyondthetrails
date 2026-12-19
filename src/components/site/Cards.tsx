@@ -227,7 +227,7 @@ export function SectionHead({
       <div className="max-w-2xl">
         {eyebrow && <p className="eyebrow text-ember-ink">{eyebrow}</p>}
         <h2 className="display mt-3 text-[2.1rem] leading-[1.08] md:text-[2.6rem]">{title}</h2>
-        {note && <p className="hand mt-2 -rotate-2 text-[1.7rem] text-violet-ink">{note}</p>}
+        {note && <p className="hand mt-3 -rotate-2 text-[1.7rem] text-violet-ink">{note}</p>}
       </div>
       {children}
     </div>

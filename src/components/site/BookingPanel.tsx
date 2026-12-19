@@ -43,7 +43,7 @@ export function BookingPanel({ trip, stripeReady }: { trip: BookingTrip; stripeR
         : 'Join the waitlist'
 
   return (
-    <div id="book" className="anchor-target flex w-full flex-col rounded-[24px] border-[1.5px] border-edge bg-card p-6 shadow-[0_10px_30px_rgb(64_72_35/0.08)] md:p-7">
+    <div id="book" className="anchor-target flex w-full flex-col rounded-[24px] border-[1.5px] border-edge bg-card p-6 shadow-[0_10px_30px_rgb(64_72_35/0.08)] md:p-8">
       <div className="flex items-baseline justify-between gap-3">
         <p>
           <span className="display text-4xl">{fmt(trip.price, trip.currency)}</span>
@@ -166,7 +166,7 @@ export function BookingPanel({ trip, stripeReady }: { trip: BookingTrip; stripeR
 /** Thumb-zone bar on phones: price + jump to the booking panel. */
 export function MobileBookingBar({ price, label }: { price: string; label: string }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-edge bg-paper/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 backdrop-blur lg:hidden">
+    <div className="book-bar fixed inset-x-0 bottom-0 z-40 border-t border-edge bg-paper/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 backdrop-blur lg:hidden">
       <div className="flex items-center justify-between gap-4">
         <p>
           <span className="display text-2xl">{price}</span>

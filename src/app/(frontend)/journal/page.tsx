@@ -133,13 +133,13 @@ export default async function JournalPage({ searchParams }: { searchParams: SP }
         summary={`${res.totalDocs} ${res.totalDocs === 1 ? 'story' : 'stories'}`}
       />
 
-      <section id="stories" data-space="journal.stories" data-section="Stories" className="mx-auto max-w-[1440px] anchor-target px-5 pb-20 pt-[50px] md:px-12 md:pb-24 lg:px-[120px]">
+      <section id="stories" data-space="journal.stories" data-section="Stories" className="mx-auto max-w-[1440px] anchor-target px-5 md:px-12 lg:px-[120px]">
         {res.totalDocs === 0 ? (
-          <div className="reveal mx-auto grid max-w-lg justify-items-center rounded-[24px] bg-stone px-8 py-14 text-center">
+          <div className="reveal mx-auto grid max-w-lg justify-items-center rounded-[24px] bg-stone p-6 md:p-10 text-center">
             <Tent className="h-16 w-auto text-moss" />
             <p className="display mt-6 text-3xl">Nothing on this trail yet</p>
             <p className="mt-2 text-earth">Try another filter, or check back after the next trek.</p>
-            <Link href="/journal" className="btn btn-primary mt-7">
+            <Link href="/journal" className="btn btn-primary mt-8">
               Show every story
             </Link>
           </div>
@@ -160,7 +160,7 @@ export default async function JournalPage({ searchParams }: { searchParams: SP }
               {(rest.filter(Boolean).length + (feature ? 2 : 0)) % 3 === 2 && (
                 <Link
                   href="/work-with-me#contact"
-                  className="reveal group hidden flex-col justify-between rounded-[24px] border-[1.5px] border-dashed border-rule p-8 transition-colors hover:border-moss hover:bg-card lg:flex"
+                  className="reveal group hidden flex-col justify-between rounded-[24px] border-[1.5px] border-dashed border-rule p-6 transition-colors md:p-8 hover:border-moss hover:bg-card lg:flex"
                   style={{ '--i': 2 } as React.CSSProperties}
                 >
                   <Tent className="h-14 w-auto self-start text-moss" />
@@ -201,7 +201,7 @@ export default async function JournalPage({ searchParams }: { searchParams: SP }
       </section>
 
       {!filtered && page === 1 && destinations.docs.length > 0 && (
-        <section data-space="journal.places" data-section="Places" className="pb-20 md:pb-24">
+        <section data-space="journal.places" data-section="Places">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <SectionHead eyebrow={<Ed id="copy.journal.placesEyebrow">{c.placesEyebrow}</Ed>} title={<Ed id="copy.journal.placesTitle">{c.placesTitle}</Ed>} />
           </div>

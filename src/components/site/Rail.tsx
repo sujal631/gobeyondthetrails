@@ -61,7 +61,9 @@ function FootTrail({ width, prints }: { width: number; prints: Print[] }) {
 export function Rail({ children, label }: { children: React.ReactNode; label: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const trailRef = useRef<HTMLDivElement>(null)
-  const [ends, setEnds] = useState({ start: true, end: false, scrollable: false })
+  // One card never scrolls, so its trail is never drawn (no empty band under the row).
+  // With more, start by assuming it scrolls; the first measurement settles it.
+  const [ends, setEnds] = useState({ start: true, end: false, scrollable: Children.count(children) > 1 })
   const [trailW, setTrailW] = useState(0)
   const [prints, setPrints] = useState<Print[]>([])
   const lastAt = useRef<number | null>(null)
@@ -287,7 +289,7 @@ export function Rail({ children, label }: { children: React.ReactNode; label: st
       </div>
 
       {/* The trail is the control: click to glide there, drag the hiker to scrub, arrows to step. */}
-      <div className={`gutter-x mt-3 ${ends.scrollable ? '' : 'invisible'}`}>
+      <div className={`gutter-x mt-3 ${ends.scrollable ? '' : 'hidden'}`}>
         <div
           ref={trailRef}
           role="slider"

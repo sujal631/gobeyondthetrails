@@ -114,7 +114,7 @@ export default async function TripPage({ params, searchParams }: Props) {
   )
 
   return (
-    <div className="pb-24 lg:pb-0">
+    <div>
       <Arranged layout={s.layout} page="trip">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {sp.cancelled === '1' && (
@@ -160,7 +160,7 @@ export default async function TripPage({ params, searchParams }: Props) {
 
       <FilterBar groups={[{ label: 'On this page', items: sections.map((x) => ({ ...x, active: false })) }]} summary={`${price} · ${dateRange(trip.startDate, trip.endDate)}`} />
 
-      <div id="overview" data-space="trip.overview" data-section="Overview and booking" className="anchor-target mx-auto max-w-[1440px] px-5 pb-14 pt-[50px] md:px-12 md:pb-20 lg:px-[120px]">
+      <div id="overview" data-space="trip.overview" data-section="Overview and booking" className="anchor-target mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
         {/* The summary is already in the hero; only the long description goes here. */}
         {trip.description && <Prose data={trip.description} className="prose-journal mb-14 max-w-[760px]" />}
 
@@ -171,7 +171,7 @@ export default async function TripPage({ params, searchParams }: Props) {
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {trip.highlights!.map((h) => (
-                <li key={h.id} className="flex gap-3 rounded-[18px] bg-stone p-5">
+                <li key={h.id} className="flex gap-3 rounded-[18px] bg-stone p-5 md:p-6">
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-moss text-paper">
                     <Check className="h-4 w-4" aria-hidden />
                   </span>
@@ -219,7 +219,7 @@ export default async function TripPage({ params, searchParams }: Props) {
                   </div>
                 ))}
               </dl>
-              <div className="mt-auto flex items-start gap-4 rounded-[18px] bg-stone p-5 pt-5">
+              <div className="mt-auto flex items-start gap-4 rounded-[18px] bg-stone p-5 md:p-6">
                 <Tent className="mt-1 h-8 w-auto shrink-0 text-moss" />
                 <p className="text-earth">
                   <strong className="font-semibold text-ink">The day-by-day plan is being finalised.</strong> Join the waitlist or
@@ -252,7 +252,7 @@ export default async function TripPage({ params, searchParams }: Props) {
         </div>
       </div>
 
-      <section id="itinerary" data-space="trip.itinerary" data-section="Day by day" className="anchor-target bg-stone/60 py-16 md:py-24">
+      <section id="itinerary" data-space="trip.itinerary" data-section="Day by day" className="anchor-target bg-stone/60">
         <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <SectionHead eyebrow={<Ed id="copy.trip.itineraryEyebrow">{c.itineraryEyebrow}</Ed>} title={<Ed id="copy.trip.itineraryTitle">{c.itineraryTitle}</Ed>} />
           {days.length > 0 ? (
@@ -260,7 +260,7 @@ export default async function TripPage({ params, searchParams }: Props) {
               <Itinerary days={toItinerary(days)} />
             </div>
           ) : (
-            <div className="mt-10 grid gap-6 rounded-[24px] bg-card p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10">
+            <div className="grid gap-6 rounded-[24px] bg-card p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10">
               <Peak className="h-14 w-auto text-moss" />
               <div>
                 <p className="display text-2xl">The route is being walked and written up</p>
@@ -275,11 +275,11 @@ export default async function TripPage({ params, searchParams }: Props) {
       </section>
 
       {hasIncluded && (
-        <section id="included" data-space="trip.included" data-section="What is included" className="anchor-target mx-auto max-w-[1440px] px-5 py-16 md:px-12 md:py-24 lg:px-[120px]">
+        <section id="included" data-space="trip.included" data-section="What is included" className="anchor-target mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center">
             <div className="grid gap-5 sm:grid-cols-2">
               {(trip.included?.length ?? 0) > 0 && (
-                <div className="reveal rounded-[24px] bg-sage p-7">
+                <div className="reveal rounded-[24px] bg-sage p-6 md:p-8">
                   <h2 className="display text-2xl text-olive"><Ed id="copy.trip.includedTitle">{c.includedTitle}</Ed></h2>
                   <ul className="mt-5 grid gap-3 text-olive">
                     {trip.included!.map((x) => (
@@ -291,7 +291,7 @@ export default async function TripPage({ params, searchParams }: Props) {
                 </div>
               )}
               {(trip.excluded?.length ?? 0) > 0 && (
-                <div className="reveal rounded-[24px] border-[1.5px] border-edge p-7" style={{ '--i': 1 } as React.CSSProperties}>
+                <div className="reveal rounded-[24px] border-[1.5px] border-edge p-6 md:p-8" style={{ '--i': 1 } as React.CSSProperties}>
                   <h2 className="display text-2xl"><Ed id="copy.trip.excludedTitle">{c.excludedTitle}</Ed></h2>
                   <ul className="mt-5 grid gap-3 text-earth">
                     {trip.excluded!.map((x) => (
@@ -320,11 +320,11 @@ export default async function TripPage({ params, searchParams }: Props) {
         </section>
       )}
 
-      <RidgeBand data-space="trip.steps" data-section="How booking works" className="pb-20 pt-12 md:pb-24 md:pt-14">
+      <RidgeBand data-space="trip.steps" data-section="How booking works">
         <div className="relative mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <div className="reveal mx-auto max-w-2xl text-center">
             <p className="hand -rotate-2 text-4xl text-violet-ink"><Ed id="copy.trips.stepsNote">{copy.trips.stepsNote}</Ed></p>
-            <h2 className="display mt-3 text-[2.2rem] leading-[1.08] text-olive md:text-5xl"><Ed id="copy.trips.stepsTitle">{copy.trips.stepsTitle}</Ed></h2>
+            <h2 className="display mt-4 text-[2.2rem] leading-[1.08] text-olive md:text-5xl"><Ed id="copy.trips.stepsTitle">{copy.trips.stepsTitle}</Ed></h2>
           </div>
           <div className="mt-14">
             <BookingSteps steps={steps} />
@@ -333,7 +333,7 @@ export default async function TripPage({ params, searchParams }: Props) {
       </RidgeBand>
 
       {hasFaq && (
-        <section id="faq" data-space="trip.faq" data-section="Questions" className={`anchor-target mx-auto max-w-[1440px] px-5 pt-16 md:px-12 md:pt-24 lg:px-[120px] ${others.length ? '' : 'pb-20 md:pb-24'}`}>
+        <section id="faq" data-space="trip.faq" data-section="Questions" className="anchor-target mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="lg:sticky lg:top-36 lg:self-start">
               <SectionHead eyebrow="FAQ" title={<Ed id="copy.trip.faqTitle">{c.faqTitle}</Ed>} />
@@ -344,7 +344,7 @@ export default async function TripPage({ params, searchParams }: Props) {
             </div>
             <div className="grid gap-3">
               {(trip.faq ?? []).map((f) => (
-                <details key={f.id} className="group rounded-[18px] border-[1.5px] border-edge bg-card p-5 transition-shadow open:shadow-[0_8px_24px_rgb(64_72_35/0.08)]">
+                <details key={f.id} className="group rounded-[18px] border-[1.5px] border-edge bg-card p-5 transition-shadow md:p-6 open:shadow-[0_8px_24px_rgb(64_72_35/0.08)]">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                     {f.question}
                     <ChevronDown className="h-5 w-5 shrink-0 text-moss transition-transform duration-300 group-open:rotate-180" aria-hidden />
@@ -353,7 +353,7 @@ export default async function TripPage({ params, searchParams }: Props) {
                 </details>
               ))}
               {trip.cancellationPolicy && (
-                <details className="group rounded-[18px] border-[1.5px] border-edge bg-card p-5 transition-shadow open:shadow-[0_8px_24px_rgb(64_72_35/0.08)]">
+                <details className="group rounded-[18px] border-[1.5px] border-edge bg-card p-5 transition-shadow md:p-6 open:shadow-[0_8px_24px_rgb(64_72_35/0.08)]">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                     Cancellation policy
                     <ChevronDown className="h-5 w-5 shrink-0 text-moss transition-transform duration-300 group-open:rotate-180" aria-hidden />
@@ -367,7 +367,7 @@ export default async function TripPage({ params, searchParams }: Props) {
       )}
 
       {others.length > 0 && (
-        <section data-space="trip.more" data-section="More departures" className="py-20 md:py-24">
+        <section data-space="trip.more" data-section="More departures">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <SectionHead eyebrow="Keep exploring" title={<Ed id="copy.trip.moreTitle">{c.moreTitle}</Ed>}>
               <Link href="/trips" className="btn btn-ghost self-start md:self-auto">

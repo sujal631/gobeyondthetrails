@@ -112,8 +112,8 @@ export default async function PostPage({ params, searchParams }: Props) {
 
       {/* At-a-glance trek data */}
       {days.length > 0 && (
-        <section className="border-b border-edge bg-stone/60" aria-label="Trek data">
-          <div className="mx-auto grid max-w-[1440px] gap-8 px-5 pb-10 pt-[50px] md:px-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-[120px]">
+        <section data-space="story.data" data-section="Trek data" className="border-b border-edge bg-stone/60" aria-label="Trek data">
+          <div className="mx-auto grid max-w-[1440px] gap-8 px-5 md:px-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-[120px]">
             <dl className="grid grid-cols-3 gap-6 sm:gap-10">
               {[
                 ['Days', String(days.length)],
@@ -135,7 +135,7 @@ export default async function PostPage({ params, searchParams }: Props) {
       )}
 
       {/* Body */}
-      <div data-space="story.body" data-section="Story text" className={`mx-auto max-w-[1440px] px-5 pb-14 md:px-12 md:pb-20 lg:px-[120px] ${days.length > 0 ? 'pt-14 md:pt-20' : 'pt-[50px]'}`}>
+      <div data-space="story.body" data-section="Story text" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
         <div className="mx-auto max-w-[680px]">
           {post.excerpt && <p className="display text-[1.45rem] leading-[1.4] text-earth"><span data-edit={`doc.posts.${post.id}.excerpt`}>{post.excerpt}</span></p>}
           {post.content && <RichText data={post.content} className="prose-journal mt-10" />}
@@ -144,7 +144,7 @@ export default async function PostPage({ params, searchParams }: Props) {
 
       {/* Day by day with sticky map */}
       {days.length > 0 && (
-        <section data-space="story.days" data-section="Day by day" className="bg-stone/60 py-16 md:py-24" aria-labelledby="days-title">
+        <section data-space="story.days" data-section="Day by day" className="bg-stone/60" aria-labelledby="days-title">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <p className="eyebrow text-ember-ink">Day by day</p>
             <h2 id="days-title" className="display mt-3 text-[2.2rem] md:text-[2.6rem]">
@@ -159,7 +159,7 @@ export default async function PostPage({ params, searchParams }: Props) {
 
       {/* Gallery */}
       {gallery.length > 1 && (
-        <section data-space="story.gallery" data-section="Gallery" className="mx-auto max-w-[1440px] px-5 py-16 md:px-12 md:py-24 lg:px-[120px]" aria-label="Photo gallery">
+        <section data-space="story.gallery" data-section="Gallery" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]" aria-label="Photo gallery">
           <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
             {gallery.map((m, i) => (
               <figure key={`${m!.id}-${i}`} className="mb-4 break-inside-avoid">
@@ -183,7 +183,7 @@ export default async function PostPage({ params, searchParams }: Props) {
             <div className="relative min-h-[240px]">
               <Img media={trip.heroImage} sizes="(min-width: 768px) 45vw, 100vw" />
             </div>
-            <div className="p-8 md:p-12">
+            <div className="p-6 md:p-10">
               <p className="hand -rotate-2 text-3xl text-violet-ink">walk it with me</p>
               <h2 className="display mt-3 text-3xl leading-tight md:text-4xl">{trip.title}</h2>
               <p className="mt-3 flex items-center gap-2 text-earth">
@@ -199,13 +199,13 @@ export default async function PostPage({ params, searchParams }: Props) {
       )}
 
       {/* Nudge to the footer sign-up + more */}
-      <section className="mx-auto max-w-[1440px] px-5 pb-10 md:px-12 lg:px-[120px]">
-        <div className="flex flex-col gap-6 rounded-[24px] bg-sage p-8 md:flex-row md:items-center md:justify-between md:p-12">
+      <section data-space="story.signup" data-section="Sign-up nudge" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
+        <div className="flex flex-col gap-6 rounded-[24px] bg-sage p-6 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="flex items-start gap-4">
             <Sun className="h-12 w-12 shrink-0 text-ember" />
             <div>
               <h2 className="display text-2xl md:text-3xl"><Ed id="copy.journal.storyNudgeTitle">{copy.journal.storyNudgeTitle}</Ed></h2>
-              <p className="mt-1 text-olive"><Ed id="copy.journal.storyNudgeBody">{copy.journal.storyNudgeBody}</Ed></p>
+              <p className="mt-3 text-olive"><Ed id="copy.journal.storyNudgeBody">{copy.journal.storyNudgeBody}</Ed></p>
             </div>
           </div>
           {/* One sign-up form on the site (footer); this glides there. */}
@@ -214,7 +214,7 @@ export default async function PostPage({ params, searchParams }: Props) {
       </section>
 
       {more.docs.length > 0 && (
-        <section data-space="story.more" data-section="Keep reading" className="py-16 md:py-24">
+        <section data-space="story.more" data-section="Keep reading">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <h2 className="display text-[2.2rem]">Keep reading</h2>
           </div>

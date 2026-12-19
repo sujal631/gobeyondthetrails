@@ -210,6 +210,14 @@ html[data-theme='dark']
     font-weight: 500;
     line-height: 1;
   }
+  /* Notes are tilted. Sized to their own words, they tilt about the text; as a
+     full-width block, a 2° tilt drops the left end ~20px into the next line. */
+  p.hand:not(.absolute) {
+    width: fit-content;
+  }
+  .text-center p.hand:not(.absolute) {
+    margin-inline: auto;
+  }
 
   /* Buttons: soft rectangles, never capsules. */
   .btn {
@@ -745,6 +753,61 @@ html[data-theme='dark']
 }
 
 /* Leaflet map container polish */
+/* ------------------------------------------------------------------
+   Section rhythm: one scale for every page.
+   - Each section ([data-space]) gets the same space above and below, so content
+     to content is always 2 × --sec (120px desktop, 80px phones), whatever the
+     background. A ridge edge belongs to its band and sits outside this space.
+   - The first section under a hero sits 50px below it, on every screen.
+   - The gap between a section heading and what it introduces is --sec-head.
+   Unlayered on purpose: it outranks stray utilities. Spacing saved in the
+   Studio (#site-spacing, !important) still wins.
+   ------------------------------------------------------------------ */
+:root {
+  --sec: 40px;
+  --sec-head: 32px;
+  --sec-first: 50px;
+}
+@media (min-width: 768px) {
+  :root {
+    --sec: 60px;
+    --sec-head: 50px;
+  }
+}
+[data-space]:not(.hero-stage):not(.signoff) {
+  padding-top: var(--sec);
+  padding-bottom: var(--sec);
+}
+.hero-stage ~ [data-space]:not(.hero-stage ~ [data-space] ~ [data-space]):not(.signoff) {
+  padding-top: var(--sec-first);
+}
+[data-space] :is(.section-head + *, :has(> .section-head) + *) {
+  margin-top: var(--sec-head);
+}
+
+/* The footer's ridge is drawn above it; give it its own room (like a RidgeBand's
+   margin) so it never covers the last section. After the dark sign-off photo the
+   ridge sits on the photo instead, dark on dark. */
+.site-footer {
+  margin-top: 48px;
+}
+@media (min-width: 768px) {
+  .site-footer {
+    margin-top: 80px;
+  }
+}
+main:has(.signoff) + .site-footer {
+  margin-top: 0;
+}
+
+/* The phone booking bar is fixed to the bottom: room for it goes under the
+   footer, not between the last section and the footer. */
+@media (max-width: 1023.98px) {
+  body:has(.book-bar) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
 /* Leaflet panes use z-index up to 1000; without a stacking context of its own the
    map floats above the sticky filter bar (z-30) and the header. Isolate it. */
 .leaflet-container {

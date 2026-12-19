@@ -52,9 +52,16 @@ Security detail lives in [`../SECURITY.md`](../SECURITY.md).
 - **Content grid:** max width 1440px, gutters 20 / 48 / 120px (mobile / md / lg).
   - Full-bleed rows (rails) must use `.gutter-x` so their first and last cards line up with headings at every width, including above 1440px.
   - The header uses the same 120px gutter from `xl` up.
-- **Section rhythm:** about 112px of empty space between sections on desktop, about 80px on phones (measured content to content).
-  - A colour change (hero → paper, paper → sage band) may carry a little more.
+- **Section rhythm (one rule, in `styles.css` → "Section rhythm"):** every `[data-space]` section gets `--sec` above and below: **60px desktop, 40px phones**, so content to content is **120 / 80px** whatever the background.
+  - **Never put `pt-*`, `pb-*` or `py-*` on a `[data-space]` section.** The rule sets it; Studio spacing (`#site-spacing`, `!important`) overrides it per section.
+  - The first section under a hero gets `--sec-first` (50px) automatically (CSS sibling selector, so it still works after sections are reordered).
+  - Heading to content: `--sec-head` (**50px desktop, 32px phones**) on whatever follows a `.section-head`.
+  - Colour edges: a ridge (RidgeBand, footer) sits in its own margin outside the rhythm: 60px → ridge → 60px. The footer has `.site-footer` margin for its ridge (none after the home sign-off photo).
+  - New section types: add `data-space="page.name"` and the rhythm applies. A band without `data-space` breaks the rhythm.
   - Don't stack padding plus margin plus inner padding. Measure with a script, not by eye.
+- **Card padding: three tiers only.** Tile (FAQ, itinerary day, highlight) `p-5 md:p-6`; card (services, booking panel, included lists, sign-up thanks) `p-6 md:p-8`; panel (newsletter, contact form, dates/private panels, empty states, CTA blocks) `p-6 md:p-10`. The departure row's photo inset (`p-3 md:p-4`) and polaroids are their own thing.
+- **Type gaps:** eyebrow → heading 12px (`mt-3`); section heading → paragraph 16px (`mt-4`); card heading → paragraph 12px (`mt-3`); text → buttons 32px (`mt-8`); handwritten note ↔ heading `mt-3`/`mt-4`. Tilted `p.hand` notes are `width: fit-content` so the tilt pivots on the words (a full-width tilted block drops ~20px into the next line).
+- **Rails:** with one card the trail scrubber isn't rendered (no empty band under the row).
 - **Card rows:** use `TripGrid` + `TripCard`. Cards are on a CSS **subgrid**, so title, facts and price line up across a row whatever the text length. Any new card type shown in a row should do the same.
 - **Mobile:**
   - Design at 375–390px first.
@@ -63,7 +70,7 @@ Security detail lives in [`../SECURITY.md`](../SECURITY.md).
   - Footer links sit in 2 columns.
   - The trip page's booking bar sits at the bottom (thumb zone).
 
-**Space below a hero is 50px, on every page and screen size** (`pt-[50px]` on the first section; below the sticky filter/section bar on pages that have one).
+**Space below a hero is 50px, on every page and screen size** (automatic via `--sec-first`; below the sticky filter/section bar on pages that have one).
 
 ### Page patterns (use these for every new index page)
 
@@ -442,3 +449,8 @@ It doesn't judge looks, so still screenshot new layouts.
   - Trip lengths say "1 day", not "1 days".
   - About collage: the tilted photo no longer runs into the next section (extra room under it on phones and desktop).
   - Studio: shadows and scrims tinted olive instead of black; `vh`/`dvh` → `svh`; slashed zeros; `html { overflow-x: clip }`; inline editors keep a visible `:focus-visible` ring; login scrims eased; reduced-motion turns off Studio motion.
+
+- **2026-12-19** (spacing system)
+  - Measured every page (desktop + phone): section gaps ranged 60–374px. Replaced ~15 ad-hoc padding combos with one rhythm (`--sec`, `--sec-head`, `--sec-first`); card padding on three tiers; type gaps unified.
+  - Fixed: footer ridge covering the last section, empty rail scrubber band, destinations empty state outside its section, phone booking-bar space moved under the footer, tilted notes colliding with headings, story trek-data and sign-up blocks joined the rhythm (`story.data`, `story.signup`).
+  - Spacing saved in the Studio still overrides per section; the live site's saved values (120px under some sections, 30px phone values on two home sections) now disagree with the system — reset them in Studio → Spacing to use the design spacing.

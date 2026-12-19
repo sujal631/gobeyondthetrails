@@ -62,7 +62,7 @@ export function InquiryForm({ defaultType = 'brand' }: { defaultType?: string })
   const [state, action, pending] = useActionState(sendInquiry, null)
   if (state?.ok)
     return (
-      <div className="rounded-[24px] bg-sage p-8">
+      <div className="rounded-[24px] bg-sage p-6 md:p-8">
         <p className="display text-2xl">Thank you!</p>
         <p className="mt-2 text-earth">{state.message}</p>
       </div>

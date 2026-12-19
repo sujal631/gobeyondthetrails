@@ -61,7 +61,7 @@ export default async function AboutPage() {
         }
       />
 
-      <section data-space="about.story" data-section="My story" className="mx-auto grid max-w-[1440px] gap-12 px-5 pb-16 pt-[50px] md:px-12 md:pb-24 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16 lg:px-[120px]">
+      <section data-space="about.story" data-section="My story" className="mx-auto grid max-w-[1440px] gap-12 px-5 md:px-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16 lg:px-[120px]">
         <aside className="lg:sticky lg:top-28 lg:self-start">
           {/* Portrait for phones (the hero polaroid shows on desktop). */}
           <figure className="relative mb-10 w-[220px] rotate-[-2deg] rounded-[18px] bg-white p-2.5 pb-12 shadow-[0_16px_40px_rgb(64_72_35/0.18)] lg:hidden">
@@ -109,7 +109,7 @@ export default async function AboutPage() {
       </section>
 
       {s.manifesto && (
-        <RidgeBand data-space="about.why" data-section="Why I walk" flags={s.prayerFlagsBands !== false} className="manifesto pb-20 pt-12 md:pb-24 md:pt-14">
+        <RidgeBand data-space="about.why" data-section="Why I walk" flags={s.prayerFlagsBands !== false} className="manifesto">
           <Leaf className="reveal reveal-left absolute left-[8%] top-10 hidden h-16 w-16 -rotate-12 text-violet-ink md:block" />
           <div className="relative mx-auto max-w-[760px] px-6 text-center">
             <p className="reveal hand -rotate-3 text-4xl text-violet-ink">why I walk</p>
@@ -119,7 +119,7 @@ export default async function AboutPage() {
       )}
 
       {dests.docs.length > 0 && (
-        <section data-space="about.places" data-section="Places" className="pt-20 md:pt-24">
+        <section data-space="about.places" data-section="Places">
           <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
             <SectionHead eyebrow={<Ed id="copy.about.placesEyebrow">{c.placesEyebrow}</Ed>} title={<Ed id="copy.about.placesTitle">{c.placesTitle}</Ed>} />
           </div>
@@ -133,9 +133,9 @@ export default async function AboutPage() {
         </section>
       )}
 
-      <section data-space="about.next" data-section="Trek and work with me" className="mx-auto max-w-[1440px] px-5 py-20 md:px-12 md:py-24 lg:px-[120px]">
+      <section data-space="about.next" data-section="Trek and work with me" className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
         <div className="grid gap-5 lg:grid-cols-2">
-          <Link href={next ? `/trips/${next.slug}` : '/trips'} className="reveal group relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-forest p-8 text-cream md:p-10">
+          <Link href={next ? `/trips/${next.slug}` : '/trips'} className="reveal group relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-forest p-6 text-cream md:p-10">
             <Peak className="absolute -bottom-6 -right-6 -z-10 h-48 w-auto text-cream/10 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-2" />
             <div>
               <p className="eyebrow text-sand">Trek with me</p>
@@ -148,7 +148,7 @@ export default async function AboutPage() {
               {next ? 'See this trip' : 'See trips'} <Arrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </p>
           </Link>
-          <Link href="/work-with-me" className="reveal group flex min-h-[260px] flex-col justify-between rounded-[24px] bg-stone p-8 md:p-10" style={{ '--i': 1 } as React.CSSProperties}>
+          <Link href="/work-with-me" className="reveal group flex min-h-[260px] flex-col justify-between rounded-[24px] bg-stone p-6 md:p-10" style={{ '--i': 1 } as React.CSSProperties}>
             <div>
               <p className="eyebrow text-ember-ink"><Ed id="copy.about.workEyebrow">{c.workEyebrow}</Ed></p>
               <h2 className="display mt-3 text-3xl md:text-4xl"><Ed id="copy.about.workTitle">{c.workTitle}</Ed></h2>
