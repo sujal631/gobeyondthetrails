@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Caveat, DM_Sans } from 'next/font/google'
+import { bricolage, caveat, dm } from '@/lib/fonts'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
 import { Suspense } from 'react'
@@ -11,15 +11,6 @@ import { socialLinks } from '@/components/site/Brand'
 import { spacingCss } from '@/lib/spacing'
 import { VisitPing } from '@/components/site/VisitPing'
 import './styles.css'
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-bricolage',
-  axes: ['wdth', 'opsz'],
-  display: 'swap',
-})
-const dm = DM_Sans({ subsets: ['latin'], variable: '--font-dm', display: 'swap' })
-const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', weight: ['500', '600'], display: 'swap' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()

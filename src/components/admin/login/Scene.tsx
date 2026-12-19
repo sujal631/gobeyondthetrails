@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { Bricolage_Grotesque, Caveat } from 'next/font/google'
+import { bricolage as display, caveat as hand } from '@/lib/fonts'
 import Link from 'next/link'
 import type { Payload, ServerProps } from 'payload'
 import { PrayerFlags } from '@/components/site/PrayerFlags'
@@ -7,9 +7,6 @@ import { desktopFrame, frameVars, phoneFrame } from '@/lib/framing'
 import { asMedia, mediaUrl } from '@/lib/format'
 import type { Media } from '@/payload-types'
 import { Greeting } from './Greeting'
-
-const display = Bricolage_Grotesque({ subsets: ['latin'], display: 'swap' })
-const hand = Caveat({ subsets: ['latin'], weight: '600', display: 'swap' })
 
 /** Seconds each photo is on screen. */
 const HOLD = 7

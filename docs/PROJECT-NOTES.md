@@ -480,3 +480,7 @@ It doesn't judge looks, so still screenshot new layouts.
   - Nav says "Journals" (site and Studio).
   - Phone menu current page: an ember stroke under the word (it no longer sits behind the letters).
   - Trip "What's included" is a trail permit: ticket (ticked items, count, "All of this from $price") and a stub ("Bring or budget for") torn along a perforation with notches (`.permit-tear`).
+
+- **2026-12-19** (console warnings)
+  - Fonts are declared once in `src/lib/fonts.ts` and shared by the site and the Studio sign-in page. The sign-in page had its own Bricolage (no width axis) and Caveat (one weight) declarations, which produced two extra font files that every public page preloaded and never used ("preloaded but not used" warning). **Never call `next/font` anywhere else.**
+  - `Permissions-Policy` no longer names `browsing-topics` (Chrome retired the Topics API and logs an error for unknown features).

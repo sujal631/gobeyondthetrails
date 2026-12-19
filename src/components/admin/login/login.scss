@@ -149,6 +149,7 @@ html[data-theme='dark'] .gb-star {
   opacity: 0.8;
 }
 .gb-greet {
+  font-weight: 600;
   min-height: 1.4em;
   margin: 0 0 18px;
   text-align: center;
@@ -217,6 +218,7 @@ html[data-theme='dark'] .gb-star {
 }
 /* Which of your places this is. */
 .gb-where {
+  font-weight: 600;
   position: absolute;
   z-index: 2;
   right: 22px;
