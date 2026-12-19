@@ -1,7 +1,5 @@
 'use client'
 
-import { useEffect } from 'react'
-
 const current = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light')
 
 function apply(theme: 'light' | 'dark') {
@@ -13,16 +11,6 @@ function apply(theme: 'light' | 'dark') {
 
 /** Sun / moon button. Both icons render on the server; CSS shows the right one, so there is no mismatch. */
 export function ThemeToggle({ className = '' }: { className?: string }) {
-  useEffect(() => {
-    // Follow the device setting live until the visitor picks one themselves.
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => {
-      if (!localStorage.getItem('theme')) apply(mq.matches ? 'dark' : 'light')
-    }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-
   const toggle = () => {
     const next = current() === 'dark' ? 'light' : 'dark'
     apply(next)

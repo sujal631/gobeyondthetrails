@@ -18,7 +18,7 @@ const plainText = (node: unknown): string => {
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
-  labels: { singular: 'Story', plural: 'Journal' },
+  labels: { singular: 'Story', plural: 'Journals' },
   admin: {
     useAsTitle: 'title',
     components: { views: { list: { Component: '@/components/admin/board/boards#PostsBoard' } } },

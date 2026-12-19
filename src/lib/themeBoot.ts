@@ -1,2 +1,2 @@
-/** Runs before first paint (first thing in <body>): saved choice, else the device setting. No flash. */
-export const themeBootScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`
+/** Runs before first paint (first thing in <body>): the visitor's saved choice, else dark (the site's default). No flash. */
+export const themeBootScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})()`

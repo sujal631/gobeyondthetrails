@@ -21,8 +21,8 @@ Security detail lives in [`../SECURITY.md`](../SECURITY.md).
 
 | Role | Token | Hex | Rule |
 |---|---|---|---|
-| Page | paper | #f5f3ec | 60% of every screen |
-| Quiet panel | stone | #ede9de | cards, newsletter box. Too close to paper to separate a *section* |
+| Page | paper | #f0eadc | 60% of every screen (warm map paper, never plain white) |
+| Quiet panel | stone | #e7e0ce | cards, newsletter box. Too close to paper to separate a *section* |
 | Section band | sage | #d8dab3 | full-width colour sections (e.g. "why I walk"). Use olive text |
 | Actions | moss / moss-deep | #4f6814 / #3f5410 | primary buttons, walked footprints, active states |
 | Headings on light | ink | #1c1a18 | |
@@ -40,7 +40,7 @@ Security detail lives in [`../SECURITY.md`](../SECURITY.md).
 - **Radii:** buttons 16px, cards 24px, tiles 12px. Never capsule-shaped buttons.
 - **Light and dark mode:** the same tokens get night values under `html[data-theme='dark']` in `styles.css`.
   - Constant across themes: `forest` (dark panels, formerly bg-olive), `night`, `cream`, `sand`, `ember` and the pastel badge tints.
-  - Use `bg-card` (white in light mode), never `bg-white`, for surfaces that should darken. `bg-white` is only for polaroid frames.
+  - Use `bg-card` (#f9f6ee in light mode, never pure white), never `bg-white`, for surfaces that should darken. `bg-white` is only for polaroid frames.
   - **Light islands:** badges, cream panels, `.btn-light`, `.btn-sand`, polaroids and anything with `.tokens-light` (the footer) keep light text tokens, so nothing turns light-on-light. A new always-light surface needs `.tokens-light` or one of those background classes.
   - Text that must stay dark on a fixed light surface uses a literal colour (`text-[#1c1a18]`).
   - Maps invert their tiles in dark mode; elevation charts use token colours.
@@ -471,3 +471,12 @@ It doesn't judge looks, so still screenshot new layouts.
   - Phone menu (site): stays mounted (`.menu-sheet`, `inert` when shut). Opens: sheet turns solid fast (160ms) and settles down; links rise one by one while their rules draw left to right; "where to next?" and the button arrive last. Closes in ~200ms, all at once. The current page has a highlighter mark that runs past the word (`.menu-here`). The menu button's three lines fold into an ✕ (`.burger`). Measured 60fps open and close; reduced motion: instant.
   - Studio phone menu: same language: a short drift and fade instead of a full-width slide, groups rise in turn (`st-menu-rise`), quick close; tapping a link plays the same exit (`NavHome.tsx`).
   - Spotlight cards: the status badge sits beside the tag from `sm` up and under the facts on phones, so it never wraps. Badge wording: "Only 3 left" / "Last spot".
+
+- **2026-12-19** (owner review 3)
+  - **Dark is the default theme** (saved choice wins; the device setting no longer decides). `<html data-theme="dark">` is rendered on the server, so even without JavaScript it's dark.
+  - Light theme warmed: paper #f0eadc, stone #e7e0ce, card #f9f6ee (was pure white), edge #dcd4c1, rule #cdc5b2; ember-ink darkened to #a3400a so eyebrows stay ≥4.5:1 on every surface (checked: paper 5.3, stone 4.8, card 5.9).
+  - Logo lockup: the mountain's base sits on the name's baseline (`items-baseline` + a 4.6% drop for the drawing's inset); the lockup is centred in the header with the menu links (the inline link used to ride 4px high).
+  - "Edit this page" (owner only) is an icon in the desktop header and a row in the phone menu, never floating over the page.
+  - Nav says "Journals" (site and Studio).
+  - Phone menu current page: an ember stroke under the word (it no longer sits behind the letters).
+  - Trip "What's included" is a trail permit: ticket (ticked items, count, "All of this from $price") and a stub ("Bring or budget for") torn along a perforation with notches (`.permit-tear`).

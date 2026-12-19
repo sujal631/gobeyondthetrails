@@ -17,7 +17,7 @@ import { Arrow } from '@/components/site/Brand'
 import { Ed } from '@/components/site/Editable'
 
 export const metadata: Metadata = {
-  title: 'Journal',
+  title: 'Journals',
   description: 'Trek guides, day-by-day itineraries and stories from the Himalayas, the Andes and Central America.',
 }
 

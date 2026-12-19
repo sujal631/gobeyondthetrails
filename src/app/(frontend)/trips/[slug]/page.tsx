@@ -277,26 +277,47 @@ export default async function TripPage({ params, searchParams }: Props) {
       {hasIncluded && (
         <section id="included" data-space="trip.included" data-section="What is included" className="anchor-target mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-            <div className="grid gap-5 sm:grid-cols-2">
+            {/* A trail permit: what the price covers on the ticket, what to bring on the stub,
+                torn along a perforation. */}
+            <div className="reveal permit relative overflow-hidden rounded-[24px] border-[1.5px] border-edge bg-card">
               {(trip.included?.length ?? 0) > 0 && (
-                <div className="reveal rounded-[24px] bg-sage p-6 md:p-8">
-                  <h2 className="display text-2xl text-olive"><Ed id="copy.trip.includedTitle">{c.includedTitle}</Ed></h2>
-                  <ul className="mt-5 grid gap-3 text-olive">
+                <div className="p-6 md:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                    <div>
+                      <p className="eyebrow text-ember-ink">In the price</p>
+                      <h2 className="display mt-3 text-[1.75rem] leading-tight md:text-3xl"><Ed id="copy.trip.includedTitle">{c.includedTitle}</Ed></h2>
+                    </div>
+                    <span className="eyebrow rounded-lg bg-moss px-2.5 py-1.5 text-[0.68rem] text-paper">{trip.included!.length} covered</span>
+                  </div>
+                  <ul className="mt-6 grid gap-3.5">
                     {trip.included!.map((x) => (
-                      <li key={x.id} className="flex gap-2.5">
-                        <Check className="mt-1 h-4 w-4 shrink-0" aria-hidden /> {x.text}
+                      <li key={x.id} className="flex gap-3">
+                        <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-moss text-paper" aria-hidden>
+                          <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                        </span>
+                        <span>{x.text}</span>
                       </li>
                     ))}
                   </ul>
+                  <p className="mt-7 text-sm text-earth">
+                    All of this from <a href="#book" className="font-bold text-ink underline decoration-ember decoration-2 underline-offset-4">{price}</a> per person.
+                  </p>
                 </div>
               )}
+              {(trip.included?.length ?? 0) > 0 && (trip.excluded?.length ?? 0) > 0 && (
+                <div className="permit-tear" aria-hidden />
+              )}
               {(trip.excluded?.length ?? 0) > 0 && (
-                <div className="reveal rounded-[24px] border-[1.5px] border-edge p-6 md:p-8" style={{ '--i': 1 } as React.CSSProperties}>
-                  <h2 className="display text-2xl"><Ed id="copy.trip.excludedTitle">{c.excludedTitle}</Ed></h2>
+                <div className="bg-stone/60 p-6 md:p-8">
+                  <p className="eyebrow text-ember-ink">Bring or budget for</p>
+                  <h2 className="display mt-3 text-2xl leading-tight"><Ed id="copy.trip.excludedTitle">{c.excludedTitle}</Ed></h2>
                   <ul className="mt-5 grid gap-3 text-earth">
                     {trip.excluded!.map((x) => (
-                      <li key={x.id} className="flex gap-2.5">
-                        <Minus className="mt-1 h-4 w-4 shrink-0" aria-hidden /> {x.text}
+                      <li key={x.id} className="flex gap-3">
+                        <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-[1.5px] border-dashed border-rule" aria-hidden>
+                          <Minus className="h-3.5 w-3.5" strokeWidth={2.5} />
+                        </span>
+                        <span>{x.text}</span>
                       </li>
                     ))}
                   </ul>

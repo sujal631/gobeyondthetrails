@@ -44,9 +44,11 @@ export function LogoMark({ className = '', sun = '#ee6b17' }: { className?: stri
 /** Mark + wordmark. The name comes from Site settings, so a rename never needs code. */
 export function Logo({ name, className = '', markClassName = 'h-7 w-auto' }: { name: string; className?: string; markClassName?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark className={markClassName} />
-      <span className="display text-[1.3rem] leading-none tracking-tight">{name}</span>
+    // The mountain's base sits on the name's baseline (one line through the lockup). The
+    // drawing stops ~1/22 short of its box, so the mark drops by that much.
+    <span className={`inline-flex items-baseline gap-2.5 ${className}`}>
+      <LogoMark className={`${markClassName} translate-y-[4.6%]`} />
+      <span className="display whitespace-nowrap text-[1.3rem] leading-none tracking-tight">{name}</span>
     </span>
   )
 }

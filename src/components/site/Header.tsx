@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Arrow, Logo, SocialIcons, type SocialLink } from './Brand'
 import { ThemeToggle } from './ThemeToggle'
+import { EditButton } from './EditButton'
 
 const nav = [
   { href: '/', label: 'Home' },
-  { href: '/journal', label: 'Journal' },
+  { href: '/journal', label: 'Journals' },
   { href: '/trips', label: 'Trips' },
   { href: '/destinations', label: 'Destinations' },
   { href: '/about', label: 'About' },
@@ -66,7 +67,8 @@ export function Header({ siteName, socials = [] }: { siteName: string; socials?:
         } ${text}`}
       >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8 lg:px-12 xl:px-[120px]">
-          <Link href="/" className={`-ml-1 rounded-xl px-1 py-1 ${clear ? '' : '[&_svg]:text-moss'}`} aria-label={`${siteName} — home`}>
+          {/* flex, not inline: an inline link keeps room for descenders under it and rode 4px high. */}
+          <Link href="/" className={`-ml-1 flex items-center rounded-xl px-1 py-1 ${clear ? '' : '[&_svg]:text-moss'}`} aria-label={`${siteName} — home`}>
             <Logo name={siteName} markClassName="h-7 w-auto transition-colors duration-200" />
           </Link>
 
@@ -86,7 +88,8 @@ export function Header({ siteName, socials = [] }: { siteName: string; socials?:
                 </Link>
               )
             })}
-            <ThemeToggle className={`ml-1 ${clear ? 'hover:bg-white/10' : 'hover:bg-stone'}`} />
+            <EditButton className={`ml-1 ${clear ? 'hover:bg-white/10' : 'hover:bg-stone'}`} />
+            <ThemeToggle className={clear ? 'hover:bg-white/10' : 'hover:bg-stone'} />
             <Link href="/trips" className={`btn ml-2 ${clear ? 'btn-light' : 'btn-primary'}`}>
               Join a trip
             </Link>
@@ -139,6 +142,7 @@ export function Header({ siteName, socials = [] }: { siteName: string; socials?:
           })}
         </nav>
         <div className="menu-item mt-auto" style={{ '--i': nav.length + 1 } as React.CSSProperties}>
+          <EditButton variant="row" />
           <SocialIcons links={socials} className="mb-6 -ml-2" itemClassName="text-olive hover:bg-stone" />
           <p className="hand mb-3 -rotate-2 text-3xl text-violet-ink">where to next?</p>
           <Link href="/trips" className="btn btn-primary w-full text-base">

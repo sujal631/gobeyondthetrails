@@ -5,20 +5,20 @@
    Paper carries the page; moss owns actions; ember + violet punctuate.
    ------------------------------------------------------------------ */
 @theme {
-  --color-paper: #f5f3ec;
-  --color-stone: #ede9de;
+  --color-paper: #f0eadc;
+  --color-stone: #e7e0ce;
   --color-cream: #faf9f4;
   --color-sand: #e3d2b4;
   --color-ink: #1c1a18;
   --color-earth: #6b5d4d;
-  --color-rule: #d1cdc4;
-  --color-edge: #e0dbce;
+  --color-rule: #cdc5b2;
+  --color-edge: #dcd4c1;
   --color-moss: #4f6814;
   --color-moss-deep: #3f5410;
   --color-olive: #404823;
   --color-night: #212512;
   --color-ember: #ee6b17;
-  --color-ember-ink: #b3470b;
+  --color-ember-ink: #a3400a;
   --color-violet: #8879e1;
   --color-violet-ink: #5b4bc4;
   --color-lavender: #e7e3ff;
@@ -26,7 +26,7 @@
   --color-peach: #fce1d1;
   --color-citron: #dedd95;
   --color-glacier: #cfe0e3;
-  --color-card: #ffffff;
+  --color-card: #f9f6ee;
   --color-forest: #404823;
   --color-prose: #2b2823;
   --color-sage-line: #c4c78f;
@@ -111,18 +111,18 @@ html[data-theme='dark']
     [class*='bg-[#d8dab3]']
   ) {
   color-scheme: light;
-  --color-paper: #f5f3ec;
-  --color-stone: #ede9de;
-  --color-card: #ffffff;
+  --color-paper: #f0eadc;
+  --color-stone: #e7e0ce;
+  --color-card: #f9f6ee;
   --color-ink: #1c1a18;
   --color-earth: #6b5d4d;
-  --color-edge: #e0dbce;
-  --color-rule: #d1cdc4;
+  --color-edge: #dcd4c1;
+  --color-rule: #cdc5b2;
   --color-olive: #404823;
   --color-sage: #d8dab3;
   --color-moss: #4f6814;
   --color-moss-deep: #3f5410;
-  --color-ember-ink: #b3470b;
+  --color-ember-ink: #a3400a;
   --color-violet-ink: #5b4bc4;
   --color-prose: #2b2823;
 }
@@ -919,16 +919,34 @@ main:has(> .edge:last-child, > :last-child > .edge:last-child) + .site-footer {
   transition: transform 700ms var(--ease-expo);
   transition-delay: calc(170ms + var(--i, 0) * 45ms);
 }
-/* Where you are: a highlighter mark that runs a little past the word. */
+/* Where you are: an ember stroke under the word (never over the letters), running a
+   little past it at both ends, like the desktop nav's underline. It draws in after
+   the link arrives. */
 .menu-here {
-  padding: 0 0.18em;
-  margin: 0 -0.18em;
-  background: linear-gradient(transparent 58%, color-mix(in oklab, var(--color-citron) 70%, transparent) 58%, color-mix(in oklab, var(--color-citron) 70%, transparent) 92%, transparent 92%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  position: relative;
 }
-html[data-theme='dark'] .menu-here {
-  background: linear-gradient(transparent 58%, color-mix(in oklab, var(--color-moss) 75%, transparent) 58%, color-mix(in oklab, var(--color-moss) 75%, transparent) 92%, transparent 92%);
+.menu-here::after {
+  content: '';
+  position: absolute;
+  left: -0.12em;
+  right: -0.12em;
+  bottom: -0.16em;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 120ms ease-out;
+}
+.menu-sheet[data-open='true'] .menu-here::after {
+  transform: scaleX(1);
+  transition: transform 600ms var(--ease-expo) 320ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-here::after {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 /* Menu button: three lines fold into an ✕. */
 .burger {
@@ -979,6 +997,32 @@ html[data-theme='dark'] .menu-here {
   .menu-sheet .menu-item {
     transform: none;
   }
+}
+
+/* Trip "What's included" permit: a perforated tear between the ticket and its stub,
+   with half-circle notches cut out of both edges (page-coloured, outlined). */
+.permit-tear {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed var(--color-rule);
+  margin-inline: 22px;
+}
+.permit-tear::before,
+.permit-tear::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-edge);
+}
+.permit-tear::before {
+  left: -35px;
+}
+.permit-tear::after {
+  right: -35px;
 }
 
 /* Leaflet panes use z-index up to 1000; without a stacking context of its own the
