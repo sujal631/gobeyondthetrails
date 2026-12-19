@@ -858,6 +858,129 @@ main:has(> .edge:last-child, > :last-child > .edge:last-child) + .site-footer {
   }
 }
 
+/* ------------------------------------------------------------------
+   Phone menu. Opening: the sheet settles down a short way and fades in as one
+   group (ease-out); the links rise one after another while their rules draw
+   across like a trail being walked. Closing: quicker, all at once. Only
+   transform and opacity animate (compositor-only, well above 24fps).
+   ------------------------------------------------------------------ */
+.menu-sheet {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  pointer-events: none;
+  transition:
+    opacity 180ms cubic-bezier(0.4, 0, 1, 1),
+    transform 200ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 200ms;
+}
+.menu-sheet[data-open='true'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  /* Solid fast (the page never shows through the links), then the content rises. */
+  transition:
+    opacity 160ms var(--ease-expo),
+    transform 480ms var(--ease-expo),
+    visibility 0s;
+}
+.menu-sheet .menu-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 120ms ease-out,
+    transform 120ms ease-out;
+}
+.menu-sheet[data-open='true'] .menu-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms var(--ease-expo),
+    transform 560ms var(--ease-expo);
+  transition-delay: calc(110ms + var(--i, 0) * 45ms);
+}
+/* The rule under each link draws from left to right. */
+.menu-link {
+  position: relative;
+}
+.menu-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--color-edge);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 120ms ease-out;
+}
+.menu-sheet[data-open='true'] .menu-link::after {
+  transform: scaleX(1);
+  transition: transform 700ms var(--ease-expo);
+  transition-delay: calc(170ms + var(--i, 0) * 45ms);
+}
+/* Where you are: a highlighter mark that runs a little past the word. */
+.menu-here {
+  padding: 0 0.18em;
+  margin: 0 -0.18em;
+  background: linear-gradient(transparent 58%, color-mix(in oklab, var(--color-citron) 70%, transparent) 58%, color-mix(in oklab, var(--color-citron) 70%, transparent) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+html[data-theme='dark'] .menu-here {
+  background: linear-gradient(transparent 58%, color-mix(in oklab, var(--color-moss) 75%, transparent) 58%, color-mix(in oklab, var(--color-moss) 75%, transparent) 92%, transparent 92%);
+}
+/* Menu button: three lines fold into an ✕. */
+.burger {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 16px;
+}
+.burger > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 360ms var(--ease-expo),
+    opacity 200ms ease-out;
+}
+.burger > span:nth-child(1) {
+  top: 0;
+}
+.burger > span:nth-child(2) {
+  top: 7px;
+}
+.burger > span:nth-child(3) {
+  top: 14px;
+}
+.burger[data-open='true'] > span:nth-child(1) {
+  transform: translate3d(0, 7px, 0) rotate(45deg);
+}
+.burger[data-open='true'] > span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.3);
+}
+.burger[data-open='true'] > span:nth-child(3) {
+  transform: translate3d(0, -7px, 0) rotate(-45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet,
+  .menu-sheet[data-open='true'],
+  .menu-sheet .menu-item,
+  .menu-link::after,
+  .burger > span {
+    transition: none !important;
+  }
+  .menu-sheet,
+  .menu-sheet .menu-item {
+    transform: none;
+  }
+}
+
 /* Leaflet panes use z-index up to 1000; without a stacking context of its own the
    map floats above the sticky filter bar (z-30) and the header. Isolate it. */
 .leaflet-container {

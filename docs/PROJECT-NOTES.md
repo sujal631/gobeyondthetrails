@@ -466,3 +466,8 @@ It doesn't judge looks, so still screenshot new layouts.
   - "1 day" everywhere (`daysLabel` in `lib/format.ts`), including the Studio's itinerary check.
   - Live Studio spacing overrides cleared (backup: `deploy/settings-backup-live-2026-12-19.json`).
   - Studio: edit pages aligned to the title, phone tabs fill even rows, top-level groups no longer stick out into the gutter, sidebar labels aligned.
+
+- **2026-12-19** (menus)
+  - Phone menu (site): stays mounted (`.menu-sheet`, `inert` when shut). Opens: sheet turns solid fast (160ms) and settles down; links rise one by one while their rules draw left to right; "where to next?" and the button arrive last. Closes in ~200ms, all at once. The current page has a highlighter mark that runs past the word (`.menu-here`). The menu button's three lines fold into an ✕ (`.burger`). Measured 60fps open and close; reduced motion: instant.
+  - Studio phone menu: same language: a short drift and fade instead of a full-width slide, groups rise in turn (`st-menu-rise`), quick close; tapping a link plays the same exit (`NavHome.tsx`).
+  - Spotlight cards: the status badge sits beside the tag from `sm` up and under the facts on phones, so it never wraps. Badge wording: "Only 3 left" / "Last spot".

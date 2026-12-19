@@ -138,11 +138,13 @@ export function Spotlight({
                 <span className="spotlight-ping absolute inline-flex h-full w-full rounded-full bg-citron" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-citron" />
               </span>
-              <span className="eyebrow text-[0.68rem] text-sand">{tag}</span>
-              {badge && <span className="ml-auto">{badge}</span>}
+              <span className="eyebrow min-w-0 truncate text-[0.68rem] text-sand">{tag}</span>
+              {/* Beside the tag where there's room; on phones it would wrap, so it sits under the facts. */}
+              {badge && <span className="ml-auto hidden shrink-0 whitespace-nowrap sm:inline-flex">{badge}</span>}
             </span>
             <span className="display mt-2 line-clamp-2 block text-[1.35rem] leading-[1.15]">{title}</span>
             {meta && <span className="mt-1.5 block text-sm text-cream/75">{meta}</span>}
+            {badge && <span className="mt-2 inline-flex whitespace-nowrap sm:hidden">{badge}</span>}
           </span>
         </span>
         {body && <span className="block px-4 pt-3 text-sm text-cream/85">{body}</span>}

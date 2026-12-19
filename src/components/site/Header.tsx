@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
 import { Arrow, Logo, SocialIcons, type SocialLink } from './Brand'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -103,32 +102,43 @@ export function Header({ siteName, socials = [] }: { siteName: string; socials?:
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {/* Three lines that fold into an ✕ (and back), instead of swapping icons. */}
+            <span className="burger" data-open={open} aria-hidden>
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile sheet: big tap targets, primary action in the thumb zone. */}
+      {/* Mobile sheet: big tap targets, primary action in the thumb zone. Stays mounted so it
+          can animate both ways; `inert` keeps it out of reach (keyboard, screen readers) when shut. */}
       <div
         id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-0 z-40 flex flex-col bg-paper px-6 pb-8 pt-24 xl:hidden"
+        data-open={open}
+        inert={!open}
+        className="menu-sheet fixed inset-0 z-40 flex flex-col bg-paper px-6 pb-8 pt-24 xl:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col">
-          {nav.map((n, i) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className="display flex items-center justify-between border-b border-edge py-4 text-3xl"
-              style={{ transitionDelay: `${i * 40}ms` }}
-            >
-              {n.label}
-              <Arrow dir="up-right" className="h-6 w-6 text-earth" />
-            </Link>
-          ))}
+          {nav.map((n, i) => {
+            const active = n.href === '/' ? pathname === '/' : pathname.startsWith(n.href)
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-current={active ? 'page' : undefined}
+                className="menu-item menu-link display flex items-center justify-between py-4 text-3xl"
+                style={{ '--i': i } as React.CSSProperties}
+              >
+                <span className={active ? 'menu-here' : undefined}>{n.label}</span>
+                <Arrow dir="up-right" className="h-6 w-6 text-earth" />
+              </Link>
+            )
+          })}
         </nav>
-        <div className="mt-auto">
+        <div className="menu-item mt-auto" style={{ '--i': nav.length + 1 } as React.CSSProperties}>
           <SocialIcons links={socials} className="mb-6 -ml-2" itemClassName="text-olive hover:bg-stone" />
           <p className="hand mb-3 -rotate-2 text-3xl text-violet-ink">where to next?</p>
           <Link href="/trips" className="btn btn-primary w-full text-base">

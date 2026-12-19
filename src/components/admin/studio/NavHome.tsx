@@ -17,12 +17,13 @@ function useMenuSlidesAway(ref: React.RefObject<HTMLDivElement | null>) {
     const left = Number(sessionStorage.getItem(KEY))
     sessionStorage.removeItem(KEY)
     if (left && Date.now() - left < 15000 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Same exit as closing the menu by hand: a short drift and a fade, as one group.
       nav.animate(
         [
-          { transform: 'none', visibility: 'visible' },
-          { transform: 'translateX(-100%)', visibility: 'visible' },
+          { opacity: 1, transform: 'none', visibility: 'visible' },
+          { opacity: 0, transform: 'translate3d(-28px, 0, 0)', visibility: 'visible' },
         ],
-        { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
+        { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)' },
       )
     }
     const tapped = (e: MouseEvent) => {

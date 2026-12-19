@@ -116,7 +116,9 @@ export default async function TripsPage({ searchParams }: { searchParams: SP }) 
               badge={
                 <span className={`eyebrow rounded-lg px-2 py-1 text-[0.62rem] ${statusTone[next.status]}`}>
                   {typeof next.spotsLeft === 'number' && next.status === 'open' && next.spotsLeft <= 4
-                    ? `${next.spotsLeft} spots left`
+                    ? next.spotsLeft === 1
+                      ? 'Last spot'
+                      : `Only ${next.spotsLeft} left`
                     : statusLabel[next.status]}
                 </span>
               }
