@@ -89,10 +89,10 @@ export function DepartureRow({ trip, className = '', style }: { trip: Trip; clas
 /* How booking works: numbered steps joined by a footprint trail.       */
 
 export const defaultSteps = [
-  { title: 'Pick your trail', body: 'Every departure shows real dates, the high point, group size and how hard it is — open one for the full day-by-day plan.' },
-  { title: 'Hold your spot', body: 'Pay a deposit here, book through a trusted partner, or send an enquiry — each trip says which. The balance is due before departure.' },
-  { title: 'Get trail-ready', body: 'You get the itinerary, packing list and acclimatisation notes well before you fly.' },
-  { title: 'Walk it together', body: 'A small group, local guides and porters paid fairly — and me there on every step of the trail.' },
+  { title: 'Pick a trip', body: 'Each trip shows the date, how hard it is and the group size. Open it for the full plan.' },
+  { title: 'Save your spot', body: 'Some trips take a deposit here, others start with a quick message. The trip page tells you which.' },
+  { title: 'Get ready', body: 'Before the trip, I’ll send you what to bring and exactly where we meet.' },
+  { title: 'Hike together', body: 'A small group, an easy pace, and me with you the whole way.' },
 ]
 const stepIcons = [Peak, Sun, Tent, Wave]
 

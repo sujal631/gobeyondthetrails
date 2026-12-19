@@ -100,11 +100,15 @@ export default async function TripPage({ params, searchParams }: Props) {
     },
   }
 
+  // A one-day trip with no itinerary keeps its schedule in the description: no "Day by day"
+  // section, link or "plan is being finalised" note (those are for multi-day treks).
+  const dayTrip = days.length === 0 && length <= 1
+
   // The "On this page" links follow the order the sections are shown in.
   const sections = arrangeByKey(
     [
       { label: c.overviewLabel, href: '#overview' },
-      { label: c.itineraryTitle, href: '#itinerary' },
+      ...(dayTrip ? [] : [{ label: c.itineraryTitle, href: '#itinerary' }]),
       ...(hasIncluded ? [{ label: c.includedTitle, href: '#included' }] : []),
       ...(hasFaq ? [{ label: c.faqTitle, href: '#faq' }] : []),
       { label: 'Book', href: '#book' },
@@ -221,10 +225,17 @@ export default async function TripPage({ params, searchParams }: Props) {
               </dl>
               <div className="mt-auto flex items-start gap-4 rounded-[18px] bg-stone p-5 md:p-6">
                 <Tent className="mt-1 h-8 w-auto shrink-0 text-moss" />
-                <p className="text-earth">
-                  <strong className="font-semibold text-ink">The day-by-day plan is being finalised.</strong> Join the waitlist or
-                  ask a question and you’ll get the full route first.
-                </p>
+                {dayTrip ? (
+                  <p className="text-earth">
+                    <strong className="font-semibold text-ink">One day, start to finish.</strong> Where we meet, how long we walk and
+                    when we finish are all in the plan above.
+                  </p>
+                ) : (
+                  <p className="text-earth">
+                    <strong className="font-semibold text-ink">The day-by-day plan is being finalised.</strong> Join the waitlist or
+                    ask a question and you’ll get the full route first.
+                  </p>
+                )}
               </div>
             </section>
           )}
@@ -252,6 +263,7 @@ export default async function TripPage({ params, searchParams }: Props) {
         </div>
       </div>
 
+      {!dayTrip && (
       <section id="itinerary" data-space="trip.itinerary" data-section="Day by day" className="edge anchor-target bg-stone/60">
         <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">
           <SectionHead eyebrow={<Ed id="copy.trip.itineraryEyebrow">{c.itineraryEyebrow}</Ed>} title={<Ed id="copy.trip.itineraryTitle">{c.itineraryTitle}</Ed>} />
@@ -273,6 +285,7 @@ export default async function TripPage({ params, searchParams }: Props) {
           )}
         </div>
       </section>
+      )}
 
       {hasIncluded && (
         <section id="included" data-space="trip.included" data-section="What is included" className="anchor-target mx-auto max-w-[1440px] px-5 md:px-12 lg:px-[120px]">

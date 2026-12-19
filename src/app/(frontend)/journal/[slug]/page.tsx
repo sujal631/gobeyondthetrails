@@ -114,12 +114,15 @@ export default async function PostPage({ params, searchParams }: Props) {
       {days.length > 0 && (
         <section data-space="story.data" data-section="Trek data" className="edge border-b border-edge bg-stone/60" aria-label="Trek data">
           <div className="mx-auto grid max-w-[1440px] gap-8 px-5 md:px-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-[120px]">
-            <dl className="grid grid-cols-3 gap-6 sm:gap-10">
-              {[
-                ['Days', String(days.length)],
-                ['Distance', totalKm ? `${Math.round(totalKm)} km` : '—'],
-                ['High point', maxAlt ? `${maxAlt.toLocaleString()} m` : '—'],
-              ].map(([k, v]) => (
+            <dl className="flex flex-wrap gap-6 sm:gap-10">
+              {/* Only facts the story actually has: no "Distance —" when no distances were logged. */}
+              {(
+                [
+                  ['Days', String(days.length)],
+                  totalKm ? ['Distance', `${Math.round(totalKm)} km`] : null,
+                  maxAlt ? ['High point', `${maxAlt.toLocaleString()} m`] : null,
+                ].filter(Boolean) as [string, string][]
+              ).map(([k, v]) => (
                 <div key={k}>
                   <dt className="eyebrow text-earth">{k}</dt>
                   <dd className="display mt-1 text-3xl text-olive">{v}</dd>

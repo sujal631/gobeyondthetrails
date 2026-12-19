@@ -40,7 +40,7 @@ export const Settings: GlobalConfig = {
                 { name: 'authorName', type: 'text', defaultValue: 'Your Name', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Your name' } } } } },
               ],
             },
-            { name: 'tagline', type: 'text', defaultValue: 'Trekking notes from the Himalayas to the Andes', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Tagline' } } } } },
+            { name: 'tagline', type: 'text', defaultValue: 'Trail stories from Nepal and beyond, and small group hikes you can join', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Tagline' } } } } },
             { name: 'contactEmail', type: 'email', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Contact email', placeholder: 'you@example.com' } } } } },
             {
               name: 'socials',
@@ -94,7 +94,7 @@ export const Settings: GlobalConfig = {
           label: 'Home page',
           fields: [
             { name: 'heroImage', type: 'upload', relationTo: 'media', admin: { components: { Field: { path: '@/components/admin/canvas/Photos#Cover', clientProps: { label: 'Home cover' } } } } },
-            { name: 'heroHeadline', type: 'text', defaultValue: 'Walk further than the map.', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Headline' } } } } },
+            { name: 'heroHeadline', type: 'text', defaultValue: 'Let’s take the long way up.', admin: { components: { Field: { path: '@/components/admin/canvas/Text#Line', clientProps: { label: 'Headline' } } } } },
             {
               name: 'heroSub',
               type: 'textarea',

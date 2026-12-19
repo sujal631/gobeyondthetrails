@@ -129,7 +129,18 @@ export function Itinerary({ days, showNotes = true }: { days: ItineraryDay[]; sh
                     </li>
                   )}
                 </ul>
-                {showNotes && d.notes && <p className="mt-3 text-[0.98rem] leading-relaxed text-prose">{d.notes}</p>}
+                {showNotes && d.notes && (
+                  // Notes are plain text; blank lines are paragraph breaks.
+                  <div className="mt-3 grid gap-3 text-[0.98rem] leading-relaxed text-prose">
+                    {d.notes
+                      .split(/\n\s*\n/)
+                      .map((para) => para.trim())
+                      .filter(Boolean)
+                      .map((para, k) => (
+                        <p key={k} className="whitespace-pre-line">{para}</p>
+                      ))}
+                  </div>
+                )}
                 {d.photos && d.photos.length > 0 && (
                   <div className="mt-4 grid grid-cols-3 gap-2">
                     {d.photos.slice(0, 3).map((p) => (
